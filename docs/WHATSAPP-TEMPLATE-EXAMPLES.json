@@ -1,0 +1,127 @@
+[
+  {
+    "name": "hy_cab_enquiry_v1",
+    "language": "en_US",
+    "parameter_format": "POSITIONAL",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "🚗 NEW CAB BOOKING ENQUIRY\n\nCustomer: {{1}}\nPhone: {{2}}\nJourney: {{3}}\nPickup: {{4}}\nDestination: {{5}}\nDate: {{6}}\nTime: {{7}}\nPassengers: {{8}}\nAdditional details: {{9}}\nEnquiry ID: {{10}}\nSubmitted (IST): {{11}}\n\nPlease contact the customer for confirmation.",
+        "example": {
+          "body_text": [
+            [
+              "Example Customer",
+              "9000000000",
+              "One way",
+              "Ludhiana",
+              "Manali",
+              "20 December 2026",
+              "08:00 AM",
+              "4",
+              "Vehicle: SUV",
+              "HY-CAB-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "10 Dec 2026, 1:00:00 pm"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "hy_hotel_enquiry_v1",
+    "language": "en_US",
+    "parameter_format": "POSITIONAL",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "🏨 NEW HOTEL BOOKING ENQUIRY\n\nCustomer: {{1}}\nPhone: {{2}}\nDestination: {{3}}\nCheck-in: {{4}}\nCheck-out: {{5}}\nGuests: {{6}}\nRooms: {{7}}\nAdditional details: {{8}}\nEnquiry ID: {{9}}\nSubmitted (IST): {{10}}\n\nPlease contact the customer for confirmation.",
+        "example": {
+          "body_text": [
+            [
+              "Example Customer",
+              "9000000000",
+              "Manali",
+              "20 December 2026",
+              "23 December 2026",
+              "4 (3 adults, 1 child)",
+              "2",
+              "Hotel preference: Family Hotels | Requirements: Mountain view room",
+              "HY-HOTEL-BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+              "10 Dec 2026, 1:00:00 pm"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "hy_tour_enquiry_v1",
+    "language": "en_US",
+    "parameter_format": "POSITIONAL",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "🏔️ NEW TOUR PACKAGE ENQUIRY\n\nCustomer: {{1}}\nPhone: {{2}}\nDestination: {{3}}\nPackage type: {{4}}\nTravel date: {{5}}\nDuration: {{6}}\nTravellers: {{7}}\nAdditional details: {{8}}\nEnquiry ID: {{9}}\nSubmitted (IST): {{10}}\n\nPlease contact the customer for confirmation.",
+        "example": {
+          "body_text": [
+            [
+              "Example Customer",
+              "9000000000",
+              "Shimla – Manali",
+              "Family Holidays",
+              "20 December 2026",
+              "5 days",
+              "4",
+              "Budget: ₹30,000 | Requirements: Hotel and sightseeing",
+              "HY-TOUR-CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+              "10 Dec 2026, 1:00:00 pm"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "hy_contact_enquiry_v1",
+    "language": "en_US",
+    "parameter_format": "POSITIONAL",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "✉️ NEW CONTACT ENQUIRY\n\nCustomer: {{1}}\nPhone: {{2}}\nAdditional details: {{3}}\nEnquiry ID: {{4}}\nSubmitted (IST): {{5}}\n\nPlease contact the customer for confirmation.",
+        "example": {
+          "body_text": [
+            [
+              "Example Customer",
+              "9000000000",
+              "Subject: Trip planning | Message: Please contact me about a holiday.",
+              "HY-CONTACT-DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+              "10 Dec 2026, 1:00:00 pm"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "hy_enquiry_details_v1",
+    "language": "en_US",
+    "parameter_format": "POSITIONAL",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "HOLIDAYSYATRI ENQUIRY — ADDITIONAL DETAILS\n\nEnquiry category: {{1}}\nEnquiry ID: {{2}}\nPart: {{3}}\nDetails: {{4}}\n\nAdditional information for the enquiry above.",
+        "example": {
+          "body_text": [
+            [
+              "TOUR",
+              "HY-TOUR-CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+              "2",
+              "Requirements continued: Please include a visit to the mountains."
+            ]
+          ]
+        }
+      }
+    ]
+  }
+]

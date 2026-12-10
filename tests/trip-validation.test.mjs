@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateTrip,returnDateRequired} from '../src/lib/booking.ts';
+const today='2027-01-02';
+const draft={pickup:'Delhi',drop:'Shimla',destination:'Shimla',date:today,checkout:'2027-01-03',time:'10:30',passengers:'2',rooms:'1',tripType:'One way',returnDate:'',children:'0',days:'3',travelCategory:'Family',hotelRequired:'Not decided',cabRequired:'Not decided'};
+test('one-way ignores return date and round trip requires it',()=>{assert.equal(returnDateRequired('cab','One way'),false);assert.equal(returnDateRequired('cab','Round trip'),true);assert.equal(returnDateRequired('hotel','Round trip'),false);assert.equal(validateTrip('cab',draft,today),null);assert.ok(validateTrip('cab',{...draft,tripType:'Round trip'},today));assert.equal(validateTrip('cab',{...draft,tripType:'Round trip',returnDate:today},today),null);assert.ok(validateTrip('cab',{...draft,tripType:'Round trip',returnDate:'2027-01-01'},today));});
+test('local cab needs pickup but not drop; invalid time and passenger counts fail',()=>{assert.equal(validateTrip('cab',{...draft,tripType:'Local',drop:''},today),null);assert.ok(validateTrip('cab',{...draft,pickup:' '},today));assert.ok(validateTrip('cab',{...draft,time:'24:30'},today));for(const passengers of ['0','1.5','101',''])assert.ok(validateTrip('cab',{...draft,passengers},today));});
+test('hotel validates check-out, rooms and children',()=>{assert.equal(validateTrip('hotel',draft,today),null);assert.ok(validateTrip('hotel',{...draft,checkout:today},today));assert.ok(validateTrip('hotel',{...draft,rooms:'0'},today));assert.ok(validateTrip('hotel',{...draft,children:'-1'},today));});
+test('tour validates locations and duration',()=>{assert.equal(validateTrip('tour',draft,today),null);assert.ok(validateTrip('tour',{...draft,days:'91'},today));assert.ok(validateTrip('tour',{...draft,pickup:''},today));});

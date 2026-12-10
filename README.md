@@ -1,0 +1,83 @@
+## v0.4.1 configuration fix (read this first)
+
+The exact error `Service configuration is incomplete.` in v0.4.0 came from the missing `APP_ORIGIN` guard, before validation or database insertion, not from WhatsApp. Next.js reads `.env.local` at the project root; `.env.example` is not loaded. Preserve existing `.env.local` and the database directory when upgrading. If you use a custom database path, preserve that database instead. Stop the server before copying SQLite data (including WAL/SHM files if present), and keep a backup. Do not rerun admin setup if credentials already exist.
+
+For local development, create `.env.local` at the same level as `package.json` if absent. Add only missing values; do not overwrite existing database paths or credentials:
+
+```env
+APP_ORIGIN=http://127.0.0.1:3000
+DB_PATH=./data/holidaysyatri.sqlite
+WHATSAPP_ENABLED=false
+```
+
+Use the exact origin you browse (localhost and 127.0.0.1 differ). Leave WhatsApp disabled if not approved/configured. If you need a new admin account and have no `.env.local`, use `npm run setup -- your-admin-email@example.com` instead; it creates the file and generates a private password. If `.env.local` already exists, setup intentionally refuses to overwrite it.
+
+After installing dependencies, run `npm run config:check -- --origin=http://127.0.0.1:3000` to check effective development configuration without printing secrets. The check uses Next's own environment loader; it does not test Meta credentials or database write permissions. For production use `--production` and the exact HTTPS origin. Restart Next after editing environment variables.
+
+The submission endpoint now explicitly returns `saved:true` only after SQLite commit and a separate notification state. WhatsApp disabled, failed, or unconfirmed does not invalidate a saved enquiry. The frontend validates the saved flag and reference and shows the notification state separately. API acceptance is not delivery. Existing origin checks remain enforced. See `docs/CONFIGURATION-FIX.md` for verification and Meta requirements.
+
+---
+
+# HolidaysYatri by V Cabs — Business Enquiry Release (0.3.0)
+
+Updated from the supplied Phase 2.1 Polished archive, not rebuilt from scratch. Original approved logo and split-screen hero, navy/gold CSS, Next.js routing and React components are retained. Previous archive and legacy HTML are untouched.
+
+## Windows / VS Code quick start
+
+Use Node.js **22.16.0 or newer in a supported LTS release**. The app uses Node's built-in SQLite, which is available in this version (Node 22 may display an experimental SQLite warning). Requires a normal Node server and persistent writable disk, not static-only hosting or ephemeral serverless storage.
+
+1. Extract this ZIP; open the `HolidaysYatri-Business` folder containing `package.json` in VS Code. Open Terminal > New Terminal.
+2. Run `node -v` and check the version.
+3. `npm.cmd install`
+4. `npm.cmd run setup -- your-admin-email@example.com` (replace the example with your actual admin email). This creates `.env.local` and prints a randomly generated admin password once. Store it privately. The script refuses to overwrite existing `.env.local`.
+5. `npm.cmd run photos:download` (requires access to Pexels; downloads the 16 selected images to `public/assets/photos` and updates the manifest). If this fails, review failed photo sources and retry; do not launch with missing assets.
+6. `npm.cmd run dev -- --hostname 127.0.0.1 --port 3000`
+7. When Next.js reports Ready, open **http://127.0.0.1:3000** and **http://127.0.0.1:3000/admin**. Keep the terminal open. Use the exact address, not localhost, unless APP_ORIGIN is changed. The private database directory and tables are created automatically on the first API operation. No separate database installation is needed.
+8. Send a fictional enquiry, save its reference, log in at `/admin`, change its status, then check `/track-booking` with the same phone. Repeat for all three tabs and contact form. Do not use real customer data until acceptance checks and privacy review are complete.
+
+## Verification commands
+
+`npm.cmd test` runs Node's automated tests (including actual Request/Response handlers and a temporary persistent SQLite database).
+
+`npm.cmd run typecheck` and `npm.cmd run build` require installed dependencies. For local production test, `npm.cmd run start -- --hostname 127.0.0.1 --port 3000` after a successful build. These full Next.js checks were blocked in the authoring environment; see `docs/DEVELOPMENT-REPORT.md`.
+
+## Configuration
+
+| Variable | Required / meaning |
+| --- | --- |
+| APP_ORIGIN | Exact site origin. Local: `http://127.0.0.1:3000`. Production: `https://www.holidaysyatri.in` after HTTPS is configured. |
+| DB_PATH | Private persistent SQLite file, ideally absolute path outside deployed code and public directory. |
+| ADMIN_EMAIL | Single authorised administrator login email. |
+| ADMIN_PASSWORD_HASH | Random salt and scrypt hash, generated by setup. Keep secret. |
+| ALLOW_INDEXING | Default false. Set true only once production is verified and approved; rebuild after change. |
+| BUSINESS_WHATSAPP | Actual official HTTPS WhatsApp link (wa.me or api.whatsapp.com). |
+| BUSINESS_INSTAGRAM | Actual official HTTPS Instagram profile URL. |
+| BUSINESS_FACEBOOK | Actual official HTTPS Facebook profile URL. |
+
+Social icons are displayed but noninteractive while their official URLs are missing. The contact form remains available. Build with verified social values to include the links on statically rendered pages. No fake numbers or profiles are provided. SMTP/WhatsApp API notification delivery is not implemented; the admin dashboard is the enquiry inbox. If later required, add a server-only notification service and configure provider credentials securely, never as NEXT_PUBLIC variables.
+
+## Data and security
+
+SQLite tables: enquiries, status_history, sessions, rate_limits. Customer and travel data stay server-side; public lookup requires an unguessable reference and matching phone, and returns status metadata only. Admin authentication uses a scrypt password hash, random expiring database-backed sessions, HttpOnly SameSite=Strict cookies (Secure on configured HTTPS), session revocation on logout and API-level authorization. Origin check, request body limit, parameterized queries, validation, honeypot, and basic persistent global rate limits are included. Do not deploy with public database access. Back up the database with SQLite's online backup mechanism or during an orderly service shutdown; do not blindly copy an active WAL database. Restore-test backups. Single administrator and global rate limiting are initial-release choices, not comprehensive security controls; before public launch add infrastructure rate limits, MFA or managed authentication as appropriate, logging/monitoring, and a privacy/data-retention process. Rotate admin credentials and revoke active sessions if compromised. Never share .env.local, database contents or generated passwords. No payment/live inventory integrations are enabled.
+
+## Deployment
+
+Use a persistent Node.js host with HTTPS, process supervision and a private persistent disk. Configure secrets and business settings, verify photos/rights, build and run production locally, perform full browser and API integration acceptance tests on a staging host, confirm backups and business policies, then set the domain's DNS and TLS. Only enable indexing after verifying the live domain. This is a source delivery, not a deployed site.
+
+## Credits
+
+Image source pages and descriptive alt text in `src/lib/photos.json`, visible at `/photo-credits`. Pexels license: https://www.pexels.com/license/. Images are illustrative, not actual partner properties or fleet. Social icons use Font Awesome Free brand icon artwork (license in `licenses/`); trademarks belong to their owners. Exact approved logo copied unchanged.
+
+## v0.3.1 — Premium contact page and global contact buttons
+
+- `/contact` now has a photographic hero (reusing the existing licensed mountain-road photo reference), contact channel strip, contact form, dark navy contact information card and location section.
+- The fixed global WhatsApp and phone links use the supplied official contact number `+91 8803200035`: `https://wa.me/918803200035` and `tel:+918803200035`. No external messages or calls are sent automatically. The footer WhatsApp link uses the same number.
+- Subject is optional (120 characters maximum); message is required (10–2000 characters). Full name, phone and consent remain required; email is optional. Contact submissions use the existing `/api/enquiries` API and SQLite `enquiries` table; subject and message are stored in the existing JSON details column. No migration or new dependency is required. In `/admin`, filter by `contact` and expand Travel / message details.
+- `BUSINESS_EMAIL`, `BUSINESS_ADDRESS` and `BUSINESS_MAP_EMBED_URL` are optional public-facing settings in `.env.local`. Use only verified business-approved values. For the map, open the verified Google Maps listing, select Share > Embed a map, then copy the iframe's **src URL** (`https://www.google.com/maps/embed?pb=...`). Both the verified address and valid map URL are required before the iframe appears. Without these, the email card opens the message form and the location section offers a call for directions. Rebuild/restart after changing configuration. Do not use the example URL as a real office location.
+- Existing `BUSINESS_WHATSAPP` environment entry is retained for compatibility; the supplied official link is now authoritative across the site.
+- Updating an existing installation: back up `.env.local` and `data/` (including SQLite WAL/SHM files if applicable; stop server first), copy them securely into the new project or use your existing persistent database path, then run `npm.cmd install` and `npm.cmd run dev -- --hostname 127.0.0.1 --port 3000`. Do not rerun setup if you already have an admin account. Keep `.env.local` and database files private. Run `npm.cmd run photos:download` if photo assets are not present.
+- QA: 24 automated tests pass including actual SQLite contact subject/message persistence and invalid payload handling. Chromium static source-layout previews were checked at 320, 390, 768, 1024, 1280 and 1440 px on home and contact pages; fixed link target/order, viewport coordinates before/after scroll, intercepted click activation, horizontal overflow and right-side interactive-element clearance checked. Native form required-field checks passed in the static preview. Physical mobile dialler, WhatsApp delivery, full Next.js build and live React form interaction remain unverified because package and photo CDNs cannot be reached in this environment. No external call/message was initiated. Contact reference screenshots were not available, so the user-provided written layout was used. The hero has a navy fallback when the existing image cannot load.
+
+## v0.4.0 — automatic WhatsApp enquiry alerts
+
+See [complete WhatsApp setup and rollout guide](docs/WHATSAPP-SETUP.md), [exact templates](docs/WHATSAPP-TEMPLATES.txt), and [approval example parameters](docs/WHATSAPP-TEMPLATE-EXAMPLES.json). This update adds a server-side Meta Cloud API service, durable notification outbox, separate category-specific references, authenticated retry, and signature-verified delivery webhooks. No real notification will be sent until credentials and approval are configured and `WHATSAPP_ENABLED=true`. Preserve your existing `.env.local` and data folder; append the new keys from `.env.example`. Old enquiry references still work. Run `npm.cmd run whatsapp:drain` via the host scheduler after reviewing queued records. See the setup guide for all safety, deployment and test requirements.

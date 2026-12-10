@@ -1,0 +1,6 @@
+import {randomBytes,scryptSync} from 'node:crypto';
+import {existsSync,writeFileSync} from 'node:fs';
+const email=process.argv[2];if(!email||!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)||/[\r\n$#]/.test(email)){console.error('Usage: npm run setup -- your-admin-email@example.com');process.exit(1);}
+if(existsSync('.env.local')){console.error('.env.local already exists; not overwritten. Edit securely or back up before resetting.');process.exit(1);}
+const password=randomBytes(24).toString('base64url'),salt=randomBytes(16);const hash=salt.toString('hex')+':'+scryptSync(password,salt,64).toString('hex');
+writeFileSync('.env.local',`APP_ORIGIN=http://127.0.0.1:3000\nDB_PATH=./data/holidaysyatri.sqlite\nADMIN_EMAIL=${email}\nADMIN_PASSWORD_HASH=${hash}\nALLOW_INDEXING=false\nBUSINESS_WHATSAPP=https://wa.me/918803200035\nBUSINESS_EMAIL=\nBUSINESS_ADDRESS=\nBUSINESS_MAP_EMBED_URL=\nBUSINESS_INSTAGRAM=\nBUSINESS_FACEBOOK=\nWHATSAPP_ENABLED=false\nWHATSAPP_ADMIN_RECIPIENT=918803200035\nWHATSAPP_GRAPH_VERSION=\nWHATSAPP_PHONE_NUMBER_ID=\nWHATSAPP_ACCESS_TOKEN=\nWHATSAPP_APP_SECRET=\nWHATSAPP_VERIFY_TOKEN=\nWHATSAPP_TEMPLATE_LANGUAGE=en_US\n`,{flag:'wx',mode:0o600});console.log('Admin email:',email,'\nGenerated password (save privately now):',password,'\n.env.local created. Do not share this terminal output.');

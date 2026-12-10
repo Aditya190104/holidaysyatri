@@ -1,0 +1,16 @@
+import type {Metadata} from 'next';
+import {notFound} from 'next/navigation';
+import {pages} from '@/lib/pages';
+import {fleet,hotels,destinations,tours} from '@/lib/catalogue';
+import {PageIntro,ListingGrid,Button} from '@/components/ui';
+import BookingWidget,{DemoHistory} from '@/components/BookingWidget';
+import {TrackBooking} from '@/components/CustomerTools';
+import ContactPage from '@/components/ContactPage';
+import AboutPage from '@/components/AboutPage';
+import {faqs} from '@/lib/faqs';
+import {routeIdeas,routeHref} from '@/lib/route-ideas';
+import Photo from '@/components/Photo';
+import photos from '@/lib/photos.json';
+export function generateStaticParams(){return Object.keys(pages).map(section=>({section}));}
+export async function generateMetadata({params}:{params:Promise<{section:string}>}):Promise<Metadata>{const {section}=await params;return {title:pages[section]?.title??'Page not found',description:pages[section]?.description,alternates:{canonical:`/${section}`},...(['demo-enquiries','track-booking'].includes(section)?{robots:{index:false,follow:false}}:{})};}
+export default async function SectionPage({params,searchParams}:{params:Promise<{section:string}>;searchParams:Promise<Record<string,string|string[]|undefined>>}){const {section}=await params;if(!Object.hasOwn(pages,section))notFound();if(section==='contact')return <ContactPage/>;if(section==='about')return <AboutPage/>;const page=pages[section];const query=section==='cab-services'?await searchParams:{};const pickup=typeof query.pickup==='string'?query.pickup.slice(0,100):undefined;const drop=typeof query.drop==='string'?query.drop.slice(0,100):undefined;return <><PageIntro {...page}/><section className="wrap content-section">{section==='fleet'?<ListingGrid items={fleet} base="/fleet"/>:section==='hotels'?<><ListingGrid items={hotels} base="/hotels"/><div className="spaced"><BookingWidget initialType="hotel"/></div></>:section==='destinations'?<ListingGrid items={destinations} base="/destinations"/>:section==='cab-services'?<BookingWidget initialPickup={pickup} initialDrop={drop}/>:section==='routes'?<div className="route-list">{routeIdeas.map(({pickup,drop})=><a key={pickup+drop} href={routeHref(pickup,drop)}>{pickup} → {drop}<span>Request quote ↗</span></a>)}</div>:section==='tour-packages'?<><ListingGrid items={tours} base="/tour-packages"/><div className="spaced"><BookingWidget initialType="tour"/></div></>:section==='trip-planner'?<BookingWidget initialType="tour"/>:section==='track-booking'?<TrackBooking/>:section==='demo-enquiries'?<DemoHistory/>:section==='gallery'?<div className="cards">{[...fleet,...hotels,...destinations].map(item=><figure className="card" key={item.id}><Photo name={item.photo}/><figcaption className="card-body">{item.name}</figcaption></figure>)}</div>:section==='photo-credits'?<div className="faq-list">{Object.entries(photos).map(([key,photo])=><p key={key}><a href={photo.source}>{photo.alt} — Pexels ↗</a></p>)}</div>:section==='faqs'?<div className="faq-list">{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>:<div className="empty-panel"><p>{page.description}</p><Button href="/trip-planner">Plan your trip ↗</Button></div>}</section></>}

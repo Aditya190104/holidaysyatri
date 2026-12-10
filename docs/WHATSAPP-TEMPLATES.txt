@@ -1,0 +1,75 @@
+
+hy_cab_enquiry_v1
+🚗 NEW CAB BOOKING ENQUIRY
+
+Customer: {{1}}
+Phone: {{2}}
+Journey: {{3}}
+Pickup: {{4}}
+Destination: {{5}}
+Date: {{6}}
+Time: {{7}}
+Passengers: {{8}}
+Additional details: {{9}}
+Enquiry ID: {{10}}
+Submitted (IST): {{11}}
+
+Please contact the customer for confirmation.
+
+
+hy_hotel_enquiry_v1
+🏨 NEW HOTEL BOOKING ENQUIRY
+
+Customer: {{1}}
+Phone: {{2}}
+Destination: {{3}}
+Check-in: {{4}}
+Check-out: {{5}}
+Guests: {{6}}
+Rooms: {{7}}
+Additional details: {{8}}
+Enquiry ID: {{9}}
+Submitted (IST): {{10}}
+
+Please contact the customer for confirmation.
+
+
+hy_tour_enquiry_v1
+🏔️ NEW TOUR PACKAGE ENQUIRY
+
+Customer: {{1}}
+Phone: {{2}}
+Destination: {{3}}
+Package type: {{4}}
+Travel date: {{5}}
+Duration: {{6}}
+Travellers: {{7}}
+Additional details: {{8}}
+Enquiry ID: {{9}}
+Submitted (IST): {{10}}
+
+Please contact the customer for confirmation.
+
+
+hy_contact_enquiry_v1
+✉️ NEW CONTACT ENQUIRY
+
+Customer: {{1}}
+Phone: {{2}}
+Additional details: {{3}}
+Enquiry ID: {{4}}
+Submitted (IST): {{5}}
+
+Please contact the customer for confirmation.
+
+
+hy_enquiry_details_v1
+HOLIDAYSYATRI ENQUIRY — ADDITIONAL DETAILS
+
+Enquiry category: {{1}}
+Enquiry ID: {{2}}
+Part: {{3}}
+Details: {{4}}
+
+Additional information for the enquiry above.
+

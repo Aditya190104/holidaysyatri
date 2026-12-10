@@ -1,0 +1,452 @@
+[
+  {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "logo": 1778,
+    "fields": 6,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 3
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      }
+    ],
+    "tab": "cab"
+  },
+  {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "logo": 1778,
+    "fields": 6,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 3
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      }
+    ],
+    "tab": "hotel"
+  },
+  {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "logo": 1778,
+    "fields": 10,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 3
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      }
+    ],
+    "tab": "tour"
+  },
+  {
+    "width": 1280,
+    "scrollWidth": 1280,
+    "logo": 1778,
+    "fields": 6,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 3
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      }
+    ],
+    "tab": "cab"
+  },
+  {
+    "width": 1280,
+    "scrollWidth": 1280,
+    "logo": 1778,
+    "fields": 6,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 3
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      }
+    ],
+    "tab": "hotel"
+  },
+  {
+    "width": 1280,
+    "scrollWidth": 1280,
+    "logo": 1778,
+    "fields": 10,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 3
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      },
+      {
+        "cards": 4,
+        "cols": 4
+      }
+    ],
+    "tab": "tour"
+  },
+  {
+    "width": 1024,
+    "scrollWidth": 1024,
+    "logo": 1778,
+    "fields": 6,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 3
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      }
+    ],
+    "tab": "cab"
+  },
+  {
+    "width": 1024,
+    "scrollWidth": 1024,
+    "logo": 1778,
+    "fields": 6,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 3
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      }
+    ],
+    "tab": "hotel"
+  },
+  {
+    "width": 1024,
+    "scrollWidth": 1024,
+    "logo": 1778,
+    "fields": 10,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 3
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      }
+    ],
+    "tab": "tour"
+  },
+  {
+    "width": 768,
+    "scrollWidth": 768,
+    "logo": 1778,
+    "fields": 6,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 2
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      }
+    ],
+    "tab": "cab"
+  },
+  {
+    "width": 768,
+    "scrollWidth": 768,
+    "logo": 1778,
+    "fields": 6,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 2
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      }
+    ],
+    "tab": "hotel"
+  },
+  {
+    "width": 768,
+    "scrollWidth": 768,
+    "logo": 1778,
+    "fields": 10,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 2
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      },
+      {
+        "cards": 4,
+        "cols": 2
+      }
+    ],
+    "tab": "tour"
+  },
+  {
+    "width": 390,
+    "scrollWidth": 390,
+    "logo": 1778,
+    "fields": 6,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      }
+    ],
+    "tab": "cab"
+  },
+  {
+    "width": 390,
+    "scrollWidth": 390,
+    "logo": 1778,
+    "fields": 6,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      }
+    ],
+    "tab": "hotel"
+  },
+  {
+    "width": 390,
+    "scrollWidth": 390,
+    "logo": 1778,
+    "fields": 10,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      }
+    ],
+    "tab": "tour"
+  },
+  {
+    "width": 320,
+    "scrollWidth": 320,
+    "logo": 1778,
+    "fields": 6,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      }
+    ],
+    "tab": "cab"
+  },
+  {
+    "width": 320,
+    "scrollWidth": 320,
+    "logo": 1778,
+    "fields": 6,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      }
+    ],
+    "tab": "hotel"
+  },
+  {
+    "width": 320,
+    "scrollWidth": 320,
+    "logo": 1778,
+    "fields": 10,
+    "grids": [
+      {
+        "cards": 3,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      },
+      {
+        "cards": 4,
+        "cols": 1
+      }
+    ],
+    "tab": "tour"
+  }
+]

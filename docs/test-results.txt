@@ -1,0 +1,143 @@
+
+> holidaysyatri@0.3.0 test
+> node --experimental-strip-types --test tests/*.test.mjs
+
+TAP version 13
+# (node:2745) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2745) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: validate four enquiry types; irrelevant return date discarded
+ok 1 - validate four enquiry types; irrelevant return date discarded
+  ---
+  duration_ms: 21.142934
+  type: 'test'
+  ...
+# Subtest: reject bad data, obsolete listing, invalid consent, honeypot, invalid round trip and hotel dates
+ok 2 - reject bad data, obsolete listing, invalid consent, honeypot, invalid round trip and hotel dates
+  ---
+  duration_ms: 1.93638
+  type: 'test'
+  ...
+# Subtest: India business date is correct at UTC midnight boundary
+ok 3 - India business date is correct at UTC midnight boundary
+  ---
+  duration_ms: 0.292369
+  type: 'test'
+  ...
+# Subtest: persistent SQLite records, status history and private lookup
+ok 4 - persistent SQLite records, status history and private lookup
+  ---
+  duration_ms: 28.785535
+  type: 'test'
+  ...
+# Subtest: rate limit and session expiration / revocation
+ok 5 - rate limit and session expiration / revocation
+  ---
+  duration_ms: 1.348196
+  type: 'test'
+  ...
+# Subtest: only valid social profile URLs allowed
+ok 6 - only valid social profile URLs allowed
+  ---
+  duration_ms: 4.328475
+  type: 'test'
+  ...
+# Subtest: API request handlers: submissions, tracking, authorization, search, status, logout and CSRF
+ok 7 - API request handlers: submissions, tracking, authorization, search, status, logout and CSRF
+  ---
+  duration_ms: 181.961099
+  type: 'test'
+  ...
+# (node:2746) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: valid calendar dates
+ok 8 - valid calendar dates
+  ---
+  duration_ms: 1.247627
+  type: 'test'
+  ...
+# Subtest: date validation
+ok 9 - date validation
+  ---
+  duration_ms: 0.282931
+  type: 'test'
+  ...
+# Subtest: phone validation
+ok 10 - phone validation
+  ---
+  duration_ms: 0.335746
+  type: 'test'
+  ...
+# Subtest: malformed history and private field removal
+ok 11 - malformed history and private field removal
+  ---
+  duration_ms: 0.89985
+  type: 'test'
+  ...
+# Subtest: local date formatting
+ok 12 - local date formatting
+  ---
+  duration_ms: 0.209099
+  type: 'test'
+  ...
+# (node:2747) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: approved catalogue categories and order
+ok 13 - approved catalogue categories and order
+  ---
+  duration_ms: 1.31126
+  type: 'test'
+  ...
+# Subtest: all public Phase 1 sections and photo credits preserved
+ok 14 - all public Phase 1 sections and photo credits preserved
+  ---
+  duration_ms: 0.124649
+  type: 'test'
+  ...
+# Subtest: manifest photo sources have matching IDs and HTTPS URLs
+ok 15 - manifest photo sources have matching IDs and HTTPS URLs
+  ---
+  duration_ms: 0.771077
+  type: 'test'
+  ...
+# Subtest: approved logo asset is a PNG
+ok 16 - approved logo asset is a PNG
+  ---
+  duration_ms: 0.519007
+  type: 'test'
+  ...
+# (node:2778) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: one-way ignores return date and round trip requires it
+ok 17 - one-way ignores return date and round trip requires it
+  ---
+  duration_ms: 1.89675
+  type: 'test'
+  ...
+# Subtest: local cab needs pickup but not drop; invalid time and passenger counts fail
+ok 18 - local cab needs pickup but not drop; invalid time and passenger counts fail
+  ---
+  duration_ms: 0.267122
+  type: 'test'
+  ...
+# Subtest: hotel validates check-out, rooms and children
+ok 19 - hotel validates check-out, rooms and children
+  ---
+  duration_ms: 0.275395
+  type: 'test'
+  ...
+# Subtest: tour validates locations and duration
+ok 20 - tour validates locations and duration
+  ---
+  duration_ms: 0.25127
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 386.970173

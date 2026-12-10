@@ -1,0 +1,5 @@
+import type photos from './photos.json';
+export type BookingType = 'cab' | 'hotel' | 'tour';
+export type TripDetails = { pickup: string; drop: string; destination: string; date: string; checkout: string; time: string; passengers: string; rooms: string; tripType: string; returnDate: string; children: string; days: string; travelCategory: string; hotelRequired: string; cabRequired: string; vehiclePreference?: string; hotelPreference?: string; packageType?: string; requirements?: string; budget?: string };
+export type Listing = { id: string; name: string; description: string; photo: keyof typeof photos; tags: string[]; type: BookingType };
+export type DemoEnquiry = { id: string; type: BookingType; created: string };

@@ -1,0 +1,515 @@
+[
+  {
+    "width": 320,
+    "viewport": 320,
+    "railY": 272,
+    "railCenter": 320,
+    "railRight": 314,
+    "railHeight": 96,
+    "left": "16px",
+    "right": "16px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 272,
+    "tab": "cab",
+    "width_test": 320,
+    "height_test": 640
+  },
+  {
+    "width": 360,
+    "viewport": 360,
+    "railY": 342,
+    "railCenter": 390,
+    "railRight": 354,
+    "railHeight": 96,
+    "left": "16px",
+    "right": "16px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 342,
+    "tab": "cab",
+    "width_test": 360,
+    "height_test": 780
+  },
+  {
+    "width": 390,
+    "viewport": 390,
+    "railY": 374,
+    "railCenter": 422,
+    "railRight": 384,
+    "railHeight": 96,
+    "left": "16px",
+    "right": "16px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 374,
+    "tab": "cab",
+    "width_test": 390,
+    "height_test": 844
+  },
+  {
+    "width": 414,
+    "viewport": 414,
+    "railY": 400,
+    "railCenter": 448,
+    "railRight": 408,
+    "railHeight": 96,
+    "left": "16px",
+    "right": "16px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 400,
+    "tab": "cab",
+    "width_test": 414,
+    "height_test": 896
+  },
+  {
+    "width": 600,
+    "viewport": 600,
+    "railY": 402,
+    "railCenter": 450,
+    "railRight": 594,
+    "railHeight": 96,
+    "left": "16px",
+    "right": "16px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 402,
+    "tab": "cab",
+    "width_test": 600,
+    "height_test": 900
+  },
+  {
+    "width": 768,
+    "viewport": 768,
+    "railY": 461.5,
+    "railCenter": 512,
+    "railRight": 760,
+    "railHeight": 101,
+    "left": "28px",
+    "right": "28px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 461.5,
+    "tab": "cab",
+    "width_test": 768,
+    "height_test": 1024
+  },
+  {
+    "width": 860,
+    "viewport": 860,
+    "railY": 399.5,
+    "railCenter": 450,
+    "railRight": 852,
+    "railHeight": 101,
+    "left": "28px",
+    "right": "28px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 399.5,
+    "tab": "cab",
+    "width_test": 860,
+    "height_test": 900
+  },
+  {
+    "width": 1024,
+    "viewport": 1024,
+    "railY": 631,
+    "railCenter": 690.5,
+    "railRight": 1008,
+    "railHeight": 119,
+    "left": "40.96px",
+    "right": "86px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 631,
+    "tab": "cab",
+    "width_test": 1024,
+    "height_test": 768
+  },
+  {
+    "width": 1440,
+    "viewport": 1440,
+    "railY": 763,
+    "railCenter": 822.5,
+    "railRight": 1424,
+    "railHeight": 119,
+    "left": "56px",
+    "right": "56px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 763,
+    "tab": "cab",
+    "width_test": 1440,
+    "height_test": 900
+  },
+  {
+    "width": 320,
+    "viewport": 320,
+    "railY": 272,
+    "railCenter": 320,
+    "railRight": 314,
+    "railHeight": 96,
+    "left": "16px",
+    "right": "16px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 272,
+    "tab": "hotel",
+    "width_test": 320,
+    "height_test": 640
+  },
+  {
+    "width": 360,
+    "viewport": 360,
+    "railY": 342,
+    "railCenter": 390,
+    "railRight": 354,
+    "railHeight": 96,
+    "left": "16px",
+    "right": "16px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 342,
+    "tab": "hotel",
+    "width_test": 360,
+    "height_test": 780
+  },
+  {
+    "width": 390,
+    "viewport": 390,
+    "railY": 374,
+    "railCenter": 422,
+    "railRight": 384,
+    "railHeight": 96,
+    "left": "16px",
+    "right": "16px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 374,
+    "tab": "hotel",
+    "width_test": 390,
+    "height_test": 844
+  },
+  {
+    "width": 414,
+    "viewport": 414,
+    "railY": 400,
+    "railCenter": 448,
+    "railRight": 408,
+    "railHeight": 96,
+    "left": "16px",
+    "right": "16px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 400,
+    "tab": "hotel",
+    "width_test": 414,
+    "height_test": 896
+  },
+  {
+    "width": 600,
+    "viewport": 600,
+    "railY": 402,
+    "railCenter": 450,
+    "railRight": 594,
+    "railHeight": 96,
+    "left": "16px",
+    "right": "16px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 402,
+    "tab": "hotel",
+    "width_test": 600,
+    "height_test": 900
+  },
+  {
+    "width": 768,
+    "viewport": 768,
+    "railY": 461.5,
+    "railCenter": 512,
+    "railRight": 760,
+    "railHeight": 101,
+    "left": "28px",
+    "right": "28px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 461.5,
+    "tab": "hotel",
+    "width_test": 768,
+    "height_test": 1024
+  },
+  {
+    "width": 860,
+    "viewport": 860,
+    "railY": 399.5,
+    "railCenter": 450,
+    "railRight": 852,
+    "railHeight": 101,
+    "left": "28px",
+    "right": "28px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 399.5,
+    "tab": "hotel",
+    "width_test": 860,
+    "height_test": 900
+  },
+  {
+    "width": 1024,
+    "viewport": 1024,
+    "railY": 631,
+    "railCenter": 690.5,
+    "railRight": 1008,
+    "railHeight": 119,
+    "left": "40.96px",
+    "right": "86px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 631,
+    "tab": "hotel",
+    "width_test": 1024,
+    "height_test": 768
+  },
+  {
+    "width": 1440,
+    "viewport": 1440,
+    "railY": 763,
+    "railCenter": 822.5,
+    "railRight": 1424,
+    "railHeight": 119,
+    "left": "56px",
+    "right": "56px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 763,
+    "tab": "hotel",
+    "width_test": 1440,
+    "height_test": 900
+  },
+  {
+    "width": 320,
+    "viewport": 320,
+    "railY": 272,
+    "railCenter": 320,
+    "railRight": 314,
+    "railHeight": 96,
+    "left": "16px",
+    "right": "16px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 272,
+    "tab": "tour",
+    "width_test": 320,
+    "height_test": 640
+  },
+  {
+    "width": 360,
+    "viewport": 360,
+    "railY": 342,
+    "railCenter": 390,
+    "railRight": 354,
+    "railHeight": 96,
+    "left": "16px",
+    "right": "16px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 342,
+    "tab": "tour",
+    "width_test": 360,
+    "height_test": 780
+  },
+  {
+    "width": 390,
+    "viewport": 390,
+    "railY": 374,
+    "railCenter": 422,
+    "railRight": 384,
+    "railHeight": 96,
+    "left": "16px",
+    "right": "16px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 374,
+    "tab": "tour",
+    "width_test": 390,
+    "height_test": 844
+  },
+  {
+    "width": 414,
+    "viewport": 414,
+    "railY": 400,
+    "railCenter": 448,
+    "railRight": 408,
+    "railHeight": 96,
+    "left": "16px",
+    "right": "16px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 400,
+    "tab": "tour",
+    "width_test": 414,
+    "height_test": 896
+  },
+  {
+    "width": 600,
+    "viewport": 600,
+    "railY": 402,
+    "railCenter": 450,
+    "railRight": 594,
+    "railHeight": 96,
+    "left": "16px",
+    "right": "16px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 402,
+    "tab": "tour",
+    "width_test": 600,
+    "height_test": 900
+  },
+  {
+    "width": 768,
+    "viewport": 768,
+    "railY": 461.5,
+    "railCenter": 512,
+    "railRight": 760,
+    "railHeight": 101,
+    "left": "28px",
+    "right": "28px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 461.5,
+    "tab": "tour",
+    "width_test": 768,
+    "height_test": 1024
+  },
+  {
+    "width": 860,
+    "viewport": 860,
+    "railY": 399.5,
+    "railCenter": 450,
+    "railRight": 852,
+    "railHeight": 101,
+    "left": "28px",
+    "right": "28px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 399.5,
+    "tab": "tour",
+    "width_test": 860,
+    "height_test": 900
+  },
+  {
+    "width": 1024,
+    "viewport": 1024,
+    "railY": 631,
+    "railCenter": 690.5,
+    "railRight": 1008,
+    "railHeight": 119,
+    "left": "40.96px",
+    "right": "86px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 631,
+    "tab": "tour",
+    "width_test": 1024,
+    "height_test": 768
+  },
+  {
+    "width": 1440,
+    "viewport": 1440,
+    "railY": 763,
+    "railCenter": 822.5,
+    "railRight": 1424,
+    "railHeight": 119,
+    "left": "56px",
+    "right": "56px",
+    "position": "fixed",
+    "hrefs": [
+      "https://wa.me/918803200035",
+      "tel:+918803200035"
+    ],
+    "afterScrollY": 763,
+    "tab": "tour",
+    "width_test": 1440,
+    "height_test": 900
+  }
+]

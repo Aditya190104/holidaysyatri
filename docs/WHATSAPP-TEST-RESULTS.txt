@@ -1,0 +1,221 @@
+
+> holidaysyatri@0.4.0 test
+> node --experimental-strip-types --test tests/*.test.mjs
+
+TAP version 13
+# (node:4801) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4801) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: validate four enquiry types; irrelevant return date discarded
+ok 1 - validate four enquiry types; irrelevant return date discarded
+  ---
+  duration_ms: 22.590687
+  type: 'test'
+  ...
+# Subtest: reject bad data, obsolete listing, invalid consent, honeypot, invalid round trip and hotel dates
+ok 2 - reject bad data, obsolete listing, invalid consent, honeypot, invalid round trip and hotel dates
+  ---
+  duration_ms: 1.365332
+  type: 'test'
+  ...
+# Subtest: India business date is correct at UTC midnight boundary
+ok 3 - India business date is correct at UTC midnight boundary
+  ---
+  duration_ms: 0.196179
+  type: 'test'
+  ...
+# Subtest: persistent SQLite records, status history and private lookup
+ok 4 - persistent SQLite records, status history and private lookup
+  ---
+  duration_ms: 17.866664
+  type: 'test'
+  ...
+# Subtest: rate limit and session expiration / revocation
+ok 5 - rate limit and session expiration / revocation
+  ---
+  duration_ms: 1.172326
+  type: 'test'
+  ...
+# Subtest: only valid social profile URLs allowed
+ok 6 - only valid social profile URLs allowed
+  ---
+  duration_ms: 0.198937
+  type: 'test'
+  ...
+# Subtest: API request handlers: submissions, tracking, authorization, search, status, logout and CSRF
+ok 7 - API request handlers: submissions, tracking, authorization, search, status, logout and CSRF
+  ---
+  duration_ms: 235.235116
+  type: 'test'
+  ...
+# (node:4802) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: valid calendar dates
+ok 8 - valid calendar dates
+  ---
+  duration_ms: 1.278204
+  type: 'test'
+  ...
+# Subtest: date validation
+ok 9 - date validation
+  ---
+  duration_ms: 0.266963
+  type: 'test'
+  ...
+# Subtest: phone validation
+ok 10 - phone validation
+  ---
+  duration_ms: 0.535375
+  type: 'test'
+  ...
+# Subtest: malformed history and private field removal
+ok 11 - malformed history and private field removal
+  ---
+  duration_ms: 0.958277
+  type: 'test'
+  ...
+# Subtest: local date formatting
+ok 12 - local date formatting
+  ---
+  duration_ms: 0.212885
+  type: 'test'
+  ...
+# (node:4803) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: approved catalogue categories and order
+ok 13 - approved catalogue categories and order
+  ---
+  duration_ms: 1.636122
+  type: 'test'
+  ...
+# Subtest: all public Phase 1 sections and photo credits preserved
+ok 14 - all public Phase 1 sections and photo credits preserved
+  ---
+  duration_ms: 0.177321
+  type: 'test'
+  ...
+# Subtest: manifest photo sources have matching IDs and HTTPS URLs
+ok 15 - manifest photo sources have matching IDs and HTTPS URLs
+  ---
+  duration_ms: 0.702216
+  type: 'test'
+  ...
+# Subtest: approved logo asset is a PNG
+ok 16 - approved logo asset is a PNG
+  ---
+  duration_ms: 0.487409
+  type: 'test'
+  ...
+# (node:4834) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4834) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: approved phone and WhatsApp links are identical across contact channels
+ok 17 - approved phone and WhatsApp links are identical across contact channels
+  ---
+  duration_ms: 0.693637
+  type: 'test'
+  ...
+# Subtest: contact subject is optional and safely validated with the message
+ok 18 - contact subject is optional and safely validated with the message
+  ---
+  duration_ms: 0.890232
+  type: 'test'
+  ...
+# Subtest: contact configuration accepts only email syntax and Google Maps share embed URLs
+ok 19 - contact configuration accepts only email syntax and Google Maps share embed URLs
+  ---
+  duration_ms: 0.436556
+  type: 'test'
+  ...
+# Subtest: contact backend accepts optional email, validates details and persists subject in SQLite
+ok 20 - contact backend accepts optional email, validates details and persists subject in SQLite
+  ---
+  duration_ms: 60.209299
+  type: 'test'
+  ...
+# (node:4840) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: one-way ignores return date and round trip requires it
+ok 21 - one-way ignores return date and round trip requires it
+  ---
+  duration_ms: 2.236919
+  type: 'test'
+  ...
+# Subtest: local cab needs pickup but not drop; invalid time and passenger counts fail
+ok 22 - local cab needs pickup but not drop; invalid time and passenger counts fail
+  ---
+  duration_ms: 0.355065
+  type: 'test'
+  ...
+# Subtest: hotel validates check-out, rooms and children
+ok 23 - hotel validates check-out, rooms and children
+  ---
+  duration_ms: 0.402906
+  type: 'test'
+  ...
+# Subtest: tour validates locations and duration
+ok 24 - tour validates locations and duration
+  ---
+  duration_ms: 0.243899
+  type: 'test'
+  ...
+# (node:4856) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:4856) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: three distinct template bodies contain their correct fields and all supplied preferences
+ok 25 - three distinct template bodies contain their correct fields and all supplied preferences
+  ---
+  duration_ms: 16.595671
+  type: 'test'
+  ...
+# Subtest: optional empty fields omitted and long requirements are preserved in continuation parts
+ok 26 - optional empty fields omitted and long requirements are preserved in continuation parts
+  ---
+  duration_ms: 1.074343
+  type: 'test'
+  ...
+# Subtest: category preferences validated, legacy IDs still readable, duplicate enqueue atomic
+ok 27 - category preferences validated, legacy IDs still readable, duplicate enqueue atomic
+  ---
+  duration_ms: 7.169891
+  type: 'test'
+  ...
+# Subtest: Cloud API transport posts approved template payloads to fixed admin, no duplicate send
+ok 28 - Cloud API transport posts approved template payloads to fixed admin, no duplicate send
+  ---
+  duration_ms: 19.618213
+  type: 'test'
+  ...
+# Subtest: unconfigured/rejected/unknown alerts never lose the stored enquiry
+ok 29 - unconfigured/rejected/unknown alerts never lose the stored enquiry
+  ---
+  duration_ms: 2.887807
+  type: 'test'
+  ...
+# Subtest: signed status events advance accepted to delivered/read, reject wrong recipient, ignore regressions
+ok 30 - signed status events advance accepted to delivered/read, reject wrong recipient, ignore regressions
+  ---
+  duration_ms: 2.572828
+  type: 'test'
+  ...
+# Subtest: ambiguous HTTP outcome is reconciled by signed opaque callback
+ok 31 - ambiguous HTTP outcome is reconciled by signed opaque callback
+  ---
+  duration_ms: 1.717799
+  type: 'test'
+  ...
+# Subtest: HTTP handler saves each category, deduplicates and verifies webhook signatures; transport isolated to test
+ok 32 - HTTP handler saves each category, deduplicates and verifies webhook signatures; transport isolated to test
+  ---
+  duration_ms: 13.805934
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 604.198386

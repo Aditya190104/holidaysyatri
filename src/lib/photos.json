@@ -1,0 +1,98 @@
+{
+  "hero": {
+    "id": 38715204,
+    "alt": "SUV on a mountain road in Ladakh",
+    "source": "https://www.pexels.com/photo/suv-on-mountain-road-in-ladakh-s-majestic-landscape-38715204/",
+    "url": "https://images.pexels.com/photos/38715204/pexels-photo-38715204.jpeg?auto=compress&cs=tinysrgb&w=1800"
+  },
+  "sedan": {
+    "id": 9544521,
+    "alt": "White sedan beside a scenic road",
+    "source": "https://www.pexels.com/photo/white-car-on-the-roadside-9544521/",
+    "url": "https://images.pexels.com/photos/9544521/pexels-photo-9544521.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  "suv": {
+    "id": 35425971,
+    "alt": "SUV on a scenic road in Himachal Pradesh",
+    "source": "https://www.pexels.com/photo/suv-on-scenic-road-in-himachal-pradesh-35425971/",
+    "url": "https://images.pexels.com/photos/35425971/pexels-photo-35425971.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  "premium": {
+    "id": 4809802,
+    "alt": "Luxury white sedan",
+    "source": "https://www.pexels.com/photo/white-mercedez-benz-car-parked-in-an-empty-parking-lot-4809802/",
+    "url": "https://images.pexels.com/photos/4809802/pexels-photo-4809802.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  "mountain": {
+    "id": 13081039,
+    "alt": "Mountain resort nestled among rugged peaks in India",
+    "source": "https://www.pexels.com/photo/scenic-view-of-a-resort-in-the-mountains-13081039/",
+    "url": "https://images.pexels.com/photos/13081039/pexels-photo-13081039.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  "luxury": {
+    "id": 14904586,
+    "alt": "Luxury hotel exterior and pool",
+    "source": "https://www.pexels.com/photo/luxurious-hotel-with-swimming-pool-14904586/",
+    "url": "https://images.pexels.com/photos/14904586/pexels-photo-14904586.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  "budget": {
+    "id": 28054887,
+    "alt": "Simple twin bedroom",
+    "source": "https://www.pexels.com/photo/two-beds-in-a-room-with-white-walls-28054887/",
+    "url": "https://images.pexels.com/photos/28054887/pexels-photo-28054887.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  "family-hotel": {
+    "id": 34909685,
+    "alt": "Twin bedroom with balcony",
+    "source": "https://www.pexels.com/photo/cozy-hotel-room-with-twin-beds-and-balcony-view-34909685/",
+    "url": "https://images.pexels.com/photos/34909685/pexels-photo-34909685.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  "manali": {
+    "id": 32464426,
+    "alt": "Sunlit mountains overlooking Manali",
+    "source": "https://www.pexels.com/photo/sunlit-himalayan-mountains-overlooking-manali-town-32464426/",
+    "url": "https://images.pexels.com/photos/32464426/pexels-photo-32464426.jpeg?auto=compress&cs=tinysrgb&w=800"
+  },
+  "shimla": {
+    "id": 12068509,
+    "alt": "Hillside town of Shimla",
+    "source": "https://www.pexels.com/photo/aerial-photography-of-a-town-under-blue-sky-12068509/",
+    "url": "https://images.pexels.com/photos/12068509/pexels-photo-12068509.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  "dalhousie": {
+    "id": 30104593,
+    "alt": "Khajjiar meadow near Dalhousie",
+    "source": "https://www.pexels.com/photo/scenic-view-of-khajjiar-meadow-in-himachal-pradesh-30104593/",
+    "url": "https://images.pexels.com/photos/30104593/pexels-photo-30104593.jpeg?auto=compress&cs=tinysrgb&w=800"
+  },
+  "family": {
+    "id": 30225582,
+    "alt": "Family walking on a beach; travel inspiration",
+    "source": "https://www.pexels.com/photo/family-enjoying-a-day-at-the-beach-together-30225582/",
+    "url": "https://images.pexels.com/photos/30225582/pexels-photo-30225582.jpeg?auto=compress&cs=tinysrgb&w=800"
+  },
+  "honeymoon": {
+    "id": 2174660,
+    "alt": "Couple walking on a Goa beach",
+    "source": "https://www.pexels.com/photo/man-and-woman-standing-on-seashore-near-mountain-covered-with-coconut-trees-2174660/",
+    "url": "https://images.pexels.com/photos/2174660/pexels-photo-2174660.jpeg?auto=compress&cs=tinysrgb&w=800"
+  },
+  "adventure": {
+    "id": 7787407,
+    "alt": "Hikers with trekking poles; travel inspiration",
+    "source": "https://www.pexels.com/photo/a-couple-trekking-7787407/",
+    "url": "https://images.pexels.com/photos/7787407/pexels-photo-7787407.jpeg?auto=compress&cs=tinysrgb&w=800"
+  },
+  "weekend": {
+    "id": 35131049,
+    "alt": "Mountain lodge in Himachal Pradesh",
+    "source": "https://www.pexels.com/photo/scenic-mountain-retreat-in-himachal-pradesh-35131049/",
+    "url": "https://images.pexels.com/photos/35131049/pexels-photo-35131049.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  "srinagar": {
+    "id": 28316197,
+    "alt": "Traditional houseboats on Dal Lake, Srinagar",
+    "source": "https://www.pexels.com/photo/a-boat-is-floating-on-the-water-with-houses-on-it-28316197/",
+    "url": "https://images.pexels.com/photos/28316197/pexels-photo-28316197.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  }
+}
