@@ -1,11 +1,21 @@
 'use client';
 import {useState} from 'react';
+import Image from 'next/image';
+import {vehicles} from '@/lib/vehicles';
 import photos from '@/lib/photos.json';
 import localPhotos from '@/lib/local-photos.json';
 export type PhotoKey=keyof typeof photos;
 export default function Photo({name,className='',priority=false}:{name:PhotoKey;className?:string;priority?:boolean}){
  const photo=photos[name]; const local=(localPhotos as Record<string,string>)[name];
  const [failed,setFailed]=useState<string[]>([]);
+ if(Object.hasOwn(vehicles,name)){
+   const vehicle=vehicles[name as keyof typeof vehicles];
+   return <div className={`photo vehicle-photo ${className}`}>
+     <Image src={vehicle.src} alt={vehicle.alt} width={1344} height={800}
+       sizes="(max-width: 699px) 94vw, (max-width: 1040px) 46vw, 420px"
+       loading={priority?'eager':'lazy'}/>
+   </div>;
+ }
  const src=[local,photo.url].find(x=>x&&!failed.includes(x));
  const remote=src===photo.url;
  const widths=priority?[640,1024,1800]:[480,800,1200];

@@ -1,0 +1,16 @@
+import Link from 'next/link';
+import {destinations} from '@/lib/catalogue';
+import PackageBrowser from '@/components/PackageBrowser';
+export const metadata={title:'Holiday packages & indicative prices',alternates:{canonical:'/packages'}};
+export default async function Packages({searchParams}:{searchParams:Promise<{destination?:string}>}){
+  const {destination}=await searchParams;
+  const initial=destinations.find(d=>d.id===destination)?.name??'';
+  return <div className="wrap hy-page">
+    <div className="hy-heading"><small>HolidaysYatri / Handpicked stays</small>
+      <h1>Holiday packages</h1>
+      <p>From cedar trails to quiet mornings on Dal Lake. Compare local stays, sightseeing and private transfers for two or more travellers.</p>
+    </div>
+    <PackageBrowser key={initial} initial={initial}/>
+    <Link className="hy-tour-link" href="/tour-packages">Browse custom tours and travel styles →</Link>
+  </div>
+}

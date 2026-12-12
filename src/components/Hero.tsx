@@ -1,4 +1,24 @@
-import type {ReactNode} from 'react';
-import {Button} from './ui';
-import Photo from './Photo';
-export default function Hero({children}:{children?:ReactNode}){return <section className="hero hero-modern" aria-labelledby="hero-title"><div className="wrap hero-layout"><div className="hero-copy"><div className="eyebrow">Your trusted travel partner</div><h1 id="hero-title">Go Further.<br/><em>Travel Better.</em></h1><p>Every journey deserves a little more. Discover your next ride, a beautiful stay and a holiday planned around you.</p><div className="hero-actions"><Button href="#booking" variant="light">Find Your Ride <span aria-hidden="true">↗</span></Button><Button href="/destinations" variant="hero-outline">Explore Destinations <span aria-hidden="true">→</span></Button></div><div className="hero-benefits"><span>Cab & taxi</span><span>Hotel stays</span><span>Tailor-made holidays</span></div><div className="hero-photo"><Photo name="hero" priority/><span className="hero-photo-caption">The road to your next adventure <small>Travel inspiration</small></span></div></div><div className="hero-booking" id="booking"><div className="booking-intro"><div><div className="eyebrow">Make it yours</div><h2>Plan your journey</h2><p>Choose how you want to travel.</p></div><span className="booking-badge">01 / PLAN</span></div>{children}</div></div></section>}
+import Image from 'next/image';
+import QuoteLink from './QuoteLink';
+import {destinations} from '@/lib/catalogue';
+
+export default function Hero(){
+  return <section className="journey-hero" aria-labelledby="hero-title">
+    <Image src="/packages/37466126.webp" alt="Snow-capped peaks above the forests of Manali" fill priority sizes="100vw"/>
+    <div className="wrap">
+      <div className="journey-kicker">HolidaysYatri by V Cabs</div>
+      <h1 id="hero-title">Your next journey<br/><em>starts here.</em></h1>
+      <p>Find a mountain stay, a ride you can count on and a holiday that fits your budget.</p>
+      <form action="/packages" className="journey-search">
+        <label>Where would you like to go?
+          <select name="destination" defaultValue="">
+            <option value="">All destinations</option>
+            {destinations.map(d=><option key={d.id} value={d.id}>{d.name}</option>)}
+          </select>
+        </label>
+        <button>Explore Packages <span aria-hidden="true">→</span></button>
+      </form>
+      <div className="journey-direct"><QuoteLink>Plan My Trip ↗</QuoteLink><a href="#booking">Find a cab or hotel ↓</a></div>
+    </div>
+  </section>
+}

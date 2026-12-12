@@ -1,3 +1,4 @@
+import {consultationDetails} from '../consultation.ts';
 import {validateContactDetails} from '../contact-validation.ts';
 import {validateTrip,validPhone,businessDate} from '../booking.ts';
 import type {BookingType,TripDetails} from '../types';
@@ -20,7 +21,7 @@ export function validateEnquiry(raw:unknown,today=indiaDate()):Enquiry{
  const source=raw.details;const selected=text(raw.selected,100);const allowed=type==='cab'?fleet:type==='hotel'?hotels:type==='tour'?[...destinations,...tours]:[];
  if(raw.selected && (!selected||!allowed.some(x=>x.name===selected)))throw Error('Select a valid travel category.');
  let details:Record<string,string>={};
- if(type==='contact'){details=validateContactDetails(source);}
+ if(type==='contact'){details=source.consultation===true?consultationDetails(source,phone,email,today):validateContactDetails(source);}
  else {
  const keys=type==='cab'?['pickup','drop','date','time','passengers','tripType','returnDate','vehiclePreference']:type==='hotel'?['destination','date','checkout','rooms','passengers','children','hotelPreference','requirements']:['pickup','destination','date','days','passengers','travelCategory','hotelRequired','cabRequired','requirements','budget','packageType'];
  for(const key of keys){const limit=key==='requirements'?2000:100; if(source[key]!==undefined&&(typeof source[key]!=='string'||(source[key] as string).length>limit))throw Error('Invalid travel details.');details[key]=text(source[key],limit);}

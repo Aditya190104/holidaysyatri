@@ -1,0 +1,29 @@
+'use client';
+import {priceFor} from '@/lib/package-offers';
+import {OfferBadge,RateLine,usePricingTime} from './PackagePrice';
+import QuoteLink from './QuoteLink';
+import Link from 'next/link';
+import Image from 'next/image';
+import type { Holiday } from '@/lib/packages';
+
+export default function PackageCard({trip:t}:{trip:Holiday}){
+  const rate=priceFor(t,usePricingTime());
+  const [id,alt]=t.photos[0];
+  return <article className="hy-card">
+    <div className="hy-picture">
+      <Image src={'/packages/'+id+'.webp'} alt={alt} width={1280} height={800} sizes="(max-width: 679px) 94vw, (max-width: 1049px) 46vw, 400px"/>
+      <OfferBadge rate={rate} card/>
+      <strong>{t.duration}</strong>
+    </div>
+    <div className="hy-body">
+      <small>{t.destination}</small><h3>{t.title}</h3>
+      <p>{t.highlights}</p>
+      <div className="hy-facts">{t.hotel} hotel · {t.meals} · Private cab</div>
+      <RateLine rate={rate}/>
+      <p>Twin sharing · Confirm rates with our team</p>
+      <div className="hy-actions"><Link href={'/packages/'+t.slug} aria-label={'View details for '+t.title}>View details</Link>
+        <a href={t.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={'Enquire on WhatsApp about '+t.title}>WhatsApp ↗</a></div>
+      <QuoteLink className="consult-link" packageId={t.slug}>Request Quote →</QuoteLink>
+    </div>
+  </article>
+}
