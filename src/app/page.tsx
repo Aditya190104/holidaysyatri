@@ -1,6 +1,7 @@
 import WinterCampaign from '@/components/WinterCampaign';
 import PackageCard from '@/components/PackageCard';
-import {packages} from '@/lib/packages';
+import {featuredPackages} from '@/lib/packages';
+import OfferNotice from '@/components/OfferNotice';
 import Hero from '@/components/Hero';
 import BookingWidget from '@/components/BookingWidget';
 import Reveal from '@/components/Reveal';
@@ -12,12 +13,12 @@ function ServiceIcon({kind}:{kind:string}){return <svg viewBox="0 0 32 32" width
 import {routeIdeas,routeHref} from '@/lib/route-ideas';
 import {faqs} from '@/lib/faqs';
 import {pageMetadata,origin,brand,homeSeoTitle} from '@/lib/seo';
-import {businessPhone} from '@/lib/business';
+import {businessContact,businessPhone} from '@/lib/business';
 export const metadata=pageMetadata('/','HolidaysYatri | Affordable Tour Packages & Cab Booking',
   'Explore affordable Himachal tour packages, Shimla, Manali and Dalhousie holidays with comfortable stays and private cab services. Plan your trip with HolidaysYatri by V Cabs!',homeSeoTitle);
 const agency={
   '@context':'https://schema.org','@type':'TravelAgency',name:brand,url:origin,
-  telephone:businessPhone,logo:origin+'/assets/approved-logo.png',
+  telephone:businessPhone,email:businessContact().email,logo:origin+'/assets/approved-logo.png',
   mainEntityOfPage:{'@type':'WebPage',url:origin+'/',name:homeSeoTitle}
 };
 export default function Home(){return <>
@@ -25,7 +26,8 @@ export default function Home(){return <>
 <Hero/><Reveal/><WinterCampaign/>
 <section className="home-section" id="packages"><div className="wrap">
   <SectionHeading eyebrow="Featured stays" title="Explore our holiday packages" description="Discover beautiful destinations with affordable stays and memorable experiences."/>
-  <div className="hy-grid hy-featured">{packages.slice(0,4).map(trip=><PackageCard key={trip.slug} trip={trip}/>)}</div>
+  <OfferNotice/>
+  <div className="hy-grid hy-featured">{featuredPackages.map(trip=><PackageCard key={trip.slug} trip={trip}/>)}</div>
   <div className="hy-all"><Button href="/packages">View all packages →</Button></div>
 </div></section>
 <section className="home-section" id="destinations"><div className="wrap"><SectionHeading eyebrow="Explore India" title="Popular destinations" description="Discover the Himalayan hills of Himachal Pradesh and the breathtaking landscapes of Kashmir." action={<Button href="/destinations" variant="outline">All destinations ↗</Button>}/><ListingGrid items={destinations} base="/destinations"/></div></section>
@@ -35,7 +37,7 @@ export default function Home(){return <>
   <div id="booking"><h3>Plan your journey</h3><BookingWidget/></div>
 </div></section>
 <div className="wrap">
-<details className="travel-extra"><summary>Compare our fleet</summary><section className="home-section" id="cabs"><div className="wrap"><SectionHeading eyebrow="01 / On the road" title="Find your perfect ride." description="Explore ride categories. Vehicle photographs are illustrative; actual models and capacities are confirmed when quoted." action={<Button href="/fleet" variant="outline">View all vehicles ↗</Button>}/><ListingGrid items={fleet} base="/fleet" balanced/></div></section></details>
+<details className="travel-extra"><summary>Compare our cars</summary><section className="home-section" id="cabs"><div className="wrap"><SectionHeading eyebrow="01 / On the road" title="Find your perfect ride." description="Explore ride categories. Vehicle photographs are illustrative; actual models and capacities are confirmed when quoted." action={<Button href="/fleet" variant="outline">View all vehicles ↗</Button>}/><ListingGrid items={fleet} base="/fleet" balanced/></div></section></details>
 <details className="travel-extra"><summary>Explore hotel categories</summary><section className="home-section subtle" id="hotels"><div className="wrap"><SectionHeading eyebrow="02 / Stay somewhere special" title="A place to call your own." description="Browse stay styles. Images are inspiration, not confirmed hotel partners or available rooms." action={<Button href="/hotels" variant="outline">Explore stays ↗</Button>}/><ListingGrid items={hotels} base="/hotels" balanced/></div></section></details>
 <details className="travel-extra"><summary>Custom tours and holiday styles</summary><section className="home-section subtle" id="tours"><div className="wrap"><SectionHeading eyebrow="04 / Made for you" title="Holidays worth remembering." description="Travel ideas to customise. Destinations, itinerary, duration, inclusions and prices are subject to a personalised quote." action={<Button href="/tour-packages" variant="outline">Explore tours ↗</Button>}/><ListingGrid items={tours} base="/tour-packages"/></div></section></details>
 <details className="travel-extra"><summary>How it works</summary><section className="home-section"><div className="wrap"><SectionHeading eyebrow="Simple steps" title="How it works." description="Send your requirements, review a quotation and confirm with our team."/><div className="steps">{[['01','Tell us your plans','Choose cab, hotel or tour and enter your travel details.'],['02','Get a tailored quote','Our team reviews your request and prepares a quotation.'],['03','Confirm your journey','A booking will only be confirmed after business approval.']].map(([n,t,d])=><article key={t}><span className="step-number">{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></div></section></details>

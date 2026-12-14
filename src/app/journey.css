@@ -214,6 +214,10 @@ html:root{scroll-padding-top:var(--journey-offset)}
 @media(min-width:1360px){.floating-contact{background-color:transparent}}
 .home-section.services-section{background:var(--paper)}
 .hy-controls,.booking,.steps article,.about-highlight,.contact-channel,.travel-extra[open]{background:#fff}
+.about-highlights-grid{gap:16px}
+.about-highlight strong{color:#081f52}
+.about-highlight span:last-child{color:#425574}
+.about-highlight .about-highlight-icon{color:#946000;background:#fff4cf;border-color:#efd188}
 .travel-extra[open]{border-radius:18px;padding-inline:clamp(14px,2vw,26px)}
 .travel-extra[open] .home-section{background:transparent}
 .hy-controls,.hy-card,.cards .card,.contact-channel,.steps article,.about-highlight,.contact-form-card{border-color:var(--line);box-shadow:0 5px 20px #392d1710}

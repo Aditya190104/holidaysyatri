@@ -6,7 +6,8 @@ import Link from 'next/link';
 import {businessDate} from '@/lib/booking';
 import {businessTel,businessWhatsApp} from '@/lib/business';
 import {choices,consultationDetails} from '@/lib/consultation';
-import {packages} from '@/lib/packages';
+import {destinationById} from '@/lib/catalogue';
+import {allPackages as packages} from '@/lib/packages';
 import {consultationEvent} from './QuoteLink';
 
 const failure="We're sorry, we couldn't submit your enquiry right now. Please try again or contact our team directly.";
@@ -46,9 +47,8 @@ export default function Consultation(){
       if(el.open||document.querySelector('dialog[open]'))return;
       const args=(event as CustomEvent|undefined)?.detail;
       const context=packages.find(t=>t.slug===(args?.packageId||path.split('/packages/')[1]));
-      const place=packages.find(t=>path==='/destinations/'+t.place)?.destination;
-      const choice=document.querySelector<HTMLSelectElement>('.journey-search select')?.value;
-      const initial=context?.destination||place||packages.find(t=>t.place===choice)?.destination||'';
+      const choice=document.querySelector<HTMLSelectElement>('.journey-search select, .hy-controls select[name=destination]')?.value;
+      const initial=context?.destination||destinationById(path.split('/destinations/')[1]||choice)?.name||'';
       opener.current=args?.trigger||null;
       try{sessionStorage.setItem(seen,'1')}catch{}
       if(locked.current||pendingResult.current){

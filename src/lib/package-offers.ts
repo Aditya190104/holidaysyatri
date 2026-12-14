@@ -1,4 +1,4 @@
-import type {Holiday} from './packages.ts';
+import type {Holiday,PackageListing} from './packages.ts';
 
 export type Offer={
   status:'draft'|'approved';
@@ -31,9 +31,9 @@ export function priceFor(trip:Holiday, now:number, offer=approved[trip.slug]){
 }
 
 // A live offer takes priority over display-only badges. Never derive a new price here.
-export function cardBadge(trip:Holiday, rate:ReturnType<typeof priceFor>){
-  const discount=trip.cardDiscount;
-  if(rate.badge || !discount)return rate;
+export function cardBadge(trip:PackageListing, rate:ReturnType<typeof priceFor>|null, localPreview=false){
+  const discount=trip.cardDiscount??(localPreview && 'draftDiscount' in trip?trip.draftDiscount:undefined);
+  if(rate?.badge || !discount)return rate??{badge:'',big:false};
   return {badge:discount+'% OFF',big:discount===30};
 }
 

@@ -1,9 +1,9 @@
-import PackagePrice from '@/components/PackagePrice';
+import PackagePrice,{ProposedRate} from '@/components/PackagePrice';
 import QuoteLink from '@/components/QuoteLink';
 import Link from 'next/link';
 import Image from 'next/image';
 import {notFound} from 'next/navigation';
-import {packages} from '@/lib/packages';
+import {allPackages as packages} from '@/lib/packages';
 import PackageForm from '@/components/PackageForm';
 
 type Props={params:Promise<{slug:string}>};
@@ -19,6 +19,27 @@ export async function generateMetadata(props:Props){
 }
 export default async function Detail(props:Props){
   const t=await findTrip(props);
+  if(!('price' in t)){
+    const [id,alt]=t.photos[0];
+    return <div className="wrap hy-page hy-detail">
+      <Link href="/packages">← All holiday packages</Link>
+      <div className="hy-heading">
+        <small>{t.destination} · {t.duration}</small>
+        <h1>{t.title}</h1><p>{t.highlights}</p>
+        <ProposedRate amount={t.proposedPrice}/>
+      </div>
+      <div className="hy-custom">
+        <Image src={'/packages/'+id+'.webp'} alt={alt} width={1280} height={800} sizes="(max-width:800px) 94vw, 740px"/>
+        <div className="hy-quote">
+          <h2>Plan your visit to {t.destination}</h2>
+          <p>Share your travel dates, group size and preferred pickup point. Tell us if you would like a hotel, breakfast or a private cab.</p>
+          <p>Our team will confirm the itinerary, availability, inclusions and price per person in your quote.</p>
+          <QuoteLink className="consult-link" packageId={t.slug}>Request Quote →</QuoteLink>
+          <a className="hy-chat" href={t.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        </div>
+      </div>
+    </div>;
+  }
   return <div className="wrap hy-page hy-detail">
     <Link href="/packages">← All holiday packages</Link>
     <div className="hy-heading"><small>{t.destination} · {t.duration}</small>

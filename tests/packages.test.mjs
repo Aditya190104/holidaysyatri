@@ -1,12 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
-import {packages} from '../src/lib/packages.ts';
+import {packages,featuredPackages,allPackages} from '../src/lib/packages.ts';
 import {destinations} from '../src/lib/catalogue.ts';
 
-test('approved destinations have multiple complete itineraries and local photos',()=>{
+test('each destination has one featured package and priced itineraries retain local photos',()=>{
   assert.equal(new Set(packages.map(p=>p.slug)).size,packages.length);
-  for(const d of destinations) assert.ok(packages.filter(p=>p.destination===d.name).length>=2);
+  assert.equal(new Set(destinations.map(d=>d.name)).size,6);
+  for(const d of destinations){
+    const featured=featuredPackages.filter(p=>p.place===d.id);
+    assert.equal(featured.length,1);
+    assert.equal(featured[0].destination,d.name);
+    assert.ok(allPackages.filter(p=>p.place===d.id).every(p=>p.destination===d.name));
+    if('price' in featured[0])assert.ok(packages.filter(p=>p.place===d.id).length>=2);
+  }
   for(const p of packages){
     assert.equal(p.itinerary.length,p.nights+1);
     assert.ok(p.price>=7999&&p.price<=25000);
@@ -65,5 +72,36 @@ test('all nine cards show their catalogue badge without device or hostname check
     assert.equal(rate.price,trip.price);
     const active={...rate,badge:'20% OFF',big:false};
     assert.equal(cardBadge(trip,active),active);
+  }
+});
+
+test('six featured cards keep the first four prices and separate proposed estimates',async()=>{
+  const {featuredPackages,customPackages,allPackages,badgeFields}=await import('../src/lib/packages.ts');
+  const {consultationDetails}=await import('../src/lib/consultation.ts');
+  assert.deepEqual(featuredPackages,[...packages.slice(0,4),...customPackages]);
+  assert.equal(featuredPackages.length,6);
+  assert.equal(new Set(allPackages.map(t=>t.slug)).size,11);
+  assert.deepEqual(customPackages.map(t=>[t.destination,t.duration,t.proposedPrice]),[
+    ['Kasol','3 days / 2 nights',6999],['Manikaran Sahib','2 days / 1 night',5499]
+  ]);
+  for(const t of customPackages){
+    for(const key of ['price','hotel','meals','itinerary'])assert.ok(!(key in t));
+    assert.equal(cardBadge(t,null).badge,'');
+    const percent=t.place==='kasol'?18:20;
+    const draft={...t,draftDiscount:percent};
+    assert.equal(cardBadge(draft,null).badge,'');
+    assert.deepEqual(cardBadge(draft,null,true),{badge:percent+'% OFF',big:false});
+    const approved={...t,...badgeFields({percent,status:'approved'})};
+    assert.deepEqual(cardBadge(approved,null),{badge:percent+'% OFF',big:false});
+    const chat=new URL(t.whatsapp);
+    assert.equal(chat.origin+chat.pathname,'https://wa.me/918803200035');
+    assert.ok(chat.searchParams.get('text').includes(t.title));
+    assert.ok(chat.searchParams.get('text').includes(t.duration));
+    assert.ok(existsSync(new URL('../public/packages/'+t.photos[0][0]+'.webp',import.meta.url)));
+    const data={packageId:t.slug,destination:t.destination,passengers:'2',date:'2099-04-05'};
+    const build=d=>consultationDetails(d,'9876543210','qa@example.invalid');
+    assert.ok(build(data).message.includes(t.title));
+    assert.ok(build(data).message.includes(t.duration));
+    assert.throws(()=>build({...data,destination:'Manali'}));
   }
 });

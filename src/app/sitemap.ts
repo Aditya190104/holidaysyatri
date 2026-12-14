@@ -1,4 +1,4 @@
-import {packages} from '@/lib/packages';
+import {allPackages as packages} from '@/lib/packages';
 import type {MetadataRoute} from 'next';
 import {pages} from '@/lib/pages';
 import {fleet,hotels,destinations,tours} from '@/lib/catalogue';

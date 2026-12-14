@@ -1,7 +1,8 @@
 import {businessDate,validDate,validPhone} from './booking.ts';
-import {packages} from './packages.ts';
+import {destinations} from './catalogue.ts';
+import {allPackages as packages} from './packages.ts';
 
-export const choices=['Shimla','Manali','Dalhousie & Khajjiar','Srinagar','Other'];
+export const choices=[...destinations.map(d=>d.name),'Other'];
 
 export function consultationDetails(source:Record<string,unknown>,phone:string,email:string,today=businessDate()){
   const field=(key:string)=>typeof source[key]==='string'?source[key].trim():'';

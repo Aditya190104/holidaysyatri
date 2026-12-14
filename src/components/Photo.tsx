@@ -4,10 +4,18 @@ import Image from 'next/image';
 import {vehicles} from '@/lib/vehicles';
 import photos from '@/lib/photos.json';
 import localPhotos from '@/lib/local-photos.json';
-export type PhotoKey=keyof typeof photos;
+import {destinationPhotos} from '@/lib/catalogue';
+import type {Listing} from '@/lib/types';
+export type PhotoKey=Listing['photo'];
 export default function Photo({name,className='',priority=false}:{name:PhotoKey;className?:string;priority?:boolean}){
- const photo=photos[name]; const local=(localPhotos as Record<string,string>)[name];
  const [failed,setFailed]=useState<string[]>([]);
+ if(Object.hasOwn(destinationPhotos,name)){
+   return <div className={`photo ${className}`}>
+     <Image src={'/packages/'+name+'.webp'} alt={destinationPhotos[name as keyof typeof destinationPhotos]}
+       width={1280} height={800} sizes="(max-width: 700px) 94vw, 580px" loading={priority?'eager':'lazy'}/>
+   </div>;
+ }
+ const photo=photos[name as keyof typeof photos]; const local=(localPhotos as Record<string,string>)[name];
  if(Object.hasOwn(vehicles,name)){
    const vehicle=vehicles[name as keyof typeof vehicles];
    return <div className={`photo vehicle-photo ${className}`}>

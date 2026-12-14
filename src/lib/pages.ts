@@ -1,7 +1,7 @@
 export const pages:Record<string,{title:string;description:string}>={
  about:{title:'About HolidaysYatri',description:'Learn how HolidaysYatri.in by V Cabs helps you plan comfortable rides, hotel stays and memorable holidays through personalised travel enquiries.'},
  'cab-services':{title:'Cab services',description:'Request cab services: one way, round trip, local, outstation and airport transfers.'},
- fleet:{title:'Our fleet',description:'Explore our vehicle categories. Images are illustrative; specific vehicles and capacities are confirmed when quoted.'},
+ fleet:{title:'Our Cars',description:'Explore our vehicle categories. Images are illustrative; specific vehicles and capacities are confirmed when quoted.'},
  hotels:{title:'Hotels',description:'Explore accommodation categories and request a personalised hotel quote. Images are illustrative.'},
  destinations:{title:'Destinations',description:'Discover destinations and request a personalised itinerary.'},
  'tour-packages':{title:'Tour packages',description:'Explore holiday styles and request an itinerary and quotation.'},

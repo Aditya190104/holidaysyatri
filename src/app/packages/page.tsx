@@ -1,12 +1,12 @@
 import Link from 'next/link';
-import {destinations} from '@/lib/catalogue';
+import {destinationById} from '@/lib/catalogue';
 import PackageBrowser from '@/components/PackageBrowser';
 import {pageMetadata} from '@/lib/seo';
 export const metadata=pageMetadata('/packages','Holiday Packages | HolidaysYatri',
-  'Compare holiday packages for Shimla, Manali, Dalhousie and Srinagar by destination, duration and budget. Request a personalised quote.');
+  'Compare holiday packages for Shimla, Manali, Dalhousie, Srinagar, Kasol and Manikaran Sahib by destination, duration and budget. Request a personalised quote.');
 export default async function Packages({searchParams}:{searchParams:Promise<{destination?:string}>}){
   const {destination}=await searchParams;
-  const initial=destinations.find(d=>d.id===destination)?.name??'';
+  const initial=destinationById(destination)?.id??'';
   return <div className="wrap hy-page">
     <div className="hy-heading"><small>HolidaysYatri / Handpicked stays</small>
       <h1>Holiday packages</h1>

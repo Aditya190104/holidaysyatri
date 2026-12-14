@@ -32,7 +32,14 @@ export default function PackagePrice({trip}:{trip:Holiday}){
   return <><OfferBadge rate={rate}/><RateLine rate={rate}/></>;
 }
 
-export function RateLine({rate}:{rate:Rate}){
+export function ProposedRate({amount}:{amount:number}){
+  return <>
+    <RateLine rate={{amount:'₹'+amount.toLocaleString('en-IN')}}/>
+    <p>Proposed estimate · Pending approval</p>
+  </>;
+}
+
+export function RateLine({rate}:{rate:{amount:string;original?:string;terms?:string}}){
   return <>
     <div className="hy-rate">{rate.original?<del aria-label={'Original price '+rate.original}>{rate.original}</del>:'Indicative from '}
       <strong>{rate.amount}</strong> / person

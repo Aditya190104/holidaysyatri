@@ -52,8 +52,6 @@ body:has(.hy-detail) .foot{padding-bottom:100px}
 .hy-quote{position:sticky;top:104px}
 }
 @media(min-width:1050px){.hy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1260px){.hy-featured{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.hy-featured .hy-body{padding:14px}.hy-featured .hy-actions a{font-size:13px}}
-@media(min-width:1050px) and (max-width:1259px){.hy-featured{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){html:has(.hy-page){scroll-behavior:smooth}}
 
 @media(max-width:679px){
@@ -69,3 +67,40 @@ body:has(.hy-detail) .foot{padding-bottom:100px}
   html:has(.hy-detail){scroll-padding-bottom:90px}
 }
 @media(max-height:850px){.hy-quote{position:static}}
+
+/* Share content tracks within each featured row so wrapping never offsets prices or actions. */
+.hy-featured .hy-body h3{text-wrap:balance}
+@media(min-width:701px){
+  @supports(grid-template-rows:subgrid){
+    .hy-featured .hy-card,.hy-featured .hy-body{
+      display:grid;grid-template-rows:subgrid;row-gap:0;grid-template-columns:minmax(0,1fr);
+    }
+    .hy-featured .hy-card{grid-row:span 8}
+    .hy-featured .hy-body{grid-row:span 7}
+    .hy-featured .hy-facts{margin-top:0}
+  }
+}
+.hy-offer-note{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 18px;
+  margin:0 0 24px;padding:22px 26px;border:1px solid #edcf82;border-radius:18px;
+  background:linear-gradient(110deg,#fff2c8,#fffaf0 76%);color:var(--deep);
+}
+.hy-offer-note svg{
+  grid-row:1/4;color:#aa7000;background:#fffaf0;border:1px solid #f2d58b;
+  box-sizing:border-box;width:54px;height:54px;padding:11px;border-radius:16px;
+}
+.hy-offer-note h2{margin:0;color:inherit;font:800 clamp(17px,2vw,24px)/1.22 system-ui;letter-spacing:.02em;text-wrap:balance}
+.hy-offer-note strong{font:italic 600 18px/1.35 Georgia,serif}
+.hy-offer-note p{margin:0;color:inherit;font:400 14px/1.55 system-ui;max-width:98ch}
+.hy-card .hy-actions{margin-top:10px}
+.hy-custom{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:24px;align-items:start}
+.hy-custom img{width:100%;height:auto;border-radius:20px}
+.hy-custom .hy-quote{margin:0;position:static}
+.hy-custom .hy-quote p{margin:12px 0}
+.hy-custom .hy-quote .consult-link{width:100%}
+@media(max-width:800px){
+  .hy-custom{grid-template-columns:minmax(0,1fr);gap:16px}
+  .hy-offer-note{padding:16px;gap:9px 12px;margin-bottom:18px;align-items:center}
+  .hy-offer-note svg{grid-row:1;width:42px;height:42px;padding:8px;border-radius:12px}
+  .hy-offer-note :is(strong,p){grid-column:1/-1}
+}

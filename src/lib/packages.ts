@@ -1,4 +1,4 @@
-import { destinations } from './catalogue.ts';
+import { destinationById, destinationPhotos } from './catalogue.ts';
 import { businessWhatsApp } from './business.ts';
 
 const places = {
@@ -46,7 +46,8 @@ const places = {
 
 type Place = keyof typeof places;
 // Confirmed for package card display at all widths. These percentages do not set selling prices.
-const cardDiscounts:Partial<Record<string,18|20|25|30>>={
+type CardDiscount=18|20|25|30;
+const cardDiscounts:Partial<Record<string,CardDiscount>>={
   'ridge-weekend':18,
   'mountain-escape':20,
   'meadow-break':25,
@@ -59,7 +60,7 @@ const cardDiscounts:Partial<Record<string,18|20|25|30>>={
 };
 function trip(place:Place, slug:string, title:string, nights:number, price:number, hotel:string, label:string, highlights:string, dinner=false, upgraded=false) {
   const info=places[place];
-  const destination=destinations.find(d=>d.id===place)!.name;
+  const destination=destinationById(place)!.name;
   const itinerary=[info.arrival,...info.days.slice(0,nights-1),
     'Departure • Have breakfast, check out and transfer back to '+info.pickup+'.'];
   return {place,slug,title,nights,price,cardDiscount:cardDiscounts[slug],
@@ -83,3 +84,39 @@ export const packages=[
   trip('srinagar','lake-retreat','Lake Retreat',5,22999,'Deluxe','Room upgrade','Dal Lake shikara · Pari Mahal · Old city',true,true)
 ];
 export type Holiday=typeof packages[number];
+
+type BadgeProposal={percent:CardDiscount;status:'draft'|'approved'};
+
+// Only approved percentages enter the public card data.
+export function badgeFields(discount:BadgeProposal){
+  return {
+    cardDiscount:discount.status==='approved'?discount.percent:undefined,
+    draftDiscount:process.env.NODE_ENV==='development' && discount.status==='draft'?discount.percent:undefined
+  };
+}
+
+// Planning estimates only. Keep separate from supplier-backed rates and discount calculations.
+function customTrip(place:keyof typeof destinationPhotos,slug:string,title:string,highlights:string,
+  {nights,proposedPrice,discount}:{nights:number;proposedPrice:number;discount:BadgeProposal}){
+  const destination=destinationById(place)!.name;
+  const duration=(nights+1)+' days / '+nights+(nights===1?' night':' nights');
+  return {
+    place,slug,destination,title,highlights,nights,duration,proposedPrice,
+    ...badgeFields(discount),
+    photos:[[place,destinationPhotos[place]]] as const,
+    whatsapp:businessWhatsApp+'?text='+encodeURIComponent(
+      'Hello HolidaysYatri, please share a quote for '+title+' in '+destination+' ('+duration+'). My dates and group size are ')
+  };
+}
+
+export const customPackages=[
+  customTrip('kasol','parvati-valley-escape','Parvati Valley Escape',
+    'Parvati River · Himachal Pradesh',
+    {nights:2,proposedPrice:6999,discount:{percent:18,status:'draft'}}),
+  customTrip('manikaran-sahib','spiritual-mountain-retreat','Spiritual Mountain Retreat',
+    'Gurudwara Manikaran Sahib · Parvati Valley',
+    {nights:1,proposedPrice:5499,discount:{percent:20,status:'draft'}})
+];
+export const allPackages=[...packages,...customPackages];
+export const featuredPackages=[...packages.slice(0,4),...customPackages];
+export type PackageListing=typeof allPackages[number];
