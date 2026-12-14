@@ -112,10 +112,10 @@ function customTrip(place:keyof typeof destinationPhotos,slug:string,title:strin
 export const customPackages=[
   customTrip('kasol','parvati-valley-escape','Parvati Valley Escape',
     'Parvati River · Himachal Pradesh',
-    {nights:2,proposedPrice:6999,discount:{percent:18,status:'draft'}}),
+    {nights:2,proposedPrice:6999,discount:{percent:18,status:'approved'}}),
   customTrip('manikaran-sahib','spiritual-mountain-retreat','Spiritual Mountain Retreat',
     'Gurudwara Manikaran Sahib · Parvati Valley',
-    {nights:1,proposedPrice:5499,discount:{percent:20,status:'draft'}})
+    {nights:1,proposedPrice:5499,discount:{percent:20,status:'approved'}})
 ];
 export const allPackages=[...packages,...customPackages];
 export const featuredPackages=[...packages.slice(0,4),...customPackages];

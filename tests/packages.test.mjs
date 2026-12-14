@@ -86,9 +86,9 @@ test('six featured cards keep the first four prices and separate proposed estima
   ]);
   for(const t of customPackages){
     for(const key of ['price','hotel','meals','itinerary'])assert.ok(!(key in t));
-    assert.equal(cardBadge(t,null).badge,'');
     const percent=t.place==='kasol'?18:20;
-    const draft={...t,draftDiscount:percent};
+    assert.deepEqual(cardBadge(t,null),{badge:percent+'% OFF',big:false});
+    const draft={...t,...badgeFields({percent,status:'draft'}),draftDiscount:percent};
     assert.equal(cardBadge(draft,null).badge,'');
     assert.deepEqual(cardBadge(draft,null,true),{badge:percent+'% OFF',big:false});
     const approved={...t,...badgeFields({percent,status:'approved'})};
