@@ -45,8 +45,8 @@ const places = {
 } as const;
 
 type Place = keyof typeof places;
-// Confirmed for mobile card display only. These percentages do not set selling prices.
-const mobileCardDiscounts:Partial<Record<string,18|20|25|30>>={
+// Confirmed for package card display at all widths. These percentages do not set selling prices.
+const cardDiscounts:Partial<Record<string,18|20|25|30>>={
   'ridge-weekend':18,
   'mountain-escape':20,
   'meadow-break':25,
@@ -62,8 +62,8 @@ function trip(place:Place, slug:string, title:string, nights:number, price:numbe
   const destination=destinations.find(d=>d.id===place)!.name;
   const itinerary=[info.arrival,...info.days.slice(0,nights-1),
     'Departure • Have breakfast, check out and transfer back to '+info.pickup+'.'];
-  return {place,slug,title,nights,price,mobileDiscount:mobileCardDiscounts[slug],
-    proposedDiscount:mobileCardDiscounts[slug],hotel,label,highlights,destination,itinerary,upgraded,
+  return {place,slug,title,nights,price,cardDiscount:cardDiscounts[slug],
+    proposedDiscount:cardDiscounts[slug],hotel,label,highlights,destination,itinerary,upgraded,
     pickup:info.pickup,season:info.season,photos:nights>3?[...info.photos].reverse():info.photos,
     meals:dinner?'Breakfast & dinner':'Breakfast',
     duration:(nights+1)+' days / '+nights+' nights',

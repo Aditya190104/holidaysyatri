@@ -54,20 +54,16 @@ test('all campaign previews leave indicative prices unchanged',()=>{
   }
 });
 
-test('public mobile cards and local previews show confirmed badges without changing prices or desktop',()=>{
+test('all nine cards show their catalogue badge without device or hostname checks',()=>{
   assert.equal(packages.length,9);
   for(const trip of packages){
     const rate=priceFor(trip,0);
-    const local=cardBadge(trip,rate,true);
-    assert.equal(local.badge,trip.proposedDiscount+'% OFF');
-    assert.equal(local.big,trip.proposedDiscount===30);
-    assert.deepEqual(cardBadge(trip,rate,false,true),local);
-    assert.equal(cardBadge({...trip,mobileDiscount:undefined},rate,false,true).badge,'');
-    assert.equal(cardBadge(trip,rate,false).badge,'');
+    const badge=cardBadge(trip,rate);
+    assert.equal(badge.badge,trip.proposedDiscount+'% OFF');
+    assert.equal(badge.big,trip.proposedDiscount===30);
+    assert.equal(cardBadge({...trip,cardDiscount:undefined},rate).badge,'');
     assert.equal(rate.price,trip.price);
     const active={...rate,badge:'20% OFF',big:false};
-    assert.equal(cardBadge(trip,active,true),active);
-    assert.equal(cardBadge(trip,active,false),active);
-    assert.equal(cardBadge(trip,active,false,true),active);
+    assert.equal(cardBadge(trip,active),active);
   }
 });

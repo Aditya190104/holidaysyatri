@@ -31,8 +31,8 @@ export function priceFor(trip:Holiday, now:number, offer=approved[trip.slug]){
 }
 
 // A live offer takes priority over display-only badges. Never derive a new price here.
-export function cardBadge(trip:Holiday, rate:ReturnType<typeof priceFor>, local:boolean, mobile=false){
-  const discount=mobile?trip.mobileDiscount:local?trip.proposedDiscount:undefined;
+export function cardBadge(trip:Holiday, rate:ReturnType<typeof priceFor>){
+  const discount=trip.cardDiscount;
   if(rate.badge || !discount)return rate;
   return {badge:discount+'% OFF',big:discount===30};
 }
