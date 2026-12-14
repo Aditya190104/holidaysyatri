@@ -1,0 +1,146 @@
+/* Match the existing hamburger breakpoint. Keep all desktop rules in the original sheets. */
+.journey-dock,.search-pin,.mobile-cab {display:none}
+@media (max-width:1023px) {
+  html:root {
+    --dock-space:calc(104px + env(safe-area-inset-bottom,0px));
+    --journey-offset:calc(76px + env(safe-area-inset-top,0px));
+    scroll-padding-bottom:var(--dock-space);
+  }
+  .journey-nav {
+    padding-top:env(safe-area-inset-top,0px);
+    padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px);
+    box-shadow:0 3px 18px #03173812;
+  }
+  .journey-row.wrap {height:64px;width:94%;padding:0;gap:5px}
+  .journey-row .brand img {width:clamp(136px,43vw,175px)}
+  .journey-row .journey-plan {min-height:44px;border-radius:14px;padding-inline:12px;font-size:13px}
+  .journey-toggle {border-radius:14px;color:var(--deep);min-width:44px}
+  .journey-toggle[aria-expanded=true] {background:#fff3cd}
+  .journey-links {max-height:calc(100dvh - var(--journey-offset) - env(safe-area-inset-bottom));overscroll-behavior:contain;padding:10px 6vw 22px}
+  .journey-links>a,.journey-services button {min-height:48px;font-size:16px}
+  .journey-quick a {border-radius:16px}
+  .journey-dock {
+    display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:center;
+    position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+    left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));
+    margin:auto;max-width:490px;height:68px;background:white;border:1px solid #112b5212;
+    border-radius:36px;padding:0 6px;box-shadow:0 7px 32px #031b4130,0 2px 6px #031b410a;
+  }
+  .journey-dock :is(a,button) {
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    gap:4px;height:56px;min-width:0;padding:0;border:0;background:none;
+    color:#536278;font:600 11px/1.2 system-ui;border-radius:24px;touch-action:manipulation;
+  }
+  .journey-dock [aria-current] {color:var(--deep);font-weight:800}
+  .journey-dock [aria-current] svg {fill:#ffe49a;stroke-width:2}
+  .journey-dock .dock-chat {
+    width:60px;height:60px;justify-self:center;transform:translateY(-15px);
+    background:#12b963;border:5px solid white;border-radius:50%;color:white;
+    box-shadow:0 5px 14px #08653833;
+  }
+  .dock-chat svg {width:31px;height:31px}
+  body:has(:is(dialog[open],.journey-links.open,form:focus-within,.hy-controls:focus-within)) .journey-dock,
+  body:has(.admin-panel) .journey-dock {display:none}
+  /* Keep the package-specific actions in the page flow instead of stacking fixed bars. */
+  .hy-detail .hy-dock {position:static;visibility:visible;box-shadow:none;padding:14px;border-radius:18px}
+  body .foot,body:has(.hy-detail) .foot {padding-bottom:var(--dock-space)}
+  .foot .foot-grid {gap:24px 16px}
+  .foot a:not(.brand,.social-icon) {display:flex;align-items:center;min-height:44px;line-height:1.35}
+  .foot .foot-grid>div:first-child {grid-column:1/-1}
+  .foot .social-row {margin-top:16px}
+
+  .journey-hero {text-align:center;padding:clamp(58px,12svh,118px) 0 12px;background:var(--surface)}
+  .journey-hero>img {height:calc(100% - 168px)!important;object-position:58% 55%}
+  .journey-hero:before {
+    bottom:168px;
+    background:linear-gradient(180deg,#03183942,#071e467d 38%,#061d44ab 75%,#071e46ed);
+  }
+  #main-content .journey-hero .wrap {max-width:540px;width:91%;padding:0}
+  .journey-hero .journey-kicker {color:white;justify-content:center;gap:10px;font-size:11px;letter-spacing:.14em}
+  .journey-hero .journey-kicker:after,.journey-hero .journey-kicker:before {content:'';width:23px;height:2px;background:var(--gold)}
+  .journey-hero h1 {font-size:clamp(30px,9.75vw,57px);line-height:1.07;margin:17px auto 14px;text-shadow:0 2px 12px #03193840}
+  .journey-hero em {display:inline-block;font-size:1.16em;color:#ffd050}
+  .journey-hero p {font-size:clamp(15px,3.9vw,18px);line-height:1.5;max-width:35ch;margin:0 auto;text-wrap:balance;color:white}
+  .journey-search {
+    flex-direction:column;gap:12px;text-align:left;margin:30px auto 13px;
+    padding:18px 16px 16px;border-radius:24px;box-shadow:0 7px 24px #041d4517;
+  }
+  .journey-search label {position:relative;font:650 13px/1.45 system-ui;color:var(--deep);flex:auto}
+  .journey-search .search-pin {display:grid;position:absolute;bottom:15px;left:15px;pointer-events:none;color:var(--deep)}
+  .search-pin svg {width:20px;height:20px}
+  .journey-search select {
+    margin-top:8px;min-height:50px;border-radius:15px;background:#f5f3ee;
+    padding:0 8px 0 42px;border-right:12px solid transparent;font-size:16px;font-weight:600;
+  }
+  .journey-search button {width:100%;min-height:52px;border-radius:15px;gap:14px;font-size:16px}
+  .journey-direct {justify-content:center;gap:0;flex-wrap:nowrap}
+  .journey-direct a,.journey-direct a:first-child {color:var(--deep);font-size:14px;text-decoration:none;border:0;padding:0 16px}
+  .journey-direct:before {content:'';height:18px;width:1px;background:#c9c5b9;order:1}
+  .journey-direct a:last-child {order:2}
+  .journey-direct a:last-child span:first-child {display:none}
+  .journey-direct a:last-child .mobile-cab {display:inline}
+  .journey-direct a:hover {color:var(--deep);text-decoration:underline}
+
+  .home-section {padding-block:36px}
+  .home-section .section-head {gap:14px;margin-bottom:20px}
+  .home-section .section-head h2,.callout h2 {font-size:clamp(28px,7.65vw,40px);line-height:1.12;text-wrap:balance}
+  .section-head p,.card-body p,.hy-card p,.steps article p,.about-highlight p {line-height:1.55;font-size:15px}
+  .winter-wrap {padding-top:14px}
+  .winter-banner,.callout,.cards .card,.hy-card,.booking,.contact-form-card,.contact-info-card {
+    border-radius:22px;box-shadow:0 5px 20px #061e4610;
+  }
+  .cards,.hy-grid.hy-featured,.about-highlights-grid,.contact-channels {gap:18px}
+  .cards:not(.vehicle-grid) .card .art,.hy-card .hy-picture img {aspect-ratio:16/10;object-fit:cover}
+  .cards:not(.vehicle-grid) .destination-card .art {aspect-ratio:3/2}
+  .cards .card .card-body,.hy-card .hy-body,.about-highlight,.contact-channel {padding:18px}
+  .card-bottom .btn,.hy-card .consult-link,.hy-actions a,.contact-channel a {min-height:46px;border-radius:13px}
+  .card-bottom .btn {width:100%}
+  .travel-extra>summary {display:flex;justify-content:space-between;align-items:center;gap:14px;list-style:none;font-size:16px;line-height:1.4;padding:17px 2px}
+  .travel-extra>summary::-webkit-details-marker {display:none}
+  .travel-extra>summary:after {content:'+';display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:50%;color:var(--deep);background:#fff0be;font:500 22px system-ui}
+  .travel-extra[open]>summary:after {content:'−'}
+  .travel-extra[open] {padding-inline:10px}
+  .travel-extra .home-section {padding-top:6px}
+  .services-section .steps a {display:inline-flex;align-items:center;min-height:44px}
+  .booking :is(input,select,textarea),.contact-page :is(input,select,textarea) {font-size:16px;min-width:0}
+  .about-page .about-title,.contact-page .contact-title {text-wrap:balance;line-height:1.12}
+  .about-hero-media,.contact-map {border-radius:20px;overflow:hidden}
+}
+@media (max-width:600px) {
+  .steps article {padding:18px}
+  .steps article:has(.service-icon,.step-number) {display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-content:start}
+  .steps article :is(.service-icon,.step-number) {grid-row:1/4;margin:0}
+  .steps article :is(h3,p,a) {grid-column:2;margin:0;text-align:left}
+  .steps article h3 {font-size:19px;margin-bottom:5px}
+  .steps article p {font-size:14px}
+  .foot .foot-grid>div:last-child {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .foot .foot-grid>div:last-child>:first-child {grid-column:1/-1}
+}
+@media (max-width:359px) {
+  .journey-row .journey-plan {font-size:12px;padding-inline:9px}
+  .journey-direct a,.journey-direct a:first-child {font-size:13px;padding-inline:11px}
+  .journey-search {padding:14px}
+  .journey-hero .journey-kicker {font-size:10px}
+  .hy-card .hy-body,.cards .card .card-body {padding:14px}
+}
+@media (max-width:1023px) and (max-height:680px) {
+  .journey-hero {padding-top:clamp(22px,calc(50svh - 260px),62px)}
+  .journey-hero h1 {margin-block:10px}
+  .journey-hero p {font-size:14px}
+  .journey-search {margin-block:18px 6px;padding:13px;gap:9px}
+  .journey-search button {min-height:48px}
+}
+@media (max-width:1023px) and (max-height:480px) {
+  .journey-dock {height:54px;bottom:calc(5px + env(safe-area-inset-bottom,0px))}
+  .journey-dock .dock-chat {width:50px;height:50px;transform:translateY(-6px)}
+  .journey-dock :is(button,a:not(.dock-chat)) {height:48px;flex-direction:row}
+}
+@media (max-width:1023px) and (prefers-reduced-motion:no-preference) {
+  html:root {scroll-behavior:smooth}
+  .journey-dock :is(a,button),.card,.hy-card,.contact-channel {transition:scale .18s ease,box-shadow .18s ease}
+  .journey-dock :is(a,button):active,.card:active,.hy-card:active,.contact-channel:active {scale:.98}
+}
+@media (max-width:1023px) and (prefers-reduced-motion:reduce) {
+  html:root {scroll-behavior:auto}
+  .journey-links,.journey-services *,.journey-dock * {animation:none!important;transition:none!important}
+}

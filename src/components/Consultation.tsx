@@ -9,6 +9,21 @@ import {choices,consultationDetails} from '@/lib/consultation';
 import {packages} from '@/lib/packages';
 import {consultationEvent} from './QuoteLink';
 
+const failure="We're sorry, we couldn't submit your enquiry right now. Please try again or contact our team directly.";
+
+function ContactOptions({reference}:{reference?:string}){
+  return <div className="consult-options">
+    <a href={businessWhatsApp} target="_blank" rel="noreferrer" onClick={event=>{
+      // Only construct the draft on a deliberate click. Keep personal details out of the URL.
+      const text=reference?'Hello HolidaysYatri, please help me with enquiry '+reference+'.':
+        'Hello HolidaysYatri, I need help submitting my travel enquiry.';
+      event.currentTarget.href=businessWhatsApp+'?text='+encodeURIComponent(text);
+    }}>WhatsApp</a>
+    <a href={businessTel}>Call us</a>
+    <small>Press Send in WhatsApp to share your message.</small>
+  </div>;
+}
+
 const seen='hy-consultation-seen';
 export default function Consultation(){
   const path=usePathname();
@@ -55,11 +70,13 @@ export default function Consultation(){
     function stop(){clearTimeout(timer)}
     if(path==='/'){
       timer=window.setTimeout(()=>{
+        // Keep the mobile landing screen clear until a traveller requests a quote.
+        if(matchMedia('(max-width: 1023px)').matches)return;
         try{if(sessionStorage.getItem(seen))return}catch{return}
-        if(document.hidden||window.scrollY<80||document.querySelector(
+        if(document.hidden||document.querySelector(
           'dialog[open],.journey-links.open,[aria-expanded=true],form:focus-within,[aria-busy=true],button:disabled[type=submit]'))return;
         show();
-      },18000);
+      },300);
       document.addEventListener('input',stop,true);
       document.addEventListener('submit',stop,true);
     }
@@ -79,14 +96,20 @@ export default function Consultation(){
       if(!viewport||!el.open)return;
       el.style.setProperty('--visible-height',viewport.height+'px');
       el.style.setProperty('--visible-top',viewport.offsetTop+'px');
-      if(el.contains(document.activeElement))document.activeElement?.scrollIntoView({block:'nearest'});
+      if(document.activeElement===el.querySelector('.consult-success'))el.scrollTop=0;
+      else if(el.contains(document.activeElement))document.activeElement?.scrollIntoView({block:'nearest'});
     }
     el.addEventListener('toggle',adjust);
     viewport?.addEventListener('resize',adjust);
     return ()=>{el.removeEventListener('toggle',adjust);viewport?.removeEventListener('resize',adjust)};
   },[]);
   useEffect(()=>{
-    if(reference||error)modal.current?.querySelector<HTMLElement>('[role=status],[role=alert]')?.focus();
+    const dialog=modal.current;
+    if(!dialog)return;
+    if(reference){
+      dialog.querySelector<HTMLElement>('[role=status]')?.focus({preventScroll:true});
+      dialog.scrollTop=0;
+    }else if(error)dialog.querySelector<HTMLElement>('[role=alert]')?.focus();
   },[reference,error]);
 
   function close(){
@@ -118,14 +141,12 @@ export default function Consultation(){
       const res=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({type:'contact',name,phone,email,details,consent:get('consent')==='on',website:get('website')})});
       const data=await res.json();
-      if(!res.ok){
-        setError(res.status===400?data.error:res.status===429?'Please wait a few minutes before trying again.':
-          'We couldn’t save your request. Please try again later or contact us on WhatsApp.');
+      if(!res.ok || data?.saved!==true || typeof data.reference!=='string' || !/^HY-CONTACT-[A-F0-9]{32}$/i.test(data.reference)){
+        setError(res.status===429?'Please wait a few minutes before trying again.':failure);
         return;
       }
-      if(data.saved!==true||!/^HY-CONTACT-[A-F0-9]{32}$/i.test(data.reference))throw Error();
       setReference(data.reference);
-    }catch{setError('We couldn’t verify your request. Please check your connection or contact us before submitting again.')}
+    }catch{setError(failure)}
     finally{locked.current=false;setBusy(false)}
   }
 
@@ -137,10 +158,11 @@ export default function Consultation(){
       </div>
       <div className="consult-content">
       {reference?<div className="consult-success" role="status" tabIndex={-1}>
-        <span aria-hidden="true">✓</span><h2 id="consult-heading">Enquiry received</h2>
-        <p>Our team will check availability and contact you with a quote. Save this reference to track your enquiry.</p>
-        <strong>{reference}</strong>
-        <Link className="consult-submit" href="/track-booking" onClick={close}>Track my enquiry →</Link>
+        <span aria-hidden="true">✓</span><h2 id="consult-heading">Thank You! Your Holiday Journey Starts Here!</h2>
+        <p>Thank you for choosing HolidaysYatri by V Cabs. Your travel enquiry has been received successfully. Our travel team will contact you shortly to help plan your perfect getaway.</p>
+        <div className="consult-reference">Enquiry reference<strong>{reference}</strong></div>
+        <ContactOptions reference={reference}/>
+        <Link className="consult-track" href="/track-booking" onClick={close}>Track my enquiry →</Link>
       </div>:<>
         <h2 id="consult-heading" tabIndex={-1}>Let's plan your perfect getaway.</h2>
         <p>Tell us where you want to go, and our travel experts will help you plan your perfect holiday.</p>
@@ -162,7 +184,7 @@ export default function Consultation(){
               <span>I agree to share my details with HolidaysYatri, including via WhatsApp, for this enquiry. <a href="/privacy-policy" target="_blank" rel="noreferrer">Privacy notice</a></span>
             </label>
           </fieldset>
-          {error&&<div role="alert" tabIndex={-1}>{error} <a href={businessWhatsApp} target="_blank" rel="noreferrer">WhatsApp</a> · <a href={businessTel}>Call us</a></div>}
+          {error&&<div role="alert" tabIndex={-1}>{error}<ContactOptions/></div>}
           <button type="submit" className="consult-submit" disabled={busy}>{busy?'Sending your request…':'Get Free Quote →'}</button>
         </form>
         <div className="consult-foot">No commitment required. <Link href="/trip-planner" onClick={close}>Use the full trip planner</Link></div>

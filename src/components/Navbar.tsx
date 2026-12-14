@@ -1,12 +1,23 @@
 'use client';
 import {businessTel,businessWhatsApp} from '@/lib/business';
 import QuoteLink from './QuoteLink';
+import {ContactIcon} from './ContactIcons';
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {useEffect,useRef,useState} from 'react';
 export function Brand(){return <Link className="brand" href="/" aria-label="HolidaysYatri.in by V Cabs home"><img src="/assets/approved-logo.png" width={1778} height={601} alt="HolidaysYatri By V Cabs — Your Trusted Travel Partner...!"/></Link>}
 const services=[['Cab Services','/cab-services'],['Our Fleet','/fleet'],['Hotels','/hotels']];
 const links=[['Destinations','/destinations'],['Packages','/packages'],['About','/about'],['Contact','/contact']];
+const tripChat=businessWhatsApp+'?text='+encodeURIComponent('Hello HolidaysYatri, I want to plan a trip');
+const icons={
+  home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
+  explore:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z',
+  cab:'M3 17v-5l3-7h12l3 7v5H3Zm0-6h18M5 17v3h2v-3m10 0v3h2v-3M6 14h2m8 0h2',
+  menu:'M4 6h16M4 12h16M4 18h16'
+};
+function NavIcon({name}:{name:keyof typeof icons}){
+  return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icons[name]}/></svg>;
+}
 
 export default function Navbar(){
   const pathname=usePathname();
@@ -73,5 +84,15 @@ export default function Navbar(){
       </nav>
       <QuoteLink className="journey-plan" onOpen={close}>Plan My Trip <span aria-hidden="true">↗</span></QuoteLink>
     </div>
+    <nav className="journey-dock" aria-label="Mobile shortcuts">
+      <Link href="/" aria-current={pathname==='/'?'page':undefined} onClick={close}><NavIcon name="home"/>Home</Link>
+      <Link href="/packages" aria-current={active('/packages')?'page':undefined} onClick={close}><NavIcon name="explore"/>Explore</Link>
+      <a className="dock-chat" href={tripChat} target="_blank" rel="noopener noreferrer" aria-label="Plan a trip on WhatsApp" onClick={close}><ContactIcon name="whatsapp"/></a>
+      <Link href="/cab-services" aria-current={active('/cab-services')?'page':undefined} onClick={close}><NavIcon name="cab"/>Cab</Link>
+      <button type="button" aria-controls="main-navigation" aria-expanded={open}
+        onClick={()=>{menu.current?.focus({preventScroll:true});open?close():setOpen(true)}}>
+        <NavIcon name="menu"/>Menu
+      </button>
+    </nav>
   </header>
 }

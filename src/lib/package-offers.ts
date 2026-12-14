@@ -30,4 +30,10 @@ export function priceFor(trip:Holiday, now:number, offer=approved[trip.slug]){
   return {price:trip.price,amount:trip.amount,original:'',big:false,badge:'',terms:''};
 }
 
+// The catalogue percentage is for local design review only. It never changes a quote.
+export function cardBadge(trip:Holiday, rate:ReturnType<typeof priceFor>, local:boolean){
+  if(rate.badge || !local || !trip.proposedDiscount)return rate;
+  return {badge:trip.proposedDiscount+'% OFF',big:trip.proposedDiscount===30};
+}
+
 export const hasLivePricing=Object.keys(approved).length>0;

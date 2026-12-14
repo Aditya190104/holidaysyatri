@@ -6,14 +6,58 @@ import {sendEnquiryNotifications,notificationSummary,verifySignature,applyStatus
 class HttpError extends Error{status:number;constructor(status:number,message:string){super(message);this.status=status;}}
 const json=(data:unknown,status=200,headers:Record<string,string>={})=>Response.json(data,{status,headers:{'Cache-Control':'no-store',...headers}});
 export async function readJson(req:Request){if(!req.headers.get('content-type')?.startsWith('application/json'))throw new HttpError(415,'Expected JSON.');const reader=req.body?.getReader();if(!reader)throw new HttpError(400,'Missing request.');let size=0;const decoder=new TextDecoder();let raw='';while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>16384){await reader.cancel();throw new HttpError(413,'Request too large.');}raw+=decoder.decode(value,{stream:true});}raw+=decoder.decode();try{return JSON.parse(raw) as unknown;}catch{throw new HttpError(400,'Invalid request.');}}
-function origin(req:Request){const expected=process.env.APP_ORIGIN;if(!expected?.trim())throw new HttpError(503,'Service configuration is incomplete: APP_ORIGIN is missing. Please contact support.');if(req.headers.get('origin')!==expected)throw new HttpError(403,'Request origin is not allowed. Check that APP_ORIGIN matches the website URL.');}
+const failure="We're sorry, we couldn't submit your enquiry right now. Please try again or contact our team directly.";
+function origin(req:Request){
+ const expected=process.env.APP_ORIGIN?.trim();
+ if(!expected)throw new HttpError(503,'Missing APP_ORIGIN');
+ const actual=req.headers.get('origin');
+ if(actual===expected)return;
+ // Support both local dev URLs, but only for a same-host request on the configured port.
+ if(process.env.NODE_ENV==='development' && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(expected)){
+   const url=new URL(expected);
+   url.hostname=url.hostname==='localhost'?'127.0.0.1':'localhost';
+   if(actual===url.origin && req.headers.get('host')===url.host)return;
+ }
+ throw new HttpError(403,'Origin does not match APP_ORIGIN');
+}
+function logFailure(stage:string,e:unknown){
+ // Never log request bodies, SQL values, credentials or upstream response bodies.
+ const err=e as NodeJS.ErrnoException & {errcode?:number};
+ console.error('[HolidaysYatri]',stage,e instanceof HttpError?e.message:{
+   code:err?.code??err?.name,sqliteCode:err?.errcode,location:err?.stack?.split('\n').find(line=>line.trimStart().startsWith('at '))
+ });
+}
 const token=(req:Request)=>req.headers.get('cookie')?.match(/(?:^|;\s*)hy_session=([a-f0-9]{64})(?:;|$)/)?.[1]??'';
 function guard(req:Request){if(!validSession(getDb(),token(req)))throw new HttpError(401,'Please sign in.');}
 function cookie(value:string,maxAge:number){return `hy_session=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${process.env.APP_ORIGIN?.startsWith('https:')?'; Secure':''}`;}
 function limit(bucket:string,max:number,ms:number){if(!rateLimit(getDb(),bucket,max,ms))throw new HttpError(429,'Too many requests. Please try again later.');}
 function record(v:unknown):Record<string,unknown>{if(!v||typeof v!=='object'||Array.isArray(v))throw new HttpError(400,'Invalid request.');return v as Record<string,unknown>;}
-async function handle(fn:()=>Promise<Response>|Response){try{return await fn();}catch(e){if(e instanceof HttpError)return json({error:e.message},e.status);console.error('HolidaysYatri API operation failed');return json({error:'Service unavailable. Please try again later.'},503);}}
-export const submit=(req:Request)=>handle(async()=>{origin(req);if(!process.env.DB_PATH?.trim())throw new HttpError(503,'Enquiry not saved: DB_PATH is missing. Please contact support.');limit('enquiries',100,600000);const body=await readJson(req);let input;try{input=validateEnquiry(body);}catch(e){throw new HttpError(400,(e as Error).message);}limit('enquiry-phone:'+digest(input.phone),6,600000);const db=getDb(),saved=createEnquiry(db,input);let notification='unknown';try{notification=saved.duplicate?notificationSummary(db,saved.reference):await sendEnquiryNotifications(db,saved.reference);}catch{/* Enquiry has already committed. Never turn notification failures into save failures. */}return json({...saved,saved:true,notification},saved.duplicate?200:201);});
+async function handle(fn:()=>Promise<Response>|Response,operation='API'){
+ try{return await fn();}
+ catch(e){
+   if(e instanceof HttpError && e.status!==403 && e.status<500)return json({error:e.message},e.status);
+   logFailure(operation,e);
+   return json({error:operation==='submit'?failure:'Service unavailable. Please try again later.'},e instanceof HttpError?e.status:503);
+ }
+}
+export const submit=(req:Request)=>handle(async()=>{
+ origin(req);
+ if(!process.env.DB_PATH?.trim())throw new HttpError(503,'Missing DB_PATH');
+ limit('enquiries',100,600000);
+ const body=await readJson(req);
+ let input;
+ try{input=validateEnquiry(body);}catch(e){throw new HttpError(400,(e as Error).message);}
+ limit('enquiry-phone:'+digest(input.phone),6,600000);
+ const db=getDb(),saved=createEnquiry(db,input);
+ let notification='unknown';
+ try{
+   notification=saved.duplicate?notificationSummary(db,saved.reference):await sendEnquiryNotifications(db,saved.reference);
+   if(!saved.duplicate && ['failed','unknown'].includes(notification)){
+     console.warn('[HolidaysYatri] WhatsApp',notification,db.prepare('SELECT part,error_code FROM whatsapp_outbox WHERE reference=?').all(saved.reference));
+   }
+ }catch(e){logFailure('WhatsApp after commit',e);}
+ return json({...saved,saved:true,notification},saved.duplicate?200:201);
+},'submit');
 export const lookup=(req:Request)=>handle(async()=>{origin(req);limit('tracking',100,600000);const b=record(await readJson(req));if(typeof b.reference!=='string'||!validReference(b.reference)||typeof b.phone!=='string'||!validPhone(b.phone))throw new HttpError(400,'Enter your enquiry reference and phone.');const row=track(getDb(),b.reference.toUpperCase(),normalizePhone(b.phone));if(!row)throw new HttpError(404,'No matching enquiry. Check your reference and phone.');return json({...row,notification:notificationSummary(getDb(),String(row.reference))});});
 export function verifyPassword(password:string,hash:string){const [salt,key]=hash.split(':');if(!/^[a-f0-9]{32}$/.test(salt??'')||!/^[a-f0-9]{128}$/.test(key??'')||password.length>256)return false;return timingSafeEqual(scryptSync(password,Buffer.from(salt,'hex'),64),Buffer.from(key,'hex'));}
 export const login=(req:Request)=>handle(async()=>{origin(req);limit('admin-login',10,900000);const b=record(await readJson(req));const hash=process.env.ADMIN_PASSWORD_HASH;if(!hash||!process.env.ADMIN_EMAIL)throw new HttpError(503,'Admin access is not configured.');const pass=typeof b.password==='string'&&verifyPassword(b.password,hash);if(b.email!==process.env.ADMIN_EMAIL||!pass)throw new HttpError(401,'Invalid credentials.');const s=createSession(getDb());return json({ok:true},200,{'Set-Cookie':cookie(s,28800)});});

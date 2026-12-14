@@ -16,7 +16,7 @@ test('approved destinations have multiple complete itineraries and local photos'
   }
 });
 
-import {priceFor} from '../src/lib/package-offers.ts';
+import {cardBadge,priceFor} from '../src/lib/package-offers.ts';
 
 test('only verified, approved offers within the sale window display a discount',()=>{
   const trip=packages[0];
@@ -51,5 +51,20 @@ test('all campaign previews leave indicative prices unchanged',()=>{
     assert.equal(rate.amount,t.amount);
     assert.equal(rate.original,'');
     assert.equal(rate.badge,'');
+  }
+});
+
+test('all nine local cards show the matching percentage without changing public rates',()=>{
+  assert.equal(packages.length,9);
+  for(const trip of packages){
+    const rate=priceFor(trip,0);
+    const local=cardBadge(trip,rate,true);
+    assert.equal(local.badge,trip.proposedDiscount+'% OFF');
+    assert.equal(local.big,trip.proposedDiscount===30);
+    assert.equal(cardBadge(trip,rate,false).badge,'');
+    assert.equal(rate.price,trip.price);
+    const active={...rate,badge:'20% OFF',big:false};
+    assert.equal(cardBadge(trip,active,true),active);
+    assert.equal(cardBadge(trip,active,false),active);
   }
 });

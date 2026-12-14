@@ -1,19 +1,26 @@
-# v0.4.1 — enquiry configuration fix
+# Travel enquiry configuration
 
-## Root cause verified before edits
-`src/lib/server/http.ts` origin guard threw HTTP 503 with exact screenshot text when APP_ORIGIN was unset. Reproduced with original handler and an unset environment. The request failed before database access and notification processing. Actual laptop env file is not available; DB_PATH may also be missing. WhatsApp defaults to disabled in .env.example and setup. Neither the example nor blank credentials activate WhatsApp.
+## Local diagnosis and setup
 
-## Changes
-- Specific missing APP_ORIGIN and DB_PATH errors; origin mismatch remains forbidden.
-- Explicit `saved:true` after transaction succeeds, with notification result independently guarded, including duplicate responses.
-- EnquiryContact checks saved flag and reference format, and labels notification states independently; no change to styling, logo, form layout, admin auth, database schema or notification transport.
-- `npm run config:check -- --origin=http://127.0.0.1:3000` loads environment with Next's own loader, reports only presence/format, not values. No automatic changes, sends or credential activation.
-- Regression tests on missing configuration, wrong origin, three category submissions with WhatsApp disabled, deduplication, Meta rejection, timeout and forced failed insert. Existing tests retained.
+The consultation form posts a contact enquiry to `/api/enquiries`. The origin guard returned HTTP 503 before reading the body because `APP_ORIGIN` was unset. The next guard also requires `DB_PATH`. Both settings were absent in the local checkout. Configuration failures are now logged on the server. The browser retains the form for retry.
+
+For local development, add these settings to the ignored `.env.local` at the project root, preserving existing credentials and database paths.
+
+```dotenv
+APP_ORIGIN=http://localhost:3000
+DB_PATH=./data/holidaysyatri.sqlite
+WHATSAPP_ENABLED=false
+```
+
+Restart Next after changing settings. Run `npm run config:check -- --origin=http://localhost:3000`. In development only, the API also accepts the equivalent 127.0.0.1 origin on the same port when the Host header matches it. In production set the exact public HTTPS origin and a persistent writable database path. Never deploy local settings as production secrets.
+
+## Submission and notifications
+
+SQLite commits the enquiry, its ten-minute duplicate key and the notification outbox before the API attempts delivery. An identical retry returns the previous reference. The modal requires an HTTP success, `saved: true` and a valid contact reference. The customer WhatsApp link drafts only a reference or help request on click. The customer presses Send.
+
+The local configuration has WhatsApp disabled and lacks all five required Meta settings below. The recipient defaults to 918803200035 and the language defaults to en_US. Consultations use `hy_contact_enquiry_v1` and long messages also use `hy_enquiry_details_v1`. After configuring the sender, templates and webhook, set `WHATSAPP_ENABLED=true` for a controlled test. Confirm a delivered webhook before relying on delivery. Review outstanding notifications before running a queue drain.
 
 ## Required variables
 APP_ORIGIN: exact browser origin, without trailing slash. DB_PATH: persistent writable database path (preserve existing path on upgrade). ADMIN_EMAIL and ADMIN_PASSWORD_HASH: required only for admin login. See setup script for first setup; do not overwrite existing credentials.
 
 Meta requirements: business portfolio, WhatsApp Business Account, registered API sender (distinct from admin recipient for this flow), system user token with WhatsApp messaging permission, approved templates with correct language and admin recipient permission/opt-in. Set WHATSAPP_GRAPH_VERSION to a supported Graph version, WHATSAPP_PHONE_NUMBER_ID to sender ID (not phone number), WHATSAPP_ACCESS_TOKEN to token, WHATSAPP_APP_SECRET to Meta app secret, WHATSAPP_VERIFY_TOKEN to a private random webhook verification token, WHATSAPP_ADMIN_RECIPIENT=918803200035, WHATSAPP_TEMPLATE_LANGUAGE=en_US (must match template approvals). Leave WHATSAPP_ENABLED=false until setup and test complete. Configure webhook /api/whatsapp/webhook with HTTPS and subscribe to messages status events. See existing WHATSAPP-SETUP.md for full guide and WHATSAPP-TEMPLATES.txt for template bodies. No live credentials supplied or verified. No actual notification sent during tests.
-
-## Verification and limitations
-35/35 Node tests passed, exercising exact Request/Response handlers and SQLite. No live Next build or browser interaction verified; dependencies are not installed in authoring environment. Config checker requires installed Next dependencies. Actual customer laptop config and Meta delivery are unverified. Full production build and real delivery remain pending. Do not submit production customer data before launch checks.

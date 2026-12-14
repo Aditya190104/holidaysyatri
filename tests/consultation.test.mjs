@@ -38,7 +38,11 @@ test('consultations deduplicate, track and persist independently of WhatsApp',as
       assert.equal(notification,accepted?'accepted':'failed');
       assert.equal(payload.to,adminRecipient);
       assert.equal(payload.template.name,'hy_contact_enquiry_v1');
-      assert.match(JSON.stringify(payload),/Mountain Escape/);
+      const body=payload.template.components[0].parameters.map(p=>p.text).join(' ');
+      for(const field of [input.name,input.phone,input.email,'Mountain Escape','Manali',details.date,
+        'Travellers: '+(accepted?'3':'4'),details.requirements,saved.reference]){
+        assert.ok(body.includes(field),field);
+      }
       assert.equal(track(db,saved.reference,input.phone).status,'New');
     }
     const rows=listEnquiries(db,'contact','Test Traveller');

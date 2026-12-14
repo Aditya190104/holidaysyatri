@@ -11,8 +11,18 @@ const services=[['cab','Cab & Taxi','City rides, airport transfers and outstatio
 function ServiceIcon({kind}:{kind:string}){return <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{kind==='cab'?<><path d="M5 20v-5l3-7h16l3 7v5M5 15h22M8 20h16M8 20v3h-3v-3m22 0v3h-3v-3"/><path d="M9 17h3m8 0h3"/></>:kind==='hotel'?<><path d="M4 24V8m24 16V14H12a4 4 0 0 0-4 4v2m-4 0h24M4 24h24"/><rect x="7" y="11" width="7" height="5" rx="2"/></>:<><path d="M5 24 13 9l5 9 4-6 6 12H5Z"/><circle cx="24" cy="7" r="3"/><path d="m10 15 3 2 3-2"/></>}</svg>}
 import {routeIdeas,routeHref} from '@/lib/route-ideas';
 import {faqs} from '@/lib/faqs';
-export const metadata={alternates:{canonical:'/'}};
-export default function Home(){return <><Hero/><Reveal/><WinterCampaign/>
+import {pageMetadata,origin,brand,homeSeoTitle} from '@/lib/seo';
+import {businessPhone} from '@/lib/business';
+export const metadata=pageMetadata('/','HolidaysYatri | Affordable Tour Packages & Cab Booking',
+  'Explore affordable Himachal tour packages, Shimla, Manali and Dalhousie holidays with comfortable stays and private cab services. Plan your trip with HolidaysYatri by V Cabs!',homeSeoTitle);
+const agency={
+  '@context':'https://schema.org','@type':'TravelAgency',name:brand,url:origin,
+  telephone:businessPhone,logo:origin+'/assets/approved-logo.png',
+  mainEntityOfPage:{'@type':'WebPage',url:origin+'/',name:homeSeoTitle}
+};
+export default function Home(){return <>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(agency)}}/>
+<Hero/><Reveal/><WinterCampaign/>
 <section className="home-section" id="packages"><div className="wrap">
   <SectionHeading eyebrow="Featured stays" title="Explore our holiday packages" description="Discover beautiful destinations with affordable stays and memorable experiences."/>
   <div className="hy-grid hy-featured">{packages.slice(0,4).map(trip=><PackageCard key={trip.slug} trip={trip}/>)}</div>

@@ -176,7 +176,10 @@ html:root{scroll-padding-top:var(--journey-offset)}
 .offer-pill svg{color:#ad7100;flex:none}
 .offer-pill.big-offer svg{color:var(--gold)}
 .hy-card .offer-pill{gap:6px;padding:7px 11px;font-weight:850;box-shadow:0 3px 12px #061b3a38}
-.offer-pill.on-photo{position:absolute;z-index:3;left:14px;top:14px;transform-origin:left center}
+.offer-pill.on-photo{position:absolute;z-index:3;left:14px;top:14px;transform-origin:left center;pointer-events:none;border:1px solid #f6d379;background:#fffdf7;letter-spacing:.025em}
+.hy-picture .offer-pill.on-photo.big-offer{background:var(--deep);color:var(--gold);border-color:var(--gold)}
+@keyframes offer-arrive{from{opacity:.3;translate:0 -5px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
+@media(prefers-reduced-motion:no-preference){.hy-picture .offer-pill.on-photo{animation:offer-arrive .32s ease-out}}
 .offer-pill.big-offer{background:var(--deep);color:var(--gold);border:2px solid var(--gold);font-size:15px}
 .big-offer b{color:white;font-size:11px;letter-spacing:.07em;border-left:1px solid #ffffff70;padding-left:9px}
 .hy-rate del{color:var(--muted);font-size:15px;text-decoration-thickness:1.5px}
@@ -193,7 +196,7 @@ html:root{scroll-padding-top:var(--journey-offset)}
     :is(.journey-plan,.btn,.hy-actions a,.hy-chat,.journey-search button,.winter-copy a,.journey-direct a):hover{transform:translateY(-2px);box-shadow:0 5px 14px #10234b1c}
     .hy-card:hover .hy-picture img,.hy-gallery a:hover img,.winter-banner:hover img{transform:scale(1.035)}
     .cards .vehicle-card:is(:hover,:focus-within) .art img{transform:scale(1.015)}
-    .hy-grid .hy-card:hover{transform:translateY(-4px);border-color:#e5be61;box-shadow:0 14px 32px #10234b1c}
+    .hy-grid .hy-card:is(:hover,:focus-within){transform:translateY(-4px);border-color:#e5be61;box-shadow:0 14px 32px #10234b1c}
     .hy-card .offer-pill{transition:transform .25s ease,box-shadow .25s ease}
     .hy-card:hover .offer-pill{transform:scale(1.04);box-shadow:0 0 0 2px var(--gold),0 4px 12px #10234b33}
   }
@@ -207,7 +210,7 @@ html:root{scroll-padding-top:var(--journey-offset)}
   html:root{scroll-behavior:auto}
 }
 /* Warm surfaces and shared controls */
-.home-section.why,.floating-contact{background-color:var(--surface)}
+.floating-contact{background-color:var(--surface)}
 @media(min-width:1360px){.floating-contact{background-color:transparent}}
 .home-section.services-section{background:var(--paper)}
 .hy-controls,.booking,.steps article,.about-highlight,.contact-channel,.travel-extra[open]{background:#fff}

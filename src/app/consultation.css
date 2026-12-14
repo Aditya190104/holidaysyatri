@@ -24,9 +24,17 @@ dialog.consult{position:fixed;inset:var(--visible-top,0px) 0 auto;margin:auto;to
 .consult-submit:disabled{cursor:progress;opacity:.78}
 .consult-foot{text-align:center;font:400 13px/1.5 system-ui;color:var(--muted);margin-top:13px}
 .consult [role=alert]{color:#922716;font-size:14px;background:#fff1ec;padding:12px;border-radius:12px;margin-top:12px}
-.consult-success{text-align:center;padding:12px 0 16px}
-.consult-success>span{display:inline-grid;place-items:center;background:#fff2bf;border-radius:50%;width:60px;height:60px;font-size:30px;margin-bottom:12px}
-.consult-success strong{display:block;overflow-wrap:anywhere;background:var(--surface);padding:16px;border-radius:12px}
+.consult-shell:has(.consult-success),.consult-shell:has(.consult-success) .consult-top{background:#fffbf1}
+.consult-success{text-align:center;padding:8px 0;outline:none}
+.consult-success>span{display:inline-grid;place-items:center;background:var(--deep);color:var(--gold);border-radius:50%;width:58px;height:58px;font-size:30px;margin-bottom:12px;box-shadow:0 0 0 5px #ffedb9}
+.consult-success h2{text-wrap:balance;margin-bottom:16px}
+.consult-reference{background:white;border:1px solid #e9d9ac;padding:13px;border-radius:16px;color:#576378;font:600 13px system-ui}
+.consult-reference strong{display:block;overflow-wrap:anywhere;color:var(--deep);font:700 14px/1.5 monospace;margin-top:4px}
+.consult-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px;text-align:center}
+.consult .consult-options a{display:grid;place-items:center;border-radius:28px;min-height:46px;background:var(--gold);text-decoration:none;font:700 15px system-ui}
+.consult .consult-options a:first-child{background:var(--deep);color:white}
+.consult-options small{grid-column:1/-1;color:#495971;font:400 13px/1.4 system-ui}
+.consult-track{display:inline-flex;align-items:center;min-height:44px;margin-top:6px}
 .hy-card .consult-link,.hy-detail .consult-link,.winter-banner .winter-more{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;font-weight:750;color:var(--deep);margin-top:10px;border:1px solid #e9c452;border-radius:10px;background:#fffae9}
 .hy-detail .consult-link,.winter-banner .winter-more{width:fit-content;padding-inline:18px}
 .consult-link:hover,.winter-banner .winter-more:hover{background:var(--gold)}
@@ -37,6 +45,16 @@ dialog.consult{position:fixed;inset:var(--visible-top,0px) 0 auto;margin:auto;to
  .consult fieldset{grid-template-columns:minmax(0,1fr)}
  .consult h2{font-size:30px}
  .consult p{font-size:15px}
+}
+@media(max-height:680px){
+ .consult-success{padding:0}
+ .consult-success>span{width:34px;height:34px;font-size:20px;margin-bottom:6px}
+ .consult-success h2{font-size:24px;margin-bottom:8px}
+ .consult-success p{font-size:14px;line-height:1.35;margin-bottom:10px}
+ .consult-reference{padding:8px}
+ .consult-reference strong{font-size:12px}
+ .consult-success .consult-options{margin-top:10px;gap:6px}
+ .consult-shell:has(.consult-success) .consult-content{padding-bottom:8px}
 }
 @media(prefers-reduced-motion:no-preference){
  .consult[open]{animation:consult-in .24s ease-out}

@@ -12,9 +12,10 @@ async function findTrip({params}:Props){
   const {slug}=await params;
   return packages.find(t=>t.slug===slug)??notFound();
 }
+import {pageMetadata} from '@/lib/seo';
 export async function generateMetadata(props:Props){
   const t=await findTrip(props);
-  return {title:t.destination+' – '+t.title,description:t.duration+' · '+t.highlights,alternates:{canonical:'/packages/'+t.slug}};
+  return pageMetadata('/packages/'+t.slug,t.destination+' – '+t.title+' | HolidaysYatri',t.duration+' · '+t.highlights);
 }
 export default async function Detail(props:Props){
   const t=await findTrip(props);

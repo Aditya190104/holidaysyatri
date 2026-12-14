@@ -1,5 +1,6 @@
 'use client';
-import {priceFor} from '@/lib/package-offers';
+import {useEffect,useState} from 'react';
+import {cardBadge,priceFor} from '@/lib/package-offers';
 import {OfferBadge,RateLine,usePricingTime} from './PackagePrice';
 import QuoteLink from './QuoteLink';
 import Link from 'next/link';
@@ -8,11 +9,15 @@ import type { Holiday } from '@/lib/packages';
 
 export default function PackageCard({trip:t}:{trip:Holiday}){
   const rate=priceFor(t,usePricingTime());
+  const [local,setLocal]=useState(false);
+  useEffect(()=>{
+    if(process.env.NODE_ENV==='development' && ['localhost','127.0.0.1','[::1]'].includes(location.hostname))setLocal(true);
+  },[]);
   const [id,alt]=t.photos[0];
   return <article className="hy-card">
     <div className="hy-picture">
       <Image src={'/packages/'+id+'.webp'} alt={alt} width={1280} height={800} sizes="(max-width: 679px) 94vw, (max-width: 1049px) 46vw, 400px"/>
-      <OfferBadge rate={rate} card/>
+      <OfferBadge rate={cardBadge(t,rate,local)} card/>
       <strong>{t.duration}</strong>
     </div>
     <div className="hy-body">

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import {ContactIcon} from './ContactIcons';
 import QuoteLink from './QuoteLink';
 import {destinations} from '@/lib/catalogue';
 
@@ -11,6 +12,7 @@ export default function Hero(){
       <p>Find a mountain stay, a ride you can count on and a holiday that fits your budget.</p>
       <form action="/packages" className="journey-search">
         <label>Where would you like to go?
+          <span className="search-pin"><ContactIcon name="pin"/></span>
           <select name="destination" defaultValue="">
             <option value="">All destinations</option>
             {destinations.map(d=><option key={d.id} value={d.id}>{d.name}</option>)}
@@ -18,7 +20,7 @@ export default function Hero(){
         </label>
         <button>Explore Packages <span aria-hidden="true">→</span></button>
       </form>
-      <div className="journey-direct"><QuoteLink>Plan My Trip ↗</QuoteLink><a href="#booking">Find a cab or hotel ↓</a></div>
+      <div className="journey-direct"><QuoteLink>Plan My Trip ↗</QuoteLink><a href="#booking"><span>Find a cab or hotel ↓</span><span className="mobile-cab">Find a Cab ↓</span></a></div>
     </div>
   </section>
 }
