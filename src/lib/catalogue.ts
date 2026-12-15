@@ -21,7 +21,7 @@ export const destinations=[
   place('shimla','Shimla','Himachal Pradesh','Discover colonial charm and peaceful Himalayan views.',['The Ridge','Mall Road'],'shimla'),
   place('dalhousie','Dalhousie & Khajjiar','Himachal Pradesh','Slow down among pine forests and sweeping green meadows.',['Khajjiar','Panchpula'],'dalhousie'),
   place('srinagar','Srinagar','Jammu & Kashmir','Discover tranquil lakes, houseboats and beautiful Kashmir scenery.',['Dal Lake','Mughal gardens'],'srinagar'),
-  place('kasol','Kasol','Himachal Pradesh','Explore the forested banks of the Parvati River in Kasol.',['Parvati River','Parvati Valley'],'kasol'),
+  place('kasol','Kasol','Himachal Pradesh','Explore the banks of the Parvati River and preview a stay in Kasol.',['Parvati River','Parvati Valley'],'kasol'),
   place('manikaran-sahib','Manikaran Sahib','Himachal Pradesh','Plan a visit to Gurudwara Manikaran Sahib in the Parvati Valley.',['Gurudwara Manikaran Sahib','Parvati Valley'],'manikaran-sahib')
 ];
 export const destinationById=(id?:string)=>destinations.find(d=>d.id===id);

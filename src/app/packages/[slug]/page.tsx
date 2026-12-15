@@ -50,6 +50,10 @@ export default async function Detail(props:Props){
         <h2>Planning your {t.nights+1} days in {t.destination}</h2>
         <p>These questions will help us prepare your quote. Your daily schedule is still open.</p>
         <Days days={t.plan}/>
+        {t.place==='kasol'&&<Link href="/destinations/kasol#kasol-stay" className="btn outline">
+          <Image src="/hotels/kasol/exterior.webp" width={64} height={36} alt="" style={{borderRadius:6}}/>
+          View Kasol hotel photos →
+        </Link>}
       </div>
     </div>;
   }

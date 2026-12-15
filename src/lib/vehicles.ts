@@ -1,17 +1,15 @@
 export const vehicles = {
   sedan:{
-    src:'/fleet/dzire.webp',alt:'Maruti Suzuki Dzire, representative sedan',
-    author:'Biswarup Ganguly',source:'https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Dzire_VXi_VVT.JPG',
-    license:'CC BY 3.0',terms:'https://creativecommons.org/licenses/by/3.0/'
+    src:'/fleet/white-dzire.webp',alt:'White Maruti Suzuki Dzire on a hillside driveway',
+    author:'Haysnawri10',source:'https://commons.wikimedia.org/wiki/File:2026_Suzuki_Dzire_GL_in_Arctic_White_Pearl_01.jpg',
+    license:'CC BY-SA 4.0',terms:'https://creativecommons.org/licenses/by-sa/4.0/'
   },
   suv:{
-    src:'/fleet/sonet.webp',alt:'Kia Sonet, representative SUV',
-    author:'Hindi DriveSpark',source:'https://commons.wikimedia.org/wiki/File:Kia_Sonet_front_view_(India)_01.png',
-    license:'CC BY 3.0',terms:'https://creativecommons.org/licenses/by/3.0/'
+    src:'/fleet/white-ertiga.webp',alt:'White Maruti Suzuki Ertiga on a pine-lined road',
+    author:'Akashpbrahmavar',source:'https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Ertiga(3).jpg',
+    license:'CC0 1.0',terms:'https://creativecommons.org/publicdomain/zero/1.0/'
   },
   premium:{
-    src:'/fleet/innova-crysta.webp',alt:'Toyota Innova Crysta, representative family car',
-    author:'Abhishekptlbbk',source:'https://commons.wikimedia.org/wiki/File:Toyota_Innova_Crysta.jpg',
-    license:'CC BY-SA 4.0',terms:'https://creativecommons.org/licenses/by-sa/4.0/'
+    src:'/fleet/white-innova-crysta.webp',alt:'White Toyota Innova Crysta outside a mountain lodge'
   }
 };
