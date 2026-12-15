@@ -40,3 +40,17 @@ test('API request handlers: submissions, tracking, authorization, search, status
  res=await adminList(req('/api/admin/enquiries','GET',undefined,token));assert.equal(res.status,401);
  res=await submit(req('/api/enquiries','POST',{...contact,details:{message:'x'.repeat(17000)}}));assert.equal(res.status,413);
 });
+
+test('car categories keep their routes, model lists and cab enquiry selections',async()=>{
+  const {fleet}=await import('../src/lib/catalogue.ts');
+  assert.deepEqual(fleet.map(c=>[c.id,c.name,c.tags]),[
+    ['sedan','Sedan & Hatchback',['Hyundai Aura','Maruti Suzuki Dzire','Maruti Suzuki Swift']],
+    ['suv','SUV',['Kia Sonet']],
+    ['premium-cars','Premium & Family Cars',['Maruti Suzuki Ertiga','Toyota Innova Crysta','Toyota Innova Hycross','Kia Carens']]
+  ]);
+  for(const selected of [...fleet.map(c=>c.name),'Sedan','Premium Cars']){
+    const data=validateEnquiry({...cab,selected,details:{...cab.details,vehiclePreference:selected}});
+    assert.equal(data.details.vehiclePreference,selected);
+    assert.equal(data.selected,selected);
+  }
+});

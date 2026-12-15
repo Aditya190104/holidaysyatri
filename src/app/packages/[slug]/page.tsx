@@ -6,6 +6,14 @@ import {notFound} from 'next/navigation';
 import {allPackages as packages} from '@/lib/packages';
 import PackageForm from '@/components/PackageForm';
 
+import type {TravelDay} from '@/lib/package-stories';
+
+function Days({days}:{days:readonly TravelDay[]}){
+  return <ol>{days.map(([heading,description],i)=>
+    <li key={heading}><strong>Day {i+1}</strong><span><b>{heading}</b><br/>{description}</span></li>
+  )}</ol>;
+}
+
 type Props={params:Promise<{slug:string}>};
 export function generateStaticParams(){return packages.map(({slug})=>({slug}))}
 async function findTrip({params}:Props){
@@ -15,7 +23,7 @@ async function findTrip({params}:Props){
 import {pageMetadata} from '@/lib/seo';
 export async function generateMetadata(props:Props){
   const t=await findTrip(props);
-  return pageMetadata('/packages/'+t.slug,t.destination+' – '+t.title+' | HolidaysYatri',t.duration+' · '+t.highlights);
+  return pageMetadata('/packages/'+t.slug,t.destination+' – '+t.title+' | HolidaysYatri',t.duration+' · '+t.intro);
 }
 export default async function Detail(props:Props){
   const t=await findTrip(props);
@@ -25,25 +33,30 @@ export default async function Detail(props:Props){
       <Link href="/packages">← All holiday packages</Link>
       <div className="hy-heading">
         <small>{t.destination} · {t.duration}</small>
-        <h1>{t.title}</h1><p>{t.highlights}</p>
+        <h1>{t.title}</h1><p>{t.intro}</p>
         <ProposedRate amount={t.proposedPrice}/>
       </div>
       <div className="hy-custom">
         <Image src={'/packages/'+id+'.webp'} alt={alt} width={1280} height={800} sizes="(max-width:800px) 94vw, 740px"/>
         <div className="hy-quote">
           <h2>Plan your visit to {t.destination}</h2>
-          <p>Share your travel dates, group size and preferred pickup point. Tell us if you would like a hotel, breakfast or a private cab.</p>
-          <p>Our team will confirm the itinerary, availability, inclusions and price per person in your quote.</p>
+          <p>Send us your dates and group size. Let us know if you’d like a hotel, meals or a private cab priced separately in your quote.</p>
+          <p>Your route, pickup and drop-off, stay, meals and transport are subject to confirmation. Check the inclusions, exclusions and final price per person before booking.</p>
           <QuoteLink className="consult-link" packageId={t.slug}>Request Quote →</QuoteLink>
           <a className="hy-chat" href={t.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
         </div>
+      </div>
+      <div className="hy-story">
+        <h2>Planning your {t.nights+1} days in {t.destination}</h2>
+        <p>These questions will help us prepare your quote. Your daily schedule is still open.</p>
+        <Days days={t.plan}/>
       </div>
     </div>;
   }
   return <div className="wrap hy-page hy-detail">
     <Link href="/packages">← All holiday packages</Link>
     <div className="hy-heading"><small>{t.destination} · {t.duration}</small>
-      <h1>{t.title}</h1><p>{t.highlights}</p>
+      <h1>{t.title}</h1><p>{t.intro}</p>
       <PackagePrice trip={t}/>
       <QuoteLink className="consult-link" packageId={t.slug}>Get Free Quote →</QuoteLink>
       <p>Minimum 2 adults sharing one twin or double room. Our team must confirm supplier rates and availability before booking.</p>
@@ -55,13 +68,15 @@ export default async function Detail(props:Props){
     <div className="hy-columns">
       <div className="hy-story">
         <h2>Your stay in {t.destination}</h2>
-        <p>{t.nights} nights in a {t.hotel.toLowerCase()} hotel with a private bathroom. {t.meals} included daily, starting with {t.meals==='Breakfast'?'breakfast on day two':'dinner on arrival'} and ending with breakfast on departure. We’ll confirm the property and room type in your quote.</p>
+        <p>You’ll spend {t.nights} nights in a {t.hotel.toLowerCase()} hotel with a private bathroom. {t.meals==='Breakfast'
+          ?'Breakfast is included each morning from day two through departure. Lunch and dinner are separate.'
+          :'Dinner is included from your first evening, and breakfast each morning through departure. Lunch is separate.'} We’ll confirm the hotel and room type in your quote.</p>
         <h2>Day by day</h2>
-        <ol>{t.itinerary.map((day,i)=><li key={day}><strong>Day {i+1}</strong><span>{day}{t.upgraded&&i===1?' Finish with a one-hour private shikara ride on Dal Lake, weather permitting.':''}</span></li>)}</ol>
+        <Days days={t.itinerary}/>
         <h2>What’s included</h2>
-        <p>Stay and meals as above, return transfers from {t.pickup} and a private cab for the listed sightseeing drives with driver, fuel and standard parking. Walking sections are self-guided.{t.upgraded?' One private shikara ride is included.':''}</p>
+        <p>Along with your stay and meals, we include pickup and drop-off at {t.pickup}. A private cab covers the sightseeing drives listed above, including the driver, fuel and standard parking. You’ll explore on foot without a guide.{t.upgraded?' One private shikara ride is included.':''}</p>
         <h2>Budget separately for</h2>
-        <p>Travel to and from {t.pickup}, applicable taxes, entry tickets, permits, unlisted meals, optional activities, guides, insurance and extra driving. Single rooms, extra beds and child rates are quoted separately.</p>
+        <p>Please budget for your own travel to and from {t.pickup}, applicable taxes, entry tickets, permits, other meals, optional activities, guides, insurance and extra driving. Single rooms, extra beds and child rates are quoted separately.</p>
         <h2>Before you travel</h2>
         <p>{t.season} These estimates assume non-holiday dates. Weather, road openings, snow and permits cannot be guaranteed. Ask for the final total, changes and cancellation terms before paying.</p>
       </div>

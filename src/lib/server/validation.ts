@@ -3,6 +3,8 @@ import {validateContactDetails} from '../contact-validation.ts';
 import {validateTrip,validPhone,businessDate} from '../booking.ts';
 import type {BookingType,TripDetails} from '../types';
 import {fleet,hotels,destinations,tours} from '../catalogue.ts';
+// Also accept the previous category labels from forms opened before deployment.
+const cabNames=new Set([...fleet.map(item=>item.name),'Sedan','Premium Cars']);
 export const statuses=['New','Contacted','Quotation Sent','Confirmed','Completed','Cancelled'] as const;
 export type Status=typeof statuses[number];
 export type Enquiry={type:BookingType|'contact';name:string;phone:string;email:string;selected:string;details:Record<string,string>};
@@ -18,8 +20,8 @@ export function validateEnquiry(raw:unknown,today=indiaDate()):Enquiry{
  if(raw.consent!==true)throw Error('Consent is required to process your enquiry.');
  if(raw.website)throw Error('Unable to accept this enquiry.');
  if(!isRecord(raw.details))throw Error('Missing enquiry details.');
- const source=raw.details;const selected=text(raw.selected,100);const allowed=type==='cab'?fleet:type==='hotel'?hotels:type==='tour'?[...destinations,...tours]:[];
- if(raw.selected && (!selected||!allowed.some(x=>x.name===selected)))throw Error('Select a valid travel category.');
+ const source=raw.details;const selected=text(raw.selected,100);const allowed=type==='hotel'?hotels:type==='tour'?[...destinations,...tours]:[];
+ if(raw.selected && (!selected||!(type==='cab'?cabNames.has(selected):allowed.some(x=>x.name===selected))))throw Error('Select a valid travel category.');
  let details:Record<string,string>={};
  if(type==='contact'){details=source.consultation===true?consultationDetails(source,phone,email,today):validateContactDetails(source);}
  else {
@@ -28,7 +30,7 @@ export function validateEnquiry(raw:unknown,today=indiaDate()):Enquiry{
  if(type==='cab'&&!['One way','Round trip','Local','Outstation','Airport transfer'].includes(details.tripType))throw Error('Choose a valid journey type.');
  if(type==='cab'&&details.tripType!=='Round trip')delete details.returnDate;
  if(type==='cab'&&details.tripType==='Local')delete details.drop;
- if(type==='cab'){if(details.vehiclePreference&& !fleet.some(x=>x.name===details.vehiclePreference))throw Error('Choose a valid vehicle preference.');details.vehiclePreference=details.vehiclePreference||selected;}
+ if(type==='cab'){if(details.vehiclePreference&& !cabNames.has(details.vehiclePreference))throw Error('Choose a valid vehicle preference.');details.vehiclePreference=details.vehiclePreference||selected;}
  if(type==='hotel'){if(details.hotelPreference&&!hotels.some(x=>x.name===details.hotelPreference))throw Error('Choose a valid hotel preference.');details.hotelPreference=details.hotelPreference||selected;}
  if(type==='tour'){if(details.packageType&&!tours.some(x=>x.name===details.packageType))throw Error('Choose a valid package type.');details.packageType=details.packageType||(tours.some(x=>x.name===selected)?selected:'');}
  if(type==='tour'&&(!['Family','Couple','Friends','Group'].includes(details.travelCategory)||!['Not decided','Required','Not required'].includes(details.hotelRequired)||!['Not decided','Required','Not required'].includes(details.cabRequired)))throw Error('Choose valid tour preferences.');

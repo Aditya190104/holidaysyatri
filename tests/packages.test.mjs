@@ -105,3 +105,42 @@ test('six featured cards keep the first four prices and separate proposed estima
     assert.throws(()=>build({...data,destination:'Manali'}));
   }
 });
+
+test('each day follows its package route and keeps custom plans separate from included services',()=>{
+  const routes={
+    'ridge-weekend':['Christ Church','Viceregal Lodge'],
+    'heritage-hills':['Christ Church','Viceregal Lodge','Lakkar Bazaar'],
+    'mountain-escape':['Mall','Solang','Hadimba'],
+    'cedars-and-valleys':['Mall','Solang','Hadimba','Vashisht'],
+    'meadow-break':['Gandhi Chowk','Khajjiar'],
+    'pine-trails':['Gandhi Chowk','Khajjiar','Panchpula','Kalatop'],
+    'dal-lake-days':['Dal Lake','Nishat','Jamia Masjid'],
+    'gardens-and-lakes':['Dal Lake','Nishat','Jamia Masjid','Pari Mahal','Nigeen'],
+    'lake-retreat':['Dal Lake','shikara','Jamia Masjid','Pari Mahal','Nigeen']
+  };
+  const descriptions=new Set();
+  for(const t of allPackages){
+    const days=t.itinerary??t.plan;
+    assert.equal(days.length,t.nights+1,t.slug);
+    assert.ok(t.intro.includes(t.destination.split(' & ')[0]),t.slug);
+    for(const [heading,body] of days){
+      assert.ok(heading && body && !descriptions.has(body),t.slug);
+      descriptions.add(body);
+      for(const d of destinations.filter(d=>d.id!==t.place)){
+        assert.ok(!(heading+' '+body).includes(d.name.split(' & ')[0]),t.slug);
+      }
+    }
+    if(!t.itinerary){
+      assert.ok(days.every(([,body])=>/ask|confirm/i.test(body)));
+      continue;
+    }
+    assert.equal(routes[t.slug].length,t.nights);
+    routes[t.slug].forEach((stop,i)=>assert.ok(days[i].join(' ').includes(stop),t.slug+' '+stop));
+    for(const day of [days[0],days.at(-1)])assert.ok(day[1].includes(t.pickup),t.slug);
+    const copy=days.flat().join(' ');
+    assert.equal(/shikara/i.test(copy),t.upgraded);
+    assert.equal(/airport/i.test(copy),t.place==='srinagar');
+    assert.equal(/dinner/i.test(copy),t.meals.includes('dinner'));
+    assert.match(days.at(-1)[1],/breakfast/i);
+  }
+});
