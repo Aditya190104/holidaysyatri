@@ -17,7 +17,7 @@ export const destinationPhotos={
   'manikaran-sahib':'Bridge leading to Gurudwara Manikaran Sahib'
 };
 export const destinations=[
-  place('manali','Manali','Himachal Pradesh','Explore snow-capped peaks, scenic valleys and mountain escapes.',['Solang Valley','Old Manali'],'manali'),
+  place('manali','Manali','Himachal Pradesh','Explore Solang Valley, wander through Old Manali and preview a hillside stay.',['Solang Valley','Old Manali'],'manali'),
   place('shimla','Shimla','Himachal Pradesh','Discover colonial charm and peaceful Himalayan views.',['The Ridge','Mall Road'],'shimla'),
   place('dalhousie','Dalhousie & Khajjiar','Himachal Pradesh','Slow down among pine forests and sweeping green meadows.',['Khajjiar','Panchpula'],'dalhousie'),
   place('srinagar','Srinagar','Jammu & Kashmir','Discover tranquil lakes, houseboats and beautiful Kashmir scenery.',['Dal Lake','Mughal gardens'],'srinagar'),

@@ -75,6 +75,10 @@ export default async function Detail(props:Props){
         <p>You’ll spend {t.nights} nights in a {t.hotel.toLowerCase()} hotel with a private bathroom. {t.meals==='Breakfast'
           ?'Breakfast is included each morning from day two through departure. Lunch and dinner are separate.'
           :'Dinner is included from your first evening, and breakfast each morning through departure. Lunch is separate.'} We’ll confirm the hotel and room type in your quote.</p>
+        {t.place==='manali'&&<Link href="/destinations/manali#manali-stay" className="btn outline">
+          <Image src="/hotels/manali/garden.webp" width={64} height={42} alt="" style={{borderRadius:6}}/>
+          View Manali stay photos →
+        </Link>}
         <h2>Day by day</h2>
         <Days days={t.itinerary}/>
         <h2>What’s included</h2>
