@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {notFound} from 'next/navigation';
 import {allPackages as packages} from '@/lib/packages';
+import {hasStayGallery,stays} from '@/lib/stays';
 import PackageForm from '@/components/PackageForm';
 
 import type {TravelDay} from '@/lib/package-stories';
@@ -57,6 +58,10 @@ export default async function Detail(props:Props){
       </div>
     </div>;
   }
+  const stay=hasStayGallery(t.place)?stays[t.place]:null;
+  const banner=t.place==='shimla'
+    ? [stays.shimla.photos[0],stays.shimla.photos[3]].map(({file,alt})=>({src:'/hotels/shimla/'+file+'.webp',alt}))
+    : t.photos.map(([id,alt])=>({src:'/packages/'+id+'.webp',alt}));
   return <div className="wrap hy-page hy-detail">
     <Link href="/packages">← All holiday packages</Link>
     <div className="hy-heading"><small>{t.destination} · {t.duration}</small>
@@ -65,19 +70,19 @@ export default async function Detail(props:Props){
       <QuoteLink className="consult-link" packageId={t.slug}>Get Free Quote →</QuoteLink>
       <p>Minimum 2 adults sharing one twin or double room. Our team must confirm supplier rates and availability before booking.</p>
     </div>
-    <div className="hy-gallery">{t.photos.map(([id,alt],i)=>
-      <a key={id} href={'/packages/'+id+'.webp'} target="_blank" rel="noopener noreferrer" aria-label={'Open full photo of '+alt}>
-        <Image src={'/packages/'+id+'.webp'} alt={alt} width={1280} height={800} loading={i?'lazy':'eager'} sizes={i?'(max-width:700px) 65vw, 450px':'(max-width:700px) 95vw, 800px'}/>
+    <div className="hy-gallery">{banner.map(({src,alt},i)=>
+      <a key={src} href={src} target="_blank" rel="noopener noreferrer" aria-label={'Open full photo of '+alt}>
+        <Image src={src} alt={alt} width={1280} height={t.place==='shimla'?960:800} loading={i?'lazy':'eager'} sizes={i?'(max-width:700px) 65vw, 450px':'(max-width:700px) 95vw, 800px'}/>
       </a>)}</div>
     <div className="hy-columns">
       <div className="hy-story">
         <h2>Your stay in {t.destination}</h2>
-        <p>You’ll spend {t.nights} nights in a {t.hotel.toLowerCase()} hotel with a private bathroom. {t.meals==='Breakfast'
+        <p>{t.place==='shimla'?'After exploring Shimla, settle in for':'You’ll spend'} {t.nights} nights in a {t.hotel.toLowerCase()} hotel with a private bathroom. {t.meals==='Breakfast'
           ?'Breakfast is included each morning from day two through departure. Lunch and dinner are separate.'
           :'Dinner is included from your first evening, and breakfast each morning through departure. Lunch is separate.'} We’ll confirm the hotel and room type in your quote.</p>
-        {t.place==='manali'&&<Link href="/destinations/manali#manali-stay" className="btn outline">
-          <Image src="/hotels/manali/garden.webp" width={64} height={42} alt="" style={{borderRadius:6}}/>
-          View Manali stay photos →
+        {stay&&<Link href={`/destinations/${t.place}#${t.place}-stay`} className="btn outline">
+          <Image src={`/hotels/${t.place}/${stay.photos[0].file}.webp`} width={64} height={42} alt="" style={{borderRadius:6,objectFit:'cover'}}/>
+          View {stay.name} stay photos →
         </Link>}
         <h2>Day by day</h2>
         <Days days={t.itinerary}/>
