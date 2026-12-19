@@ -8,6 +8,12 @@ export const digest=(v:string)=>createHash('sha256').update(v).digest('hex');
 export function openDb(path:string){
  if(path!==':memory:')mkdirSync(dirname(resolve(path)),{recursive:true,mode:0o700});
  const db=new DatabaseSync(path);db.exec(`PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;
+ CREATE TABLE IF NOT EXISTS hotel_rates(
+   id TEXT PRIMARY KEY, name TEXT NOT NULL COLLATE NOCASE, destination TEXT NOT NULL COLLATE NOCASE,
+   category TEXT NOT NULL, base INTEGER NOT NULL CHECK(base>0),
+   lunch INTEGER CHECK(lunch>0), allMeals INTEGER CHECK(allMeals>COALESCE(lunch,0)),
+   photo BLOB, photoVersion TEXT NOT NULL, UNIQUE(name,destination)
+ );
  CREATE TABLE IF NOT EXISTS enquiries(reference TEXT PRIMARY KEY, type TEXT NOT NULL CHECK(type IN ('cab','hotel','tour','contact')), name TEXT NOT NULL, phone TEXT NOT NULL, email TEXT NOT NULL, selected TEXT NOT NULL, details TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('New','Contacted','Quotation Sent','Confirmed','Completed','Cancelled')), created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
  CREATE INDEX IF NOT EXISTS enquiry_type_created ON enquiries(type,created_at DESC);
  CREATE TABLE IF NOT EXISTS status_history(id INTEGER PRIMARY KEY, reference TEXT NOT NULL REFERENCES enquiries(reference), old_status TEXT NOT NULL,new_status TEXT NOT NULL,changed_at TEXT NOT NULL);

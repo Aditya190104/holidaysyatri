@@ -1,4 +1,5 @@
-import {scryptSync,timingSafeEqual} from 'node:crypto';
+import {applyHotelQuote,hotelRates,parseRate} from './hotel-rates.ts';
+import {randomUUID,scryptSync,timingSafeEqual} from 'node:crypto';
 import {getDb,createEnquiry,track,listEnquiries,changeStatus,rateLimit,createSession,validSession,deleteSession,validReference,digest} from './db.ts';
 import {validateEnquiry,normalizePhone,statuses,type Status} from './validation.ts';
 import {validPhone} from '../booking.ts';
@@ -48,7 +49,10 @@ export const submit=(req:Request)=>handle(async()=>{
  let input;
  try{input=validateEnquiry(body);}catch(e){throw new HttpError(400,(e as Error).message);}
  limit('enquiry-phone:'+digest(input.phone),6,600000);
- const db=getDb(),saved=createEnquiry(db,input);
+ const db=getDb();
+ if(input.type==='hotel' && !applyHotelQuote(db,input.details))
+   throw new HttpError(409,'This hotel or rate has changed. Refresh the page and select your plan again.');
+ const saved=createEnquiry(db,input);
  let notification='unknown';
  try{
    notification=saved.duplicate?notificationSummary(db,saved.reference):await sendEnquiryNotifications(db,saved.reference);
@@ -58,6 +62,49 @@ export const submit=(req:Request)=>handle(async()=>{
  }catch(e){logFailure('WhatsApp after commit',e);}
  return json({...saved,saved:true,notification},saved.duplicate?200:201);
 },'submit');
+export const listHotels=()=>handle(()=>json({items:hotelRates(getDb())}),'hotel list');
+
+export const hotelImage=(_req:Request,{params}:{params:Promise<{id:string}>})=>handle(async()=>{
+ const {id}=await params;
+ const row=getDb().prepare('SELECT photo FROM hotel_rates WHERE id=?').get(id);
+ if(!(row?.photo instanceof Uint8Array))return new Response(null,{status:404});
+ return new Response(new Uint8Array(row.photo),{headers:{'Content-Type':'image/webp','Cache-Control':'public, max-age=3600'}});
+},'hotel photo');
+
+export const saveHotel=(req:Request)=>handle(async()=>{
+ origin(req);
+ guard(req);
+ const size=Number(req.headers.get('content-length'));
+ if(!size || size>4200000)throw new HttpError(413,'Choose an image under 4 MB.');
+ const form=await req.formData();
+ let rate;
+ try{rate=parseRate(form);}catch(e){throw new HttpError(400,(e as Error).message);}
+ const db=getDb(),id=String(form.get('id')||'');
+ const {name,destination,category,base,lunch,allMeals}=rate;
+ const file=form.get('photo');
+ let photo:Buffer|null=null;
+ if(file instanceof File && file.size){
+   if(file.size>4000000)throw new HttpError(413,'Choose an image under 4 MB.');
+   const sharp=(await import('sharp')).default;
+   try{
+     const image=sharp(Buffer.from(await file.arrayBuffer()),{limitInputPixels:25000000});
+     const {format}=await image.metadata();
+     if(!['jpeg','webp','png'].includes(format))throw Error();
+     photo=await image.rotate().resize(1280,960,{fit:'inside',withoutEnlargement:true}).webp({quality:82}).toBuffer();
+   }catch{throw new HttpError(400,'Choose a valid JPG, PNG or WebP photo up to 25 megapixels.');}
+ }
+ if(db.prepare('SELECT id FROM hotel_rates WHERE name=? AND destination=? AND id<>?').get(name,destination,id))
+   throw new HttpError(409,'This hotel already exists at this destination.');
+ const values=[name,destination,category,base,lunch,allMeals,photo,photo?randomUUID():''];
+ if(id){
+   const change=db.prepare("UPDATE hotel_rates SET name=?,destination=?,category=?,base=?,lunch=?,allMeals=?,photo=COALESCE(?,photo),photoVersion=COALESCE(NULLIF(?,''),photoVersion) WHERE id=?").run(...values,id);
+   if(!change.changes)throw new HttpError(404,'Hotel not found.');
+ }else{
+   db.prepare('INSERT INTO hotel_rates(name,destination,category,base,lunch,allMeals,photo,photoVersion,id) VALUES(?,?,?,?,?,?,?,?,?)').run(...values,randomUUID());
+ }
+ return json({items:hotelRates(db)});
+},'save hotel');
+
 export const lookup=(req:Request)=>handle(async()=>{origin(req);limit('tracking',100,600000);const b=record(await readJson(req));if(typeof b.reference!=='string'||!validReference(b.reference)||typeof b.phone!=='string'||!validPhone(b.phone))throw new HttpError(400,'Enter your enquiry reference and phone.');const row=track(getDb(),b.reference.toUpperCase(),normalizePhone(b.phone));if(!row)throw new HttpError(404,'No matching enquiry. Check your reference and phone.');return json({...row,notification:notificationSummary(getDb(),String(row.reference))});});
 export function verifyPassword(password:string,hash:string){const [salt,key]=hash.split(':');if(!/^[a-f0-9]{32}$/.test(salt??'')||!/^[a-f0-9]{128}$/.test(key??'')||password.length>256)return false;return timingSafeEqual(scryptSync(password,Buffer.from(salt,'hex'),64),Buffer.from(key,'hex'));}
 export const login=(req:Request)=>handle(async()=>{origin(req);limit('admin-login',10,900000);const b=record(await readJson(req));const hash=process.env.ADMIN_PASSWORD_HASH;if(!hash||!process.env.ADMIN_EMAIL)throw new HttpError(503,'Admin access is not configured.');const pass=typeof b.password==='string'&&verifyPassword(b.password,hash);if(b.email!==process.env.ADMIN_EMAIL||!pass)throw new HttpError(401,'Invalid credentials.');const s=createSession(getDb());return json({ok:true},200,{'Set-Cookie':cookie(s,28800)});});

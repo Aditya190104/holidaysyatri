@@ -25,7 +25,7 @@ export function validateEnquiry(raw:unknown,today=indiaDate()):Enquiry{
  let details:Record<string,string>={};
  if(type==='contact'){details=source.consultation===true?consultationDetails(source,phone,email,today):validateContactDetails(source);}
  else {
- const keys=type==='cab'?['pickup','drop','date','time','passengers','tripType','returnDate','vehiclePreference']:type==='hotel'?['destination','date','checkout','rooms','passengers','children','hotelPreference','requirements']:['pickup','destination','date','days','passengers','travelCategory','hotelRequired','cabRequired','requirements','budget','packageType'];
+ const keys=type==='cab'?['pickup','drop','date','time','passengers','tripType','returnDate','vehiclePreference']:type==='hotel'?['destination','date','checkout','rooms','passengers','children','hotelPreference','requirements','hotelId','planId','nightlyPrice']:['pickup','destination','date','days','passengers','travelCategory','hotelRequired','cabRequired','requirements','budget','packageType'];
  for(const key of keys){const limit=key==='requirements'?2000:100; if(source[key]!==undefined&&(typeof source[key]!=='string'||(source[key] as string).length>limit))throw Error('Invalid travel details.');details[key]=text(source[key],limit);}
  if(type==='cab'&&!['One way','Round trip','Local','Outstation','Airport transfer'].includes(details.tripType))throw Error('Choose a valid journey type.');
  if(type==='cab'&&details.tripType!=='Round trip')delete details.returnDate;

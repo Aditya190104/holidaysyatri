@@ -1,0 +1,31 @@
+.panel{container-type:inline-size;color:#102551;margin:20px 0;overflow-wrap:anywhere}
+.panel h3{font-size:clamp(22px,3vw,30px);margin:22px 0 6px}
+.panel p{font-size:15px;line-height:1.55;color:#42577a;margin:6px 0 14px}
+.grid,.selectors{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.selectors{grid-template-columns:repeat(2,minmax(0,1fr))}
+.selectors label,.selectors select,.selectors input{min-width:0;width:100%}
+.card{background:white;display:flex;flex-direction:column;border:1px solid #dae0eb;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px #1025510b}
+.card[data-selected=true]{background:#fffaea;border-color:#e5a707;box-shadow:inset 0 0 0 1px #e5a707}
+.photo{aspect-ratio:16/9;width:100%;height:auto;object-fit:cover}
+.body{display:flex;flex-direction:column;flex:1;padding:clamp(14px,2cqw,24px);border-top:4px solid #ffbe00}
+.body h4{font-size:21px;line-height:1.25;margin:6px 0 10px;color:#102551}
+.body small{font-size:11px;letter-spacing:.12em;font-weight:750;color:#795300}
+.body ul{list-style:none;padding:0;margin:0 0 14px;font-size:14px;line-height:1.9}
+.body li span{display:inline-block;width:21px;font-weight:800;color:#64738a}
+.body li span[data-included=true]{color:#08704c}
+.price{font-size:22px;font-weight:800;border-top:1px solid #e6e0d4;margin-top:auto;padding:12px 0}
+.price small{display:block;color:#475d7c;font-size:13px;letter-spacing:0;font-weight:500}
+.panel .summary{background:#fff7dc;padding:12px;border-radius:10px;font-weight:700;color:#102551;margin:14px 0}
+.panel button{min-height:44px}
+.panel button:disabled{opacity:.65;cursor:default}
+@container (max-width:740px){
+  .grid{grid-template-columns:1fr}
+  .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,40%);gap:4px 8px;align-items:center}
+  .body>small,.body h4,.body button{grid-column:1/-1}
+  .price{border:0;margin:0;font-size:18px;padding:0}
+  .body ul{font-size:13px;line-height:1.6}
+  .body li span{width:15px}
+  .photo{aspect-ratio:2.6}
+}
+@container (max-width:500px){.selectors{grid-template-columns:1fr}}
+@container (max-width:340px){.body{display:flex;align-items:stretch}.body ul{margin-bottom:4px}.price{margin-bottom:8px}}
