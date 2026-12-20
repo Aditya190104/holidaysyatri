@@ -1,3 +1,4 @@
+import {applyPackage,options,parseOption} from './package-options.ts';
 import {applyHotelQuote,hotelRates,parseRate} from './hotel-rates.ts';
 import {randomUUID,scryptSync,timingSafeEqual} from 'node:crypto';
 import {getDb,createEnquiry,track,listEnquiries,changeStatus,rateLimit,createSession,validSession,deleteSession,validReference,digest} from './db.ts';
@@ -52,6 +53,9 @@ export const submit=(req:Request)=>handle(async()=>{
  const db=getDb();
  if(input.type==='hotel' && !applyHotelQuote(db,input.details))
    throw new HttpError(409,'This hotel or rate has changed. Refresh the page and select your plan again.');
+ const custom=record(body).customization;
+ if(custom!==undefined&&!applyPackage(db,input,record(custom)))
+   throw new HttpError(409,'Your package options changed. Reopen Customize Package to review current rates.');
  const saved=createEnquiry(db,input);
  let notification='unknown';
  try{
@@ -71,6 +75,17 @@ export const hotelImage=(_req:Request,{params}:{params:Promise<{id:string}>})=>h
  return new Response(new Uint8Array(row.photo),{headers:{'Content-Type':'image/webp','Cache-Control':'public, max-age=3600'}});
 },'hotel photo');
 
+async function optimizePhoto(file:File){
+   if(file.size>4000000)throw new HttpError(413,'Choose an image under 4 MB.');
+   const sharp=(await import('sharp')).default;
+   try{
+     const image=sharp(Buffer.from(await file.arrayBuffer()),{limitInputPixels:25000000});
+     const {format}=await image.metadata();
+     if(!['jpeg','webp','png'].includes(format))throw Error();
+     return await image.rotate().resize(1280,960,{fit:'inside',withoutEnlargement:true}).webp({quality:82}).toBuffer();
+   }catch{throw new HttpError(400,'Choose a valid JPG, PNG or WebP photo up to 25 megapixels.');}
+ }
+
 export const saveHotel=(req:Request)=>handle(async()=>{
  origin(req);
  guard(req);
@@ -82,17 +97,7 @@ export const saveHotel=(req:Request)=>handle(async()=>{
  const db=getDb(),id=String(form.get('id')||'');
  const {name,destination,category,base,lunch,allMeals}=rate;
  const file=form.get('photo');
- let photo:Buffer|null=null;
- if(file instanceof File && file.size){
-   if(file.size>4000000)throw new HttpError(413,'Choose an image under 4 MB.');
-   const sharp=(await import('sharp')).default;
-   try{
-     const image=sharp(Buffer.from(await file.arrayBuffer()),{limitInputPixels:25000000});
-     const {format}=await image.metadata();
-     if(!['jpeg','webp','png'].includes(format))throw Error();
-     photo=await image.rotate().resize(1280,960,{fit:'inside',withoutEnlargement:true}).webp({quality:82}).toBuffer();
-   }catch{throw new HttpError(400,'Choose a valid JPG, PNG or WebP photo up to 25 megapixels.');}
- }
+ const photo=file instanceof File && file.size?await optimizePhoto(file):null;
  if(db.prepare('SELECT id FROM hotel_rates WHERE name=? AND destination=? AND id<>?').get(name,destination,id))
    throw new HttpError(409,'This hotel already exists at this destination.');
  const values=[name,destination,category,base,lunch,allMeals,photo,photo?randomUUID():''];
@@ -104,6 +109,43 @@ export const saveHotel=(req:Request)=>handle(async()=>{
  }
  return json({items:hotelRates(db)});
 },'save hotel');
+
+export const packageOptions=(req:Request)=>handle(()=>{
+ const params=new URL(req.url).searchParams,admin=params.has('admin');
+ if(admin)guard(req);
+ return json({items:options(getDb(),params.get('slug')||'',admin)});
+},'package options');
+
+export const packagePhoto=(req:Request,{params}:{params:Promise<{id:string}>})=>handle(async()=>{
+ const {id}=await params;
+ const row=getDb().prepare('SELECT photo,config FROM package_photos JOIN package_options USING(slug,tier) WHERE id=?').get(id);
+ if(!(row?.photo instanceof Uint8Array))return new Response(null,{status:404});
+ if(!JSON.parse(String(row.config)).enabled)guard(req);
+ return new Response(new Uint8Array(row.photo),{headers:{'Content-Type':'image/webp','Cache-Control':'private, no-store'}});
+},'package photo');
+
+export const savePackageOption=(req:Request)=>handle(async()=>{
+ origin(req);guard(req);
+ const size=Number(req.headers.get('content-length'));
+ if(!size||size>4200000)throw new HttpError(413,'Upload fewer photos at once (4 MB total).');
+ const form=await req.formData();
+ let parsed;
+ try{parsed=parseOption(form);}catch(e){throw new HttpError(400,(e as Error).message);}
+ const {slug,config}=parsed,tier=config.tier;
+ const photos:Buffer[]=[];
+ for(const file of form.getAll('photos'))if(file instanceof File&&file.size)photos.push(await optimizePhoto(file));
+ const db=getDb();
+ db.exec('BEGIN IMMEDIATE');
+ try{
+   const previous=db.prepare('SELECT version FROM package_options WHERE slug=? AND tier=?').get(slug,tier);
+   if((previous?.version??'')!==(form.get('version')??''))throw new HttpError(409,'Rates changed. Reload before editing.');
+   db.prepare('INSERT INTO package_options VALUES(?,?,?,?) ON CONFLICT(slug,tier) DO UPDATE SET config=excluded.config,version=excluded.version').run(slug,tier,JSON.stringify(config),randomUUID());
+   for(const id of form.getAll('remove'))db.prepare('DELETE FROM package_photos WHERE slug=? AND tier=? AND id=?').run(slug,tier,String(id));
+   for(const photo of photos)db.prepare('INSERT INTO package_photos VALUES(?,?,?,?)').run(randomUUID(),slug,tier,photo);
+   db.exec('COMMIT');
+ }catch(e){db.exec('ROLLBACK');throw e;}
+ return json({items:options(db,slug,true)});
+},'package pricing');
 
 export const lookup=(req:Request)=>handle(async()=>{origin(req);limit('tracking',100,600000);const b=record(await readJson(req));if(typeof b.reference!=='string'||!validReference(b.reference)||typeof b.phone!=='string'||!validPhone(b.phone))throw new HttpError(400,'Enter your enquiry reference and phone.');const row=track(getDb(),b.reference.toUpperCase(),normalizePhone(b.phone));if(!row)throw new HttpError(404,'No matching enquiry. Check your reference and phone.');return json({...row,notification:notificationSummary(getDb(),String(row.reference))});});
 export function verifyPassword(password:string,hash:string){const [salt,key]=hash.split(':');if(!/^[a-f0-9]{32}$/.test(salt??'')||!/^[a-f0-9]{128}$/.test(key??'')||password.length>256)return false;return timingSafeEqual(scryptSync(password,Buffer.from(salt,'hex'),64),Buffer.from(key,'hex'));}

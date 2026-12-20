@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useState} from 'react';
 import type {FormEvent} from 'react';
+import PackageManager from './PackageManager';
 import HotelAdmin from './HotelAdmin';
 import {packages} from '@/lib/packages';
 import {requestJson} from './EnquiryContact';
@@ -13,7 +14,7 @@ export default function AdminDashboard(){const [auth,setAuth]=useState(false),[c
  async function signOut(){setBusy(true);try{await requestJson('/api/admin/logout','POST',{});setAuth(false);setRows([]);setDraft({});}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
  async function update(row:Row){setBusy(true);setError('');try{await requestJson('/api/admin/enquiries','PATCH',{reference:row.reference,status:draft[row.reference]??row.status});await load();}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
  async function retry(row:Row){setBusy(true);setError('');try{await requestJson('/api/admin/whatsapp/retry','POST',{reference:row.reference});await load();}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
- return <section className="wrap content-section admin-panel"><h1>Enquiry management</h1>{error&&<p role="alert" className="status error">{error}</p>}{checking?<p role="status">Checking session…</p>:!auth?<form className="booking admin-login" onSubmit={signIn}><h2>Administrator sign in</h2><label className="field">Email<input name="email" type="email" autoComplete="username" required/></label><label className="field">Password<input name="password" type="password" autoComplete="current-password" required maxLength={256}/></label><button className="btn" disabled={busy}>Sign in</button></form>:<><HotelAdmin/><details className="journey-drafts">
+ return <section className="wrap content-section admin-panel"><h1>Enquiry management</h1>{error&&<p role="alert" className="status error">{error}</p>}{checking?<p role="status">Checking session…</p>:!auth?<form className="booking admin-login" onSubmit={signIn}><h2>Administrator sign in</h2><label className="field">Email<input name="email" type="email" autoComplete="username" required/></label><label className="field">Password<input name="password" type="password" autoComplete="current-password" required maxLength={256}/></label><button className="btn" disabled={busy}>Sign in</button></form>:<><PackageManager/><HotelAdmin/><details className="journey-drafts">
   <summary>New Year 2027 · Proposed discounts</summary>
   <p>Draft only. No valid discount or confirmed selling price yet. Proposed enquiry window 12–28 Dec 2026, for stays within 29 Dec 2026–3 Jan 2027.</p>
   <ul>

@@ -8,6 +8,13 @@ export const digest=(v:string)=>createHash('sha256').update(v).digest('hex');
 export function openDb(path:string){
  if(path!==':memory:')mkdirSync(dirname(resolve(path)),{recursive:true,mode:0o700});
  const db=new DatabaseSync(path);db.exec(`PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;
+ CREATE TABLE IF NOT EXISTS package_options(
+   slug TEXT NOT NULL,tier TEXT NOT NULL,config TEXT NOT NULL,version TEXT NOT NULL,PRIMARY KEY(slug,tier)
+ );
+ CREATE TABLE IF NOT EXISTS package_photos(
+   id TEXT PRIMARY KEY,slug TEXT NOT NULL,tier TEXT NOT NULL,photo BLOB NOT NULL,
+   FOREIGN KEY(slug,tier) REFERENCES package_options(slug,tier)
+ );
  CREATE TABLE IF NOT EXISTS hotel_rates(
    id TEXT PRIMARY KEY, name TEXT NOT NULL COLLATE NOCASE, destination TEXT NOT NULL COLLATE NOCASE,
    category TEXT NOT NULL, base INTEGER NOT NULL CHECK(base>0),
