@@ -1,9 +1,9 @@
-import type {DatabaseSync} from 'node:sqlite';
+import type {Database} from './turso.ts';
 import {hotels} from '../catalogue.ts';
 import {plans,nightlyRate,priceLabel,type HotelRate} from '../hotel-plans.ts';
 
-export function hotelRates(db:DatabaseSync) {
-  return db.prepare('SELECT id,name,destination,category,base,lunch,allMeals,photoVersion FROM hotel_rates ORDER BY destination,name').all() as HotelRate[];
+export async function hotelRates(db:Database) {
+  return await db.prepare('SELECT id,name,destination,category,base,lunch,allMeals,photoVersion FROM hotel_rates ORDER BY destination,name').all() as HotelRate[];
 }
 
 export function parseRate(form:FormData) {
@@ -26,13 +26,13 @@ export function parseRate(form:FormData) {
   return {name,destination,category,base,lunch,allMeals};
 }
 
-export function applyHotelQuote(db:DatabaseSync,d:Record<string,string>) {
+export async function applyHotelQuote(db:Database,d:Record<string,string>) {
   if(!d.planId && !d.hotelId && !d.nightlyPrice) return true; // Existing custom enquiries
   const plan=plans.find(p=>p.id===d.planId);
   if(!plan) return false;
   let amount=null;
   if(d.hotelId) {
-    const hotel=hotelRates(db).find(h=>h.id===d.hotelId);
+    const hotel=(await hotelRates(db)).find(h=>h.id===d.hotelId);
     if(!hotel || hotel.destination!==d.destination || hotel.category!==d.hotelPreference) return false;
     amount=nightlyRate(hotel,plan);
     if(amount===null) return false;

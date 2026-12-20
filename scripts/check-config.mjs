@@ -13,7 +13,9 @@ try {
 const e=process.env;
 const present=k=>Boolean(e[k]?.trim());
 function validOrigin(v){try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)&&u.origin===v;}catch{return false;}}
-const basic=[['APP_ORIGIN',present('APP_ORIGIN')&&validOrigin(e.APP_ORIGIN)],['DB_PATH',present('DB_PATH')&&e.DB_PATH!==':memory:']];
+const basic=[['APP_ORIGIN',present('APP_ORIGIN')&&validOrigin(e.APP_ORIGIN)],...(present('TURSO_DATABASE_URL')||present('TURSO_AUTH_TOKEN')||e.VERCEL
+ ? [['TURSO_DATABASE_URL',/^libsql:\/\/[a-z0-9.-]+\.turso\.io$/i.test(e.TURSO_DATABASE_URL)],['TURSO_AUTH_TOKEN',present('TURSO_AUTH_TOKEN')]]
+ : [['DB_PATH',present('DB_PATH')&&e.DB_PATH!==':memory:']])];
 console.log('Mode:',mode,'| .env.local:',existsSync(resolve('.env.local'))?'exists':'not found (other env sources may be used)');
 for(const [k,ok] of basic)console.log(k+': '+(ok?'SET':'MISSING OR INVALID'));
 const expected=process.argv.find(x=>x.startsWith('--origin='))?.slice(9);

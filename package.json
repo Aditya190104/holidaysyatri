@@ -7,17 +7,19 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test": "node --experimental-strip-types --import ./tests/isolate-env.mjs --test tests/*.test.mjs",
     "photos:download": "node scripts/download-photos.mjs",
     "setup": "node scripts/setup.mjs",
     "whatsapp:drain": "node --env-file=.env.local --experimental-strip-types scripts/whatsapp-drain.mjs",
     "whatsapp:templates": "node --experimental-strip-types scripts/whatsapp-templates.mjs",
+    "db:migrate": "node --env-file=.env.local --experimental-strip-types scripts/migrate-turso.mjs",
     "config:check": "node scripts/check-config.mjs"
   },
   "engines": {
     "node": ">=22.16.0"
   },
   "dependencies": {
+    "@libsql/client": "^0.18.0",
     "next": "^16.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

@@ -1,3 +1,16 @@
+.inside .disclaimer{padding:12px 14px;background:#fff8de;color:#102552;border-left:3px solid #ffbf00;border-radius:8px}
+.gallery{color:#304669;font-size:14px;line-height:1.6;margin-bottom:14px}
+.feature{position:relative;background:#091e42;border-radius:14px;overflow:hidden;height:clamp(205px,40vh,370px);display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.feature img{object-fit:contain}
+.feature button{position:relative;background:#081d42de;color:white;border:1px solid #ffffff70;border-radius:50%;width:44px;height:44px;font-size:26px;margin:6px;cursor:pointer}
+.thumbs{display:flex;gap:6px;overflow:auto;padding:6px 1px}
+.thumbs button{flex:0 0 74px;padding:2px;border:2px solid transparent;border-radius:10px;background:white;cursor:pointer}
+.thumbs button[aria-pressed=true]{border-color:#e4a200}
+.thumbs img{display:block;object-fit:cover;width:100%;height:48px;border-radius:6px}
+.inside .choices img{height:auto;aspect-ratio:5/3;object-fit:cover;max-height:none}
+.head .jump{background:transparent;color:#ffdf78;font:inherit;font-weight:700;width:auto;height:auto;min-height:30px;text-align:left;padding:0}
+.dialog{scroll-padding-top:160px}
+@media(max-height:530px){.dialog .head{position:static}}
 .customize,.request{width:100%;cursor:pointer;font:inherit;font-weight:750;border-radius:12px;min-height:46px}
 .customize{background:#ffc415;color:#102552;border:1px solid #efb205;margin-top:12px;font-size:15px}
 .customize:hover{background:#ffcf46}

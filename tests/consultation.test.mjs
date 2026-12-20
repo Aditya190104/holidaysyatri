@@ -26,8 +26,8 @@ test('consultations deduplicate, track and persist independently of WhatsApp',as
   try{
     for(const accepted of [true,false]){
       const input=validateEnquiry({...request,details:{...details,passengers:accepted?'3':'4'}});
-      const saved=createEnquiry(db,input);
-      const duplicate=createEnquiry(db,input);
+      const saved=await createEnquiry(db,input);
+      const duplicate=await createEnquiry(db,input);
       assert.ok(duplicate.duplicate);
       assert.equal(duplicate.reference,saved.reference);
       let payload;
@@ -43,9 +43,9 @@ test('consultations deduplicate, track and persist independently of WhatsApp',as
         'Travellers: '+(accepted?'3':'4'),details.requirements,saved.reference]){
         assert.ok(body.includes(field),field);
       }
-      assert.equal(track(db,saved.reference,input.phone).status,'New');
+      assert.equal((await track(db,saved.reference,input.phone)).status,'New');
     }
-    const rows=listEnquiries(db,'contact','Test Traveller');
+    const rows=await listEnquiries(db,'contact','Test Traveller');
     assert.equal(rows.length,2);
     assert.match(rows[0].details,/Twin room/);
   }finally{db.close()}

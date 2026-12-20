@@ -10,7 +10,7 @@ process.env.APP_ORIGIN=origin;
 process.env.DB_PATH=':memory:';
 process.env.WHATSAPP_ENABLED='false';
 const db=getDb();
-const cookie='hy_session='+createSession(db);
+const cookie='hy_session='+await createSession(db);
 const property={name:'Test property',category:'Family Hotels',destination:'Shimla',base:'1800',lunch:'600',allMeals:'1100'};
 function save(fields,auth=cookie,photo=false){
   const body=new FormData();

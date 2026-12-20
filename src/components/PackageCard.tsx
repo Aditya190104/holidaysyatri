@@ -3,7 +3,7 @@ import {useEffect,useState} from 'react';
 import {cardBadge,priceFor} from '@/lib/package-offers';
 import {OfferBadge,ProposedRate,RateLine,usePricingTime} from './PackagePrice';
 import PackageOptions,{Applied,chat} from './PackageOptions';
-import {calculate,money,type Selection} from '@/lib/package-options';
+import {calculate,range,pending,type Selection} from '@/lib/package-options';
 import css from './PackageOptions.module.css';
 import QuoteLink from './QuoteLink';
 import Link from 'next/link';
@@ -22,7 +22,7 @@ export default function PackageCard({trip:t}:{trip:PackageListing}){
   const [value,setValue]=useState<Selection>();
   const [panel,open]=useState<'edit'|'quote'>();
   const base='proposedPrice' in t?t.proposedPrice:rate!.price;
-  const quote=value&&calculate(base,value.option,value.meal);
+  const quote=value&&calculate(base,value.option,value.meal,Number(value.count));
   const [id,alt]=t.photos[0];
   return <article className="hy-card">
     <div className="hy-picture">
@@ -37,7 +37,8 @@ export default function PackageCard({trip:t}:{trip:PackageListing}){
         ?<>{t.hotel} hotel · {t.meals} · Private cab</>
         :'Ask about hotels, breakfast and a private cab'}</div>
       <div className="hy-pricing">
-        {quote?<><RateLine rate={{amount:money(quote.price)}}/><p>{'price' in t?'Twin sharing · Confirm rates with our team':'Proposed estimate · Pending approval'}</p></>:'proposedPrice' in t?<ProposedRate amount={t.proposedPrice}/>:rate&&<>
+        {quote?<><div className="hy-rate"><strong style={{fontSize:'clamp(19px, 2vw, 26px)',overflowWrap:'anywhere'}}>{range(quote.price,quote.priceMax)}</strong> / person</div>
+          <p>{pending(value?.option.costs)?'Estimated subtotal · Pending charges excluded':'Estimated package total'}</p><p>{'price' in t?'Twin sharing · Confirm rates with our team':'Proposed estimate · Pending approval'}</p></>:'proposedPrice' in t?<ProposedRate amount={t.proposedPrice}/>:rate&&<>
           <RateLine rate={rate}/>
           <p>Twin sharing · Confirm rates with our team</p>
         </>}
