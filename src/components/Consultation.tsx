@@ -48,7 +48,7 @@ export default function Consultation(){
       const args=(event as CustomEvent|undefined)?.detail;
       const context=packages.find(t=>t.slug===(args?.packageId||path.split('/packages/')[1]));
       const choice=document.querySelector<HTMLSelectElement>('.journey-search select, .hy-controls select[name=destination]')?.value;
-      const initial=context?.destination||destinationById(path.split('/destinations/')[1]||choice)?.name||'';
+      const initial=context?.destination||destinationById(path.split('/packages/')[1]||choice)?.name||'';
       opener.current=args?.trigger||null;
       try{sessionStorage.setItem(seen,'1')}catch{}
       if(locked.current||pendingResult.current){

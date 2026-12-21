@@ -1,3 +1,7 @@
+import DestinationPackages from '@/components/DestinationPackages';
+import PackageTrail from '@/components/PackageTrail';
+import {guides,isDestination} from '@/lib/destination-guides';
+import {pageMetadata} from '@/lib/seo';
 import PackagePrice,{ProposedRate} from '@/components/PackagePrice';
 import QuoteLink from '@/components/QuoteLink';
 import Link from 'next/link';
@@ -16,22 +20,26 @@ function Days({days}:{days:readonly TravelDay[]}){
 }
 
 type Props={params:Promise<{slug:string}>};
-export function generateStaticParams(){return packages.map(({slug})=>({slug}))}
-async function findTrip({params}:Props){
+export const dynamicParams=false;
+export function generateStaticParams(){
+  return [...Object.keys(guides),...packages.map(t=>t.slug)].map(slug=>({slug}));
+}
+export async function generateMetadata({params}:Props){
   const {slug}=await params;
-  return packages.find(t=>t.slug===slug)??notFound();
+  const dest=isDestination(slug)?guides[slug]:null;
+  const t=packages.find(trip=>dest?trip.place===slug:trip.slug===slug)??notFound();
+  const title=dest?.heading??t.destination+' – '+t.title+' | '+t.duration;
+  const description=dest?.description??(t.duration+' in '+t.destination+' with '+t.title+'. '+t.highlights.split(' · ').join(', ')+'. '+('pickup' in t?'Check meals, pickup and exclusions.':'Request a custom itinerary.'));
+  return pageMetadata('/packages/'+slug,title+' | HolidaysYatri',description,title,t.photos[0]);
 }
-import {pageMetadata} from '@/lib/seo';
-export async function generateMetadata(props:Props){
-  const t=await findTrip(props);
-  return pageMetadata('/packages/'+t.slug,t.destination+' – '+t.title+' | HolidaysYatri',t.duration+' · '+t.intro);
-}
-export default async function Detail(props:Props){
-  const t=await findTrip(props);
+export default async function Detail({params}:Props){
+  const {slug}=await params;
+  if(isDestination(slug))return <DestinationPackages place={slug}/>;
+  const t=packages.find(trip=>trip.slug===slug)??notFound();
   if(!('price' in t)){
     const [id,alt]=t.photos[0];
     return <div className="wrap hy-page hy-detail">
-      <Link href="/packages">← All holiday packages</Link>
+      <PackageTrail trip={t} detail/>
       <div className="hy-heading">
         <small>{t.destination} · {t.duration}</small>
         <h1>{t.title}</h1><p>{t.intro}</p>
@@ -51,7 +59,7 @@ export default async function Detail(props:Props){
         <h2>Planning your {t.nights+1} days in {t.destination}</h2>
         <p>These questions will help us prepare your quote. Your daily schedule is still open.</p>
         <Days days={t.plan}/>
-        {t.place==='kasol'&&<Link href="/destinations/kasol#kasol-stay" className="btn outline">
+        {t.place==='kasol'&&<Link href="/packages/kasol#kasol-stay" className="btn outline">
           <Image src="/hotels/kasol/exterior.webp" width={64} height={36} alt="" style={{borderRadius:6}}/>
           View Kasol hotel photos →
         </Link>}
@@ -63,7 +71,7 @@ export default async function Detail(props:Props){
     ? [stays.shimla.photos[0],stays.shimla.photos[3]].map(({file,alt})=>({src:'/hotels/shimla/'+file+'.webp',alt}))
     : t.photos.map(([id,alt])=>({src:'/packages/'+id+'.webp',alt}));
   return <div className="wrap hy-page hy-detail">
-    <Link href="/packages">← All holiday packages</Link>
+    <PackageTrail trip={t} detail/>
     <div className="hy-heading"><small>{t.destination} · {t.duration}</small>
       <h1>{t.title}</h1><p>{t.intro}</p>
       <PackagePrice trip={t}/>
@@ -80,7 +88,7 @@ export default async function Detail(props:Props){
         <p>{t.place==='shimla'?'After exploring Shimla, settle in for':'You’ll spend'} {t.nights} nights in a {t.hotel.toLowerCase()} hotel with a private bathroom. {t.meals==='Breakfast'
           ?'Breakfast is included each morning from day two through departure. Lunch and dinner are separate.'
           :'Dinner is included from your first evening, and breakfast each morning through departure. Lunch is separate.'} We’ll confirm the hotel and room type in your quote.</p>
-        {stay&&<Link href={`/destinations/${t.place}#${t.place}-stay`} className="btn outline">
+        {stay&&<Link href={`/packages/${t.place}#${t.place}-stay`} className="btn outline">
           <Image src={`/hotels/${t.place}/${stay.photos[0].file}.webp`} width={64} height={42} alt="" style={{borderRadius:6,objectFit:'cover'}}/>
           View {stay.name} stay photos →
         </Link>}

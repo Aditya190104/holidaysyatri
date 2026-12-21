@@ -13,16 +13,16 @@ function ServiceIcon({kind}:{kind:string}){return <svg viewBox="0 0 32 32" width
 import {routeIdeas,routeHref} from '@/lib/route-ideas';
 import {faqs} from '@/lib/faqs';
 import {pageMetadata,origin,brand,homeSeoTitle} from '@/lib/seo';
-import {businessContact,businessPhone} from '@/lib/business';
-export const metadata=pageMetadata('/','HolidaysYatri | Affordable Tour Packages & Cab Booking',
+import {businessContact,businessPhone,socials} from '@/lib/business';
+export const metadata=pageMetadata('/',homeSeoTitle,
   'Explore affordable Himachal tour packages, Shimla, Manali and Dalhousie holidays with comfortable stays and private cab services. Plan your trip with HolidaysYatri by V Cabs!',homeSeoTitle);
 const agency={
-  '@context':'https://schema.org','@type':'TravelAgency',name:brand,url:origin,
+  '@context':'https://schema.org','@type':'Organization',name:brand,sameAs:socials().filter(s=>s.name!=='WhatsApp'&&s.url).map(s=>s.url),url:origin,
   telephone:businessPhone,email:businessContact().email,logo:origin+'/assets/approved-logo.png',
   mainEntityOfPage:{'@type':'WebPage',url:origin+'/',name:homeSeoTitle}
 };
 export default function Home(){return <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(agency)}}/>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(agency).replace(/</g,'\\u003c')}}/>
 <Hero/><Reveal/><WinterCampaign/>
 <section className="home-section" id="packages"><div className="wrap">
   <SectionHeading eyebrow="Featured stays" title="Explore our holiday packages" description="Discover beautiful destinations with affordable stays and memorable experiences."/>

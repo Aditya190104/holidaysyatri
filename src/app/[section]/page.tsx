@@ -12,8 +12,9 @@ import {routeIdeas,routeHref} from '@/lib/route-ideas';
 import Photo from '@/components/Photo';
 import {vehicles} from '@/lib/vehicles';
 import photos from '@/lib/photos.json';
+export const dynamicParams=false;
 export function generateStaticParams(){return Object.keys(pages).map(section=>({section}));}
-import {pageMetadata} from '@/lib/seo';
+import {pageMetadata,excludedSections} from '@/lib/seo';
 const sectionTitles:Record<string,string>={
   destinations:'Explore Destinations | HolidaysYatri','cab-services':'Cab Booking | HolidaysYatri',
   hotels:'Hotels & Stays | HolidaysYatri',about:'About Us | HolidaysYatri',contact:'Contact HolidaysYatri'
@@ -21,9 +22,9 @@ const sectionTitles:Record<string,string>={
 export async function generateMetadata({params}:{params:Promise<{section:string}>}):Promise<Metadata>{
   const {section}=await params;
   const page=pages[section];
-  if(!page)return {title:'Page not found'};
+  if(!Object.hasOwn(pages,section))return {title:'Page not found'};
   const meta=pageMetadata('/'+section,sectionTitles[section]??page.title+' | HolidaysYatri',page.description);
-  if(['demo-enquiries','track-booking'].includes(section))meta.robots={index:false,follow:false};
+  if(excludedSections.includes(section))meta.robots={index:false,follow:false};
   return meta;
 }
 export default async function SectionPage({params,searchParams}:{params:Promise<{section:string}>;searchParams:Promise<Record<string,string|string[]|undefined>>}){const {section}=await params;if(!Object.hasOwn(pages,section))notFound();if(section==='contact')return <ContactPage/>;if(section==='about')return <AboutPage/>;const page=pages[section];const query=section==='cab-services'?await searchParams:{};const pickup=typeof query.pickup==='string'?query.pickup.slice(0,100):undefined;const drop=typeof query.drop==='string'?query.drop.slice(0,100):undefined;return <><PageIntro {...page}/><section className="wrap content-section">{section==='fleet'?<ListingGrid items={fleet} base="/fleet"/>:section==='hotels'?<><ListingGrid items={hotels} base="/hotels"/><div className="spaced"><BookingWidget initialType="hotel"/></div></>:section==='destinations'?<ListingGrid items={destinations} base="/destinations"/>:section==='cab-services'?<BookingWidget initialPickup={pickup} initialDrop={drop}/>:section==='routes'?<div className="route-list">{routeIdeas.map(({pickup,drop})=><a key={pickup+drop} href={routeHref(pickup,drop)}>{pickup} → {drop}<span>Request quote ↗</span></a>)}</div>:section==='tour-packages'?<><div style={{marginBottom:24}}><Button href="/packages">Compare holiday packages &amp; prices →</Button></div><ListingGrid items={tours} base="/tour-packages"/><div className="spaced"><BookingWidget initialType="tour"/></div></>:section==='trip-planner'?<BookingWidget initialType="tour"/>:section==='track-booking'?<TrackBooking/>:section==='demo-enquiries'?<DemoHistory/>:section==='gallery'?<div className="cards">{[...fleet,...hotels,...destinations].map(item=><figure className="card" key={item.id}><Photo name={item.photo}/><figcaption className="card-body">{item.name}</figcaption></figure>)}</div>:section==='photo-credits'?<div className="faq-list"><h2>Parvati Valley package photos</h2>

@@ -10,7 +10,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { PackageListing } from '@/lib/packages';
 
-export default function PackageCard({trip:t}:{trip:PackageListing}){
+export default function PackageCard({trip:t,featured=false}:{trip:PackageListing;featured?:boolean}){
   const now=usePricingTime();
   const rate='price' in t?priceFor(t,now):null;
   const [localPreview,setLocalPreview]=useState(false);
@@ -26,7 +26,7 @@ export default function PackageCard({trip:t}:{trip:PackageListing}){
   const [id,alt]=t.photos[0];
   return <article className="hy-card">
     <div className="hy-picture">
-      <Image src={'/packages/'+id+'.webp'} alt={alt} width={1280} height={800} sizes="(max-width: 679px) 94vw, (max-width: 1049px) 46vw, 400px"/>
+      <Image src={'/packages/'+id+'.webp'} alt={alt} loading={featured?'eager':'lazy'} fetchPriority={featured?'high':'auto'} width={1280} height={800} sizes="(max-width: 679px) 94vw, (max-width: 1049px) 46vw, 400px"/>
       <OfferBadge rate={cardBadge(t,rate,localPreview)} card/>
       <strong>{t.duration}</strong>
     </div>

@@ -1,3 +1,4 @@
+import {recordAction} from './actions.ts';
 import {write} from './turso.ts';
 import {applyPackage,options,parseOption} from './package-options.ts';
 import {applyHotelQuote,hotelRates,parseRate} from './hotel-rates.ts';
@@ -58,6 +59,7 @@ export const submit=(req:Request)=>handle(async()=>{
  if(custom!==undefined&&!await applyPackage(db,input,record(custom)))
    throw new HttpError(409,'Your package options changed. Reopen Customize Package to review current rates.');
  const saved=await createEnquiry(db,input);
+ if(!saved.duplicate)recordAction(req,'enquiry_saved');
  let notification='unknown';
  try{
    notification=saved.duplicate?await notificationSummary(db,saved.reference):await sendEnquiryNotifications(db,saved.reference);
