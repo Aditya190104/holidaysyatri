@@ -1,7 +1,9 @@
 // Read-only audit. Run against a local production build or an approved deployment.
 import {allPackages} from '../src/lib/packages.ts';
 import {guides} from '../src/lib/destination-guides.ts';
-import {origin} from '../src/lib/seo.ts';
+import {origin,brand,homeSeoTitle} from '../src/lib/seo.ts';
+import {businessPhone} from '../src/lib/business.ts';
+import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 
 const host=process.argv[2]||'http://127.0.0.1:3496';
@@ -30,7 +32,7 @@ for(const url of urls){
     for(const m of html.matchAll(/<a [^>]*href="(\/[^"#?]*)/g))links.add(m[1]);
     assert.equal((html.match(/<h1[ >]/g)||[]).length,1,'H1 count');
     assert.ok(!html.includes('noindex'),'noindex');
-    assert.equal(field(/rel="canonical" href="([^"]+)/),url.replace(/\/$/,''));
+    assert.equal(field(/rel="canonical" href="([^"]+)/),url);
     assert.equal(field(/property="og:url" content="([^"]+)/),url.replace(/\/$/,''));
     for(const prop of ['image','description','title'])assert.ok(html.includes('property="og:'+prop+'"'),'Open Graph '+prop);
     const title=field(/<title>(.*?)<\/title>/);
@@ -38,8 +40,44 @@ for(const url of urls){
     assert.ok(title&&!titles.has(title),'missing or duplicate title');
     assert.ok(description&&!descriptions.has(description),'missing or duplicate description');
     titles.add(title);descriptions.add(description);
-    if(!path.startsWith('/packages/'))return;
     const data=[...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map(m=>JSON.parse(m[1]));
+    if(path==='/'){
+      const head=html.split('</head>')[0];
+      assert.equal(title.replaceAll('&amp;','&'),homeSeoTitle);
+      assert.ok(description.includes(brand));
+      assert.equal((head.match(/rel="canonical"/g)||[]).length,1);
+      const nodes=data.flatMap(d=>d['@graph']??[d]);
+      const org=nodes.find(d=>d['@type']==='Organization');
+      const site=nodes.find(d=>d['@type']==='WebSite');
+      assert.equal(org.name,brand);
+      assert.equal(org.url,origin+'/');
+      assert.equal(org.telephone,businessPhone);
+      assert.equal(org.logo,origin+'/assets/approved-logo.png');
+      assert.ok(org.sameAs.includes('https://www.instagram.com/holidaysyatribyvcabs/'));
+      assert.equal(site.name,'HolidaysYatri');
+      assert.ok(site.alternateName.includes('Holidays Yatri'));
+      assert.equal(site.url,org.url);
+      assert.ok(org['@id']&&site.publisher['@id']===org['@id']);
+      for(const file of ['favicon.ico','favicon-16.png','favicon-32.png','favicon-48.png','favicon-96.png','apple-touch-icon.png']){
+        assert.ok(head.includes('href="'+origin+'/'+file+'"'),file);
+        const icon=await get('/'+file);
+        assert.equal(icon.status,200,file);
+        const bytes=Buffer.from(await icon.arrayBuffer());
+        assert.ok(bytes.equals(await readFile(new URL('../public/'+file,import.meta.url))),file);
+        if(file.endsWith('.png')){
+          const size=Number(file.match(/\d+/)?.[0]??180);
+          assert.equal(bytes.readUInt32BE(16),size);
+          assert.equal(bytes.readUInt32BE(20),size);
+        }else{
+          assert.equal(bytes.readUInt16LE(4),3);
+          for(const [i,size] of [16,32,48].entries()){
+            assert.equal(bytes[6+16*i],size);
+            assert.equal(bytes[7+16*i],size);
+          }
+        }
+      }
+    }
+    if(!path.startsWith('/packages/'))return;
     assert.equal(data.find(d=>d['@type']==='BreadcrumbList')?.itemListElement.at(-1).item,url);
     const slug=path.split('/')[2];
     for(const trip of allPackages.filter(t=>t.place===slug||t.slug===slug)){

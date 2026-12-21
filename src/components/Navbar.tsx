@@ -5,7 +5,7 @@ import {ContactIcon} from './ContactIcons';
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {useEffect,useRef,useState} from 'react';
-export function Brand(){return <Link className="brand" href="/" aria-label="HolidaysYatri.in by V Cabs home"><img src="/assets/approved-logo.png" width={1778} height={601} alt="HolidaysYatri By V Cabs — Your Trusted Travel Partner...!"/></Link>}
+export function Brand(){return <Link className="brand" href="/" aria-label="HolidaysYatri by V Cabs home"><img src="/assets/approved-logo.png" width={1778} height={601} alt="HolidaysYatri by V Cabs"/></Link>}
 const services=[['Cab Services','/cab-services'],['Our Cars','/fleet'],['Hotels','/hotels']];
 const links=[['Destinations','/destinations'],['Packages','/packages'],['About','/about'],['Contact','/contact']];
 const tripChat=businessWhatsApp+'?text='+encodeURIComponent('Hello HolidaysYatri, I want to plan a trip');

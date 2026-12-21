@@ -14,15 +14,33 @@ import {routeIdeas,routeHref} from '@/lib/route-ideas';
 import {faqs} from '@/lib/faqs';
 import {pageMetadata,origin,brand,homeSeoTitle} from '@/lib/seo';
 import {businessContact,businessPhone,socials} from '@/lib/business';
-export const metadata=pageMetadata('/',homeSeoTitle,
-  'Explore affordable Himachal tour packages, Shimla, Manali and Dalhousie holidays with comfortable stays and private cab services. Plan your trip with HolidaysYatri by V Cabs!',homeSeoTitle);
-const agency={
-  '@context':'https://schema.org','@type':'Organization',name:brand,sameAs:socials().filter(s=>s.name!=='WhatsApp'&&s.url).map(s=>s.url),url:origin,
-  telephone:businessPhone,email:businessContact().email,logo:origin+'/assets/approved-logo.png',
-  mainEntityOfPage:{'@type':'WebPage',url:origin+'/',name:homeSeoTitle}
+const homepage=origin+'/';
+const description='Official website of HolidaysYatri by V Cabs. Compare Himachal and Kashmir tour packages, explore hotel stays and request a private cab quote in India.';
+export const metadata={
+  ...pageMetadata('/',homeSeoTitle,description),
+  // Next normalizes root canonicals to the bare origin. Emit the exact sitemap URL below.
+  alternates:null
+};
+const organizationId=homepage+'#organization';
+const identity={
+  '@context':'https://schema.org',
+  '@graph':[
+    {
+      '@type':'Organization','@id':organizationId,name:brand,
+      alternateName:['HolidaysYatri','Holidays Yatri'],url:homepage,
+      logo:homepage+'assets/approved-logo.png',
+      telephone:businessPhone,email:businessContact().email,
+      sameAs:socials().filter(s=>s.name!=='WhatsApp'&&s.url).map(s=>s.url)
+    },
+    {
+      '@type':'WebSite','@id':homepage+'#website',url:homepage,name:'HolidaysYatri',
+      alternateName:[brand,'Holidays Yatri'],publisher:{'@id':organizationId}
+    }
+  ]
 };
 export default function Home(){return <>
-<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(agency).replace(/</g,'\\u003c')}}/>
+<link rel="canonical" href={homepage}/>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(identity).replace(/</g,'\\u003c')}}/>
 <Hero/><Reveal/><WinterCampaign/>
 <section className="home-section" id="packages"><div className="wrap">
   <SectionHeading eyebrow="Featured stays" title="Explore our holiday packages" description="Discover beautiful destinations with affordable stays and memorable experiences."/>
@@ -31,7 +49,7 @@ export default function Home(){return <>
   <div className="hy-all"><Button href="/packages">View all packages →</Button></div>
 </div></section>
 <section className="home-section" id="destinations"><div className="wrap"><SectionHeading eyebrow="Explore India" title="Popular destinations" description="Discover the Himalayan hills of Himachal Pradesh and the breathtaking landscapes of Kashmir." action={<Button href="/destinations" variant="outline">All destinations ↗</Button>}/><ListingGrid items={destinations} base="/destinations"/></div></section>
-<section className="home-section why"><div className="wrap"><SectionHeading eyebrow="The HolidaysYatri approach" title="Why choose HolidaysYatri?" description="A travel planning experience designed around your preferences."/><div className="steps">{[['01','Personalised planning','Choose your travel type, dates and group size.'],['02','Transparent enquiries','Pricing and availability will be checked before confirmation.'],['03','Connected travel','Bring your ride, hotel and itinerary requirements together.']].map(([n,t,d])=><article key={t}><span className="step-number">{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
+<section className="home-section why"><div className="wrap"><SectionHeading eyebrow="The HolidaysYatri approach" title="Why choose HolidaysYatri?" description="Plan your trip directly with HolidaysYatri by V Cabs. Our team helps you compare stays, choose a cab and tailor your itinerary."/><div className="steps">{[['01','Personalised planning','Choose your travel type, dates and group size.'],['02','Transparent enquiries','Pricing and availability will be checked before confirmation.'],['03','Connected travel','Bring your ride, hotel and itinerary requirements together.']].map(([n,t,d])=><article key={t}><span className="step-number">{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
 <div className="trust-band"><div className="wrap trust">{[['01','One place to plan','Cabs, stays and holidays'],['02','Flexible choices','Tailor your travel preferences'],['03','Quote-first approach','Personalised quotations']].map(([icon,title,desc])=><div className="trust-item" key={title}><span className="trust-icon" aria-hidden="true">{icon}</span><div><strong>{title}</strong><small>{desc}</small></div></div>)}</div></div>
 <section className="home-section services-section"><div className="wrap"><SectionHeading eyebrow="Travel your way" title="Cab and travel services" description="Start with the journey, the stay or the whole holiday."/><div className="steps">{services.map(([n,title,desc,href])=><article key={title}><span className="service-icon"><ServiceIcon kind={n}/></span><h3>{title}</h3><p>{desc}</p><Link href={href}>Explore services →</Link></article>)}</div>
   <div id="booking"><h3>Plan your journey</h3><BookingWidget/></div>
