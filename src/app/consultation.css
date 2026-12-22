@@ -35,7 +35,7 @@ dialog.consult{position:fixed;inset:var(--visible-top,0px) 0 auto;margin:auto;to
 .consult .consult-options a:first-child{background:var(--deep);color:white}
 .consult-options small{grid-column:1/-1;color:#495971;font:400 13px/1.4 system-ui}
 .consult-track{display:inline-flex;align-items:center;min-height:44px;margin-top:6px}
-.hy-card .consult-link,.hy-detail .consult-link,.winter-banner .winter-more{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;font-weight:750;color:var(--deep);margin-top:10px;border:1px solid #e9c452;border-radius:10px;background:#fffae9}
+.hy-detail .consult-link,.winter-banner .winter-more{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;font-weight:750;color:var(--deep);margin-top:10px;border:1px solid #e9c452;border-radius:10px;background:#fffae9}
 .hy-detail .consult-link,.winter-banner .winter-more{width:fit-content;padding-inline:18px}
 .consult-link:hover,.winter-banner .winter-more:hover{background:var(--gold)}
 @media(max-width:600px){

@@ -75,8 +75,8 @@ body:has(.hy-detail) .foot{padding-bottom:100px}
     .hy-featured .hy-card,.hy-featured .hy-body{
       display:grid;grid-template-rows:subgrid;row-gap:0;grid-template-columns:minmax(0,1fr);
     }
-    .hy-featured .hy-card{grid-row:span 8}
-    .hy-featured .hy-body{grid-row:span 7}
+    .hy-featured .hy-card{grid-row:span 7}
+    .hy-featured .hy-body{grid-row:span 6}
     .hy-featured .hy-facts{margin-top:0}
   }
 }

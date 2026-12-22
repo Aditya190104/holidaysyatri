@@ -11,7 +11,7 @@
 .head .jump{background:transparent;color:#ffdf78;font:inherit;font-weight:700;width:auto;height:auto;min-height:30px;text-align:left;padding:0}
 .dialog{scroll-padding-top:160px}
 @media(max-height:530px){.dialog .head{position:static}}
-.customize,.request{width:100%;cursor:pointer;font:inherit;font-weight:750;border-radius:12px;min-height:46px}
+.customize{width:100%;cursor:pointer;font:inherit;font-weight:750;border-radius:12px;min-height:46px}
 .customize{background:#ffc415;color:#102552;border:1px solid #efb205;margin-top:12px;font-size:15px}
 .customize:hover{background:#ffcf46}
 .applied{border:1px solid #f0d494;background:#fffaec;padding:12px;border-radius:12px;color:#142959;font-size:14px;line-height:1.55;overflow-wrap:anywhere;margin-top:10px}

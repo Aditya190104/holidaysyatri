@@ -93,7 +93,7 @@
   .cards:not(.vehicle-grid) .card .art,.hy-card .hy-picture img {aspect-ratio:16/10;object-fit:cover}
   .cards:not(.vehicle-grid) .destination-card .art {aspect-ratio:3/2}
   .cards .card .card-body,.hy-card .hy-body,.about-highlight,.contact-channel {padding:18px}
-  .card-bottom .btn,.hy-card .consult-link,.hy-actions a,.contact-channel a {min-height:46px;border-radius:13px}
+  .card-bottom .btn,.hy-actions a,.contact-channel a {min-height:46px;border-radius:13px}
   .card-bottom .btn {width:100%}
   .travel-extra>summary {display:flex;justify-content:space-between;align-items:center;gap:14px;list-style:none;font-size:16px;line-height:1.4;padding:17px 2px}
   .travel-extra>summary::-webkit-details-marker {display:none}

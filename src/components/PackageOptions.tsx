@@ -24,8 +24,8 @@ export function Applied({value:s,base}:{value:Selection;base:number}){
   </div>;
 }
 
-type Props={trip:PackageListing;base:number;value?:Selection;quote:boolean;close:()=>void;apply:(s?:Selection)=>void};
-export default function PackageOptions({trip,base,value,quote,close,apply}:Props){
+type Props={trip:PackageListing;base:number;value?:Selection;quote:boolean;close:()=>void;enquire:(s:Selection)=>void;apply:(s?:Selection)=>void};
+export default function PackageOptions({trip,base,value,quote,close,enquire,apply}:Props){
   const dialog=useRef<HTMLDialogElement>(null);
   const heading=useId();
   const totals=useRef<HTMLDivElement>(null);
@@ -43,8 +43,8 @@ export default function PackageOptions({trip,base,value,quote,close,apply}:Props
     const el=dialog.current!;
     el.showModal();
     if(!quote)requestJson('/api/package-options?slug='+trip.slug,'GET').then(({items})=>{
-      setItems(items);report(items.length?'':'No categories are currently open. Use Request Quote for a tailored stay.');
-    }).catch(()=>report('We couldn’t load the rates. Please reopen this panel or use Request Quote.'));
+      setItems(items);report(items.length?'':'No categories are currently open. Contact us on WhatsApp for a tailored stay.');
+    }).catch(()=>report('We couldn’t load the rates. Please reopen this panel or contact us on WhatsApp.'));
     return ()=>el.close();
   },[trip.slug,quote]);
   const option=quote?value?.option:items.find(o=>o.tier===tier);
@@ -52,6 +52,7 @@ export default function PackageOptions({trip,base,value,quote,close,apply}:Props
   const selection=option&&meals.includes(meal)&&available(option,meal)?{option,meal,vehicle,date,count}:undefined;
   const q=option?calculate(base,option,selection?.meal??'',Number(count)):null;
   const validCount=/^(?:[2-9]|[1-9]\d|100)$/.test(count);
+  const canApply=selection&&validCount&&(!date||date>=businessDate());
   return <dialog ref={dialog} className={css.dialog} aria-labelledby={heading} onCancel={close}>
     <div className={css.head}>
       <div><b>{trip.destination} · {trip.duration}</b><h2 id={heading}>{trip.title}</h2>
@@ -121,7 +122,8 @@ export default function PackageOptions({trip,base,value,quote,close,apply}:Props
         </EnquiryContact>:<p>Enter a travel date and group size to continue.</p>}
         {validCount&&<a className="hy-chat" href={chat(trip,base,selection)} target="_blank" rel="noreferrer">Enquire on WhatsApp ↗</a>}
       </>:<div className={css.actions}>
-        <button className="btn" disabled={!selection||!validCount||!!date&&date<businessDate()} onClick={()=>apply(selection)}>Apply Customization</button>
+        <button className="btn" disabled={!canApply} onClick={()=>apply(selection)}>Apply Customization</button>
+        <button type="button" className="btn outline" disabled={!canApply} onClick={()=>selection&&enquire(selection)}>Continue to enquiry</button>
         {value&&<button className="btn outline" onClick={()=>apply()}>Reset package</button>}
       </div>}</>}
     </div>

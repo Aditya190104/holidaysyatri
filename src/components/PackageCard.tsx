@@ -5,7 +5,6 @@ import {OfferBadge,ProposedRate,RateLine,usePricingTime} from './PackagePrice';
 import PackageOptions,{Applied,chat} from './PackageOptions';
 import {calculate,range,pending,type Selection} from '@/lib/package-options';
 import css from './PackageOptions.module.css';
-import QuoteLink from './QuoteLink';
 import Link from 'next/link';
 import Image from 'next/image';
 import type { PackageListing } from '@/lib/packages';
@@ -47,8 +46,8 @@ export default function PackageCard({trip:t,featured=false}:{trip:PackageListing
       </div>
       <div className="hy-actions"><Link href={'/packages/'+t.slug} aria-label={'View details for '+t.title}>View details</Link>
         <a href={value?chat(t,base,value):t.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={'Enquire on WhatsApp about '+t.title}>WhatsApp ↗</a></div>
-      {value?<button type="button" className={'consult-link '+css.request} onClick={()=>open('quote')}>Request Quote →</button>:<QuoteLink className="consult-link" packageId={t.slug}>Request Quote →</QuoteLink>}
       {panel&&<PackageOptions trip={t} base={base} value={value} quote={panel==='quote'} close={()=>open(undefined)}
+        enquire={next=>{setValue(next);open('quote')}}
         apply={next=>{setValue(next);open(undefined)}}/>}
     </div>
   </article>

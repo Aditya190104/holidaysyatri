@@ -239,8 +239,7 @@ html:root{scroll-padding-top:var(--journey-offset)}
 .hy-controls,.hy-card,.cards .card,.contact-channel,.steps article,.about-highlight,.contact-form-card{border-color:var(--line);box-shadow:0 5px 20px #392d1710}
 .home-section .section-head p,.page-intro p,.hy-heading p{line-height:1.6}
 .contact-form .field :is(input,textarea):not(:focus){background:#fcfbf8}
-.btn,.hy-actions a,.hy-chat,.hy-card .consult-link{border-radius:12px;min-height:46px}
-.hy-card .consult-link{transition:background-color .2s,border-color .2s}
+.btn,.hy-actions a,.hy-chat{border-radius:12px;min-height:46px}
 .foot .social-row{display:flex;align-items:center;justify-content:center;gap:14px;padding:22px 0;margin:26px 0 0;border-top:1px solid #ded8c9}
 .foot .social-row .social-icon{box-sizing:border-box;display:inline-grid;place-items:center;flex:0 0 48px;width:48px;height:48px;min-height:48px;padding:0;margin:0;border-radius:50%;color:#fff;background:var(--deep);border:1px solid var(--deep);box-shadow:0 4px 10px #0c23581c;line-height:1}
 .foot .social-row svg{width:22px;height:22px;display:block}
