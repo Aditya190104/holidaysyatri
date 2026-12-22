@@ -7,7 +7,7 @@ export const pages:Record<string,{title:string;description:string}>={
  'tour-packages':{title:'Tour packages',description:'Explore holiday styles and request an itinerary and quotation.'},
  'trip-planner':{title:'Custom trip planner',description:'Tell us where you want to go, when and with whom.'},
  routes:{title:'Popular routes',description:'Explore route ideas. We confirm service availability, distance and fare for your travel dates.'},
- gallery:{title:'Gallery',description:'These images are for inspiration. Vehicle models and hotel properties are confirmed in your quote.'},
+ gallery:{title:'Car & Hotel Photo Gallery',description:'Explore HolidaysYatri fleet photos and compare Budget, Comfort and Luxury hotel galleries before planning your trip.'},
  blogs:{title:'Travel blog',description:'No published articles yet.'},
  contact:{title:'Contact HolidaysYatri – We’re Here to Help',description:'Contact HolidaysYatri by V Cabs for cab, hotel and holiday enquiries. Call +91 8803200035, chat on WhatsApp or send a message.'},
  faqs:{title:'Frequently asked questions',description:'Helpful answers about travel enquiries and quotations.'},

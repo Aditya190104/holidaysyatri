@@ -1,0 +1,49 @@
+.page{max-width:1150px;padding-block:clamp(30px,4vw,60px) 78px;color:var(--deep)}
+.back{display:flex;gap:20px;justify-content:space-between;font-size:15px;font-weight:650}
+.back a{padding:11px 0}
+.back a:hover,.note a{text-decoration:underline;text-underline-offset:4px}
+.heading{text-align:center;margin:0 auto clamp(24px,3vw,40px);max-width:680px}
+.back+.heading{margin-top:12px}
+.heading span{display:flex;align-items:center;justify-content:center;gap:14px;font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.15em}
+.heading span:before,.heading span:after{content:"";width:38px;height:2px;background:var(--gold)}
+.heading h1,.copy h2{font:600 clamp(36px,4.6vw,60px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:12px 0}
+.heading p,.copy p,.note{color:var(--muted);line-height:1.6;margin:0;text-wrap:pretty}
+.cards,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.cards[data-main=true],.grid[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card,.grid button{overflow:hidden;border-radius:20px;border:1px solid var(--line);background:white;box-shadow:0 8px 28px #10234b0c}
+.card{display:flex;flex-direction:column;color:inherit;text-decoration:none}
+.cover,.grid button{position:relative;aspect-ratio:8/5;overflow:hidden}
+.grid button{width:100%;padding:0;cursor:zoom-in}
+.grid[data-count="1"]{grid-template-columns:minmax(0,610px);justify-content:center}
+.grid button span,.count{position:absolute;display:flex;align-items:center;gap:7px;background:#071a3cde;color:white;font:600 13px/1.25 system-ui;border-radius:30px;right:16px;top:16px;padding:8px 13px}
+.grid button span{top:auto;bottom:12px;right:12px;font-size:21px;border-radius:50%;padding:0;width:36px;height:36px;justify-content:center}
+.cover img,.grid img{object-fit:cover}
+.copy{display:flex;flex-direction:column;align-items:start;flex:1;padding:clamp(18px,2vw,28px)}
+.copy h2{font-size:clamp(23px,2vw,29px);margin:0 0 9px}
+[data-main=true] .copy h2{font-size:clamp(28px,2.5vw,36px)}
+.copy p{font-size:15px;margin-bottom:20px}
+.action{display:inline-flex;align-items:center;gap:16px;margin-top:auto;min-height:44px;padding:0 20px;background:var(--gold);border-radius:12px;font-size:15px;font-weight:700}
+.action span{font-size:20px}
+.note{text-align:center;margin-top:20px;font-size:14px}
+.page :is(button,a):focus-visible{outline:3px solid #b07600;outline-offset:3px}
+.lightbox .stage{height:min(72dvh,calc(100dvh - 162px));touch-action:pan-y pinch-zoom}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .card,.cover img,.grid img{transition:transform .28s ease,box-shadow .28s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 32px #10234b1a}
+  .card:hover img,.grid button:hover img{transform:scale(1.04)}
+}
+@media(max-width:960px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .cards,.cards[data-main=true]{grid-template-columns:1fr;gap:22px}
+  .grid,.grid[data-count="2"]{gap:10px}
+  .grid button{aspect-ratio:1;border-radius:13px}
+  .grid button:first-child{grid-column:1/-1;aspect-ratio:8/5}
+  .grid button:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:8/5}
+  .heading p,.back{font-size:14px}
+  .heading h1{font-size:32px}
+  .copy p{margin-bottom:14px}
+  .count{top:12px;right:12px}
+  .grid button span{width:30px;height:30px;font-size:17px;bottom:8px;right:8px}
+}
