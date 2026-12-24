@@ -28,7 +28,9 @@ export async function generateMetadata({params}:Props){
   const {slug}=await params;
   const dest=isDestination(slug)?guides[slug]:null;
   const t=packages.find(trip=>dest?trip.place===slug:trip.slug===slug)??notFound();
-  const title=dest?.heading??t.destination+' – '+t.title+' | '+t.duration;
+  const title=dest
+    ?dest.heading+' | '+[...new Set(packages.filter(p=>p.place===slug).map(p=>p.nights))].sort((a,b)=>a-b).join(' & ')+(t.nights===1?' Night':' Nights')
+    :t.destination+' – '+t.title+' | '+t.duration;
   const description=dest?.description??(t.duration+' in '+t.destination+' with '+t.title+'. '+t.highlights.split(' · ').join(', ')+'. '+('pickup' in t?'Check meals, pickup and exclusions.':'Request a custom itinerary.'));
   return pageMetadata('/packages/'+slug,title+' | HolidaysYatri',description,title,t.photos[0]);
 }

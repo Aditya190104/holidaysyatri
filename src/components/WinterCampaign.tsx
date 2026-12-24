@@ -5,18 +5,16 @@ import Link from 'next/link';
 import {useEffect,useRef,useState} from 'react';
 import {businessWhatsApp} from '@/lib/business';
 
-const end=Date.parse('2027-01-02T00:00:00+05:30');
 const chat=businessWhatsApp+'?text='+encodeURIComponent('Hello HolidaysYatri, please check New Year 2027 rates and availability. My dates, destination and group size are ');
 
-export default function WinterCampaign(){
-  const [active,setActive]=useState(false);
+export default function WinterCampaign({end}:{end:number}){
+  const [active,setActive]=useState(true);
   const dialog=useRef<HTMLDialogElement>(null);
   useEffect(()=>{
-    if(Date.now()>=end)return;
-    setActive(true);
+    if(Date.now()>=end){setActive(false);return}
     const expiry=setInterval(()=>{if(Date.now()>=end)setActive(false)},60000);
     return ()=>clearInterval(expiry);
-  },[]);
+  },[end]);
   if(!active)return null;
   return <div className="wrap winter-wrap">
     <aside className="winter-banner" aria-label="New Year 2027 enquiries">

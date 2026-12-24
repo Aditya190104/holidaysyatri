@@ -9,6 +9,10 @@ export function JsonLd({data}:{data:object}){
 export default function PackageTrail({trip,detail=false}:{trip:PackageListing;detail?:boolean}){
   const links=[['Home','/'],['Holiday packages','/packages'],[trip.destination,'/packages/'+trip.place]];
   if(detail)links.push([trip.title,'/packages/'+trip.slug]);
+  return <Breadcrumbs links={links}/>;
+}
+
+export function Breadcrumbs({links}:{links:string[][]}){
   return <nav className="trip-trail" aria-label="Breadcrumb">
     {links.map(([label,path],i)=>i===links.length-1?<span key={path} aria-current="page">{label}</span>:<Link key={path} href={path}>{label}</Link>)}
     <JsonLd data={{'@context':'https://schema.org','@type':'BreadcrumbList',

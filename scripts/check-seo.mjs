@@ -41,6 +41,19 @@ for(const url of urls){
     assert.ok(description&&!descriptions.has(description),'missing or duplicate description');
     titles.add(title);descriptions.add(description);
     const data=[...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map(m=>JSON.parse(m[1]));
+    for(const [image] of html.matchAll(/<img\b[^>]*>/g))assert.match(image,/\salt="/,'missing image alt');
+    if(path==='/cab-services'||path==='/hotels'){
+      const service=data.find(node=>node['@type']==='Service');
+      assert.equal(service?.url,url);
+      assert.equal(service.provider['@id'],origin+'/#organization');
+      assert.ok(html.includes('wa.me/918803200035'),'service WhatsApp');
+    }
+    if(/^\/(packages|cab-services|fleet|hotels|tour-packages|routes)(\/|$)/.test(path)){
+      const trail=data.find(node=>node['@type']==='BreadcrumbList')?.itemListElement;
+      assert.equal(trail?.at(-1)?.item,url,'breadcrumb canonical');
+      assert.equal(trail[0].item,origin+'/');
+      assert.ok(trail.every((item,index)=>item.position===index+1),'breadcrumb order');
+    }
     if(path==='/'){
       const head=html.split('</head>')[0];
       assert.equal(title.replaceAll('&amp;','&'),homeSeoTitle);
@@ -78,7 +91,6 @@ for(const url of urls){
       }
     }
     if(!path.startsWith('/packages/'))return;
-    assert.equal(data.find(d=>d['@type']==='BreadcrumbList')?.itemListElement.at(-1).item,url);
     const slug=path.split('/')[2];
     for(const trip of allPackages.filter(t=>t.place===slug||t.slug===slug)){
       const price='price' in trip?trip.price:trip.proposedPrice;

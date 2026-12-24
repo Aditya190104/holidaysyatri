@@ -10,6 +10,15 @@ import StayGallery from './StayGallery';
 import BookingWidget from './BookingWidget';
 import styles from './DestinationPackages.module.css';
 
+const arrivalAdvice:Record<keyof typeof guides,string>={
+  manali:'Check which stop your overnight bus uses. If it differs from Manali Volvo parking, ask about the extra transfer before you buy tickets.',
+  shimla:'Share the train number and arrival time at Shimla railway station. A late arrival can shorten your first evening on the Ridge.',
+  dalhousie:'Allow time to reach Dalhousie bus stand. If Khajjiar is your priority, ask how road access might change the sightseeing day.',
+  srinagar:'Compare your flight times with the lake itinerary. Ask which activities can move to another day if your flight arrives late.',
+  kasol:'Tell us where your bus stops and whether you prefer to walk or arrange a transfer to the stay. Ask for that cost separately.',
+  'manikaran-sahib':'Share your preferred time at the gurdwara and the departure time of your return bus. Ask for the overnight stop and both transfers in writing.'
+};
+
 export function DestinationLinks({exclude}:{exclude?:string}){
   return <nav aria-label="Packages by destination" className={styles.links}>
     {destinations.filter(d=>d.id!==exclude).map(d=><Link key={d.id} href={'/packages/'+d.id}>{d.name} {d.id==='manikaran-sahib'?'trip':'packages'}</Link>)}
@@ -52,6 +61,7 @@ export default function DestinationPackages({place}:{place:keyof typeof guides})
     {hasStayGallery(place)&&<StayGallery slug={place} stay={stays[place]}/>}
     <section className={styles.info}>
       <h2>Before you travel to {first.destination}</h2>
+      <p>{arrivalAdvice[place]} <Link href="/cab-services">Request a separate cab quote</Link> or <Link href="/gallery/hotels">compare example hotel rooms</Link>.</p>
       {'season' in first&&<p>{first.season}</p>}
       <div className="faq-list">
         {guide.questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}

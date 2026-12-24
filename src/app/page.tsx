@@ -15,7 +15,10 @@ import {faqs} from '@/lib/faqs';
 import {pageMetadata,origin,brand,homeSeoTitle} from '@/lib/seo';
 import {businessContact,businessPhone,socials} from '@/lib/business';
 const homepage=origin+'/';
-const description='Official website of HolidaysYatri by V Cabs. Compare Himachal and Kashmir tour packages, explore hotel stays and request a private cab quote in India.';
+// Render the banner in the initial layout and refresh the cached page after expiry.
+export const revalidate=3600;
+const campaignEnd=Date.parse('2027-01-02T00:00:00+05:30');
+const description='Official website of HolidaysYatri by V Cabs. Compare Himachal and Kashmir tour packages, check hotel meal options and request a taxi quote for your route.';
 export const metadata={
   ...pageMetadata('/',homeSeoTitle,description),
   // Next normalizes root canonicals to the bare origin. Emit the exact sitemap URL below.
@@ -41,7 +44,7 @@ const identity={
 export default function Home(){return <>
 <link rel="canonical" href={homepage}/>
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(identity).replace(/</g,'\\u003c')}}/>
-<Hero/><Reveal/><WinterCampaign/>
+<Hero/><Reveal/>{Date.now()<campaignEnd&&<WinterCampaign end={campaignEnd}/>}
 <section className="home-section" id="packages"><div className="wrap">
   <SectionHeading eyebrow="Featured stays" title="Explore our holiday packages" description="Discover beautiful destinations with affordable stays and memorable experiences."/>
   <OfferNotice/>
