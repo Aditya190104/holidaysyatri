@@ -1,5 +1,6 @@
 // Read-only audit. Run against a local production build or an approved deployment.
 import {allPackages} from '../src/lib/packages.ts';
+import {fleet,destinations} from '../src/lib/catalogue.ts';
 import {guides} from '../src/lib/destination-guides.ts';
 import {origin,brand,homeSeoTitle} from '../src/lib/seo.ts';
 import {businessPhone,businessLocation,ludhianaWhatsApp} from '../src/lib/business.ts';
@@ -20,6 +21,7 @@ const xml=await (await get('/sitemap.xml')).text();
 const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 assert.equal(new Set(urls).size,urls.length);
 assert.ok(urls.includes(origin+'/cab-service-ludhiana'));
+assert.ok(urls.includes(origin+'/himachal-tour-packages'));
 const titles=new Set(),descriptions=new Set(),links=new Set();
 for(const slug of [...Object.keys(guides),...allPackages.map(t=>t.slug)])assert.ok(urls.includes(origin+'/packages/'+slug));
 for(const url of urls){
@@ -49,7 +51,29 @@ for(const url of urls){
       assert.equal(service.provider['@id'],origin+'/#organization');
       assert.ok(html.includes('wa.me/918803200035'),'service WhatsApp');
     }
+    const main=html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1]??'';
+    // Next streams the destination body after the initial main loading shell.
+    if(path.startsWith('/packages/')&&Object.hasOwn(guides,path.slice('/packages/'.length))){
+      assert.ok(html.includes('href="/cab-service-ludhiana">Check a separate cab request</a>'),'destination cab enquiry link');
+      assert.equal(html.includes('>Compare Himachal stays by duration</a>'),path!=='/packages/srinagar');
+    }
+    if(path==='/'){
+      assert.ok(main.includes('href="/cab-service-ludhiana"'),'contextual cab link');
+    }
+    if(path==='/himachal-tour-packages'){
+      const ids=destinations.filter(d=>d.tags[0]==='Himachal Pradesh').map(d=>d.id);
+      const list=data.find(node=>node['@type']==='ItemList');
+      assert.deepEqual(list.itemListElement.map(item=>item.url),ids.map(id=>origin+'/packages/'+id));
+      for(const trip of allPackages){
+        assert.equal(main.includes('href="/packages/'+trip.slug+'"'),ids.includes(trip.place),trip.slug);
+        if(ids.includes(trip.place)&&'pickup' in trip)assert.ok(main.includes(trip.pickup));
+      }
+      assert.ok(main.includes('href="/cab-service-ludhiana"'));
+    }
     if(path==='/cab-service-ludhiana'){
+      for(const car of fleet)for(const base of ['/fleet/','/gallery/cars/'])
+        assert.ok(main.includes('href="'+base+car.id+'"'),car.id);
+      assert.ok(main.includes('href="/himachal-tour-packages"'));
       assert.match(title,/Ludhiana/);
       assert.match(description,/Ludhiana/);
       assert.ok(html.includes('href="/cab-services"'));
@@ -60,7 +84,7 @@ for(const url of urls){
       assert.ok(html.includes('Ludhiana, Punjab, India'));
       assert.doesNotMatch(JSON.stringify(data),/streetAddress|PostalAddress|"address"|"geo"|hasMap|postalCode|areaServed|LocalBusiness|priceRange|aggregateRating/);
     }
-    if(/^\/(packages|cab-services|cab-service-ludhiana|fleet|hotels|tour-packages|routes)(\/|$)/.test(path)){
+    if(/^\/(packages|cab-services|cab-service-ludhiana|himachal-tour-packages|fleet|hotels|tour-packages|routes)(\/|$)/.test(path)){
       const trail=data.find(node=>node['@type']==='BreadcrumbList')?.itemListElement;
       assert.equal(trail?.at(-1)?.item,url,'breadcrumb canonical');
       assert.equal(trail[0].item,origin+'/');

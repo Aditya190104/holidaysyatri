@@ -62,6 +62,7 @@ export default function DestinationPackages({place}:{place:keyof typeof guides})
     <section className={styles.info}>
       <h2>Before you travel to {first.destination}</h2>
       <p>{arrivalAdvice[place]} <Link href="/cab-services">Request a separate cab quote</Link> or <Link href="/gallery/hotels">compare example hotel rooms</Link>.</p>
+      <p>Travelling from Ludhiana? <Link href="/cab-service-ludhiana">Check a separate cab request</Link> before arranging travel to your meeting point. {place!=='srinagar'&&<Link href="/himachal-tour-packages">Compare Himachal stays by duration</Link>}</p>
       {'season' in first&&<p>{first.season}</p>}
       <div className="faq-list">
         {guide.questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}

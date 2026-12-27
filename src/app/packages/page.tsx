@@ -15,6 +15,7 @@ export default async function Packages({searchParams}:{searchParams:Promise<{des
       <h1>Holiday packages</h1>
       <p>Compare Himachal and Kashmir trips by nights and budget per person. Check where each itinerary starts before arranging your journey to the pickup point.</p>
     </div>
+    <Link className="hy-tour-link" href="/himachal-tour-packages">Compare Himachal trips by pickup point and nights →</Link>
     <DestinationLinks/>
     <PackageBrowser key={initial} initial={initial}/>
     <Link className="hy-tour-link" href="/tour-packages">Browse custom tours and travel styles →</Link>
