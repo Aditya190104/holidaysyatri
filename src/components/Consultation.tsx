@@ -6,19 +6,19 @@ import Link from 'next/link';
 import {businessDate} from '@/lib/booking';
 import {businessTel,businessWhatsApp} from '@/lib/business';
 import {choices,consultationDetails} from '@/lib/consultation';
-import {destinationById} from '@/lib/catalogue';
+import {destinationById,fleet} from '@/lib/catalogue';
 import {allPackages as packages} from '@/lib/packages';
 import {consultationEvent} from './QuoteLink';
 
 const failure="We're sorry, we couldn't submit your enquiry right now. Please try again or contact our team directly.";
 
-function ContactOptions({reference}:{reference?:string}){
+function ContactOptions({reference,vehicle}:{reference?:string;vehicle:string}){
   return <div className="consult-options">
     <a href={businessWhatsApp} target="_blank" rel="noreferrer" onClick={event=>{
       // Only construct the draft on a deliberate click. Keep personal details out of the URL.
       const text=reference?'Hello HolidaysYatri, please help me with enquiry '+reference+'.':
         'Hello HolidaysYatri, I need help submitting my travel enquiry.';
-      event.currentTarget.href=businessWhatsApp+'?text='+encodeURIComponent(text);
+      event.currentTarget.href=businessWhatsApp+'?text='+encodeURIComponent(text+(vehicle?' Vehicle preference: '+vehicle:''));
     }}>WhatsApp</a>
     <a href={businessTel}>Call us</a>
     <small>Press Send in WhatsApp to share your message.</small>
@@ -34,6 +34,7 @@ export default function Consultation(){
   const pendingResult=useRef(false);
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState('');
+  const [vehicle,setVehicle]=useState('');
   const [reference,setReference]=useState('');
   const [slug,setSlug]=useState('');
   const [destination,setDestination]=useState('');
@@ -57,7 +58,7 @@ export default function Consultation(){
         el.showModal();
         return;
       }
-      setError('');setReference('');setToday(businessDate());
+      setError('');setReference('');setVehicle('');setToday(businessDate());
       setSlug(context?.slug||'');setDestination(initial);
       el.querySelector('form')?.reset();
       el.classList.remove('is-closing');
@@ -131,7 +132,7 @@ export default function Consultation(){
     const get=(key:string)=>String(form.get(key)||'').trim();
     const name=get('name'),phone=get('phone'),email=get('email');
     const details={consultation:true,destination,other:get('other'),date:get('date'),passengers:get('passengers'),
-      requirements:get('requirements'),packageId:selected?.slug||''};
+      vehiclePreference:vehicle,requirements:get('requirements'),packageId:selected?.slug||''};
     try{
       if(name.length<2)throw Error('Enter your full name.');
       consultationDetails(details,phone,email);
@@ -161,7 +162,7 @@ export default function Consultation(){
         <span aria-hidden="true">✓</span><h2 id="consult-heading">Thank You! Your Holiday Journey Starts Here!</h2>
         <p>Thank you for choosing HolidaysYatri by V Cabs. Your travel enquiry has been received successfully. Our travel team will contact you shortly to help plan your perfect getaway.</p>
         <div className="consult-reference">Enquiry reference<strong>{reference}</strong></div>
-        <ContactOptions reference={reference}/>
+        <ContactOptions vehicle={vehicle} reference={reference}/>
         <Link className="consult-track" href="/track-booking" onClick={close}>Track my enquiry →</Link>
       </div>:<>
         <h2 id="consult-heading" tabIndex={-1}>Let's plan your perfect getaway.</h2>
@@ -178,13 +179,18 @@ export default function Consultation(){
             {destination==='Other'&&<label className="consult-wide">Where would you like to go?<input name="other" required maxLength={100}/></label>}
             <label>Travel Date<input name="date" type="date" required min={today}/></label>
             <label>Number of Travellers<input name="passengers" type="number" inputMode="numeric" min={1} max={100} defaultValue={2} required/></label>
+            <label className="consult-wide">Vehicle preference (optional)
+              <select name="vehiclePreference" value={vehicle} onChange={e=>setVehicle(e.target.value)}>
+                <option value="">No preference</option>{fleet.map(v=><option key={v.id}>{v.name}</option>)}
+              </select>
+            </label>
             <label className="consult-wide">Additional Requirements (optional)<textarea name="requirements" rows={2} placeholder="Hotel preferences, pickup location or special requests" maxLength={1200}/></label>
             <div className="honeypot" aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" aria-label="Website"/></div>
             <label className="consult-wide consult-consent"><input type="checkbox" required name="consent"/>
               <span>I agree to share my details with HolidaysYatri, including via WhatsApp, for this enquiry. <a href="/privacy-policy" target="_blank" rel="noreferrer">Privacy notice</a></span>
             </label>
           </fieldset>
-          {error&&<div role="alert" tabIndex={-1}>{error}<ContactOptions/></div>}
+          {error&&<div role="alert" tabIndex={-1}>{error}<ContactOptions vehicle={vehicle}/></div>}
           <button type="submit" className="consult-submit" disabled={busy}>{busy?'Sending your request…':'Get Free Quote →'}</button>
         </form>
         <div className="consult-foot">No commitment required. <Link href="/trip-planner" onClick={close}>Use the full trip planner</Link></div>

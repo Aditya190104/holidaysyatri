@@ -9,6 +9,8 @@
 .heading h1,.copy h2{font:600 clamp(36px,4.6vw,60px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:12px 0}
 .heading p,.copy p,.note{color:var(--muted);line-height:1.6;margin:0;text-wrap:pretty}
 .cards,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+@media(min-width:1151px){.cards[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:701px) and (max-width:1150px){.cards[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cards[data-main=true],.grid[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card,.grid button{overflow:hidden;border-radius:20px;border:1px solid var(--line);background:white;box-shadow:0 8px 28px #10234b0c}
 .card{display:flex;flex-direction:column;color:inherit;text-decoration:none}
@@ -23,6 +25,16 @@
 [data-main=true] .copy h2{font-size:clamp(28px,2.5vw,36px)}
 .copy p{font-size:15px;margin-bottom:20px}
 .action{display:inline-flex;align-items:center;gap:16px;margin-top:auto;min-height:44px;padding:0 20px;background:var(--gold);border-radius:12px;font-size:15px;font-weight:700}
+.page>.action{display:flex;width:fit-content;margin:18px auto 0;scroll-margin-bottom:110px}
+@media(min-width:961px){
+  .grid[data-mixed=true]{grid-template-columns:1.5fr 1fr 1fr}
+  .grid[data-mixed=true] button{aspect-ratio:auto}
+  .grid[data-mixed=true] button:first-child{aspect-ratio:4/3}
+}
+@media(max-width:960px){
+  .grid[data-mixed=true] button:first-child{grid-column:1/-1;aspect-ratio:4/3}
+  .grid[data-mixed=true] button:not(:first-child){aspect-ratio:9/10}
+}
 .action span{font-size:20px}
 .note{text-align:center;margin-top:20px;font-size:14px}
 .page :is(button,a):focus-visible{outline:3px solid #b07600;outline-offset:3px}

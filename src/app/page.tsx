@@ -8,17 +8,17 @@ import Reveal from '@/components/Reveal';
 import {Button,SectionHeading,ListingGrid} from '@/components/ui';
 import {fleet,hotels,destinations,tours} from '@/lib/catalogue';
 import Link from 'next/link';
-const services=[['cab','Cab & Taxi','City rides, airport transfers and outstation journeys.','/cab-services'],['hotel','Hotel Stays','Explore accommodation preferences for your next escape.','/hotels'],['holiday','Holiday Planning','Shape your own itinerary around the people you travel with.','/tour-packages']];
+const services=[['cab','Cab & Taxi','Check your route and request a quote from our Ludhiana team.','/cab-services'],['hotel','Hotel Stays','Explore accommodation preferences for your next escape.','/hotels'],['holiday','Holiday Planning','Shape your own itinerary around the people you travel with.','/tour-packages']];
 function ServiceIcon({kind}:{kind:string}){return <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{kind==='cab'?<><path d="M5 20v-5l3-7h16l3 7v5M5 15h22M8 20h16M8 20v3h-3v-3m22 0v3h-3v-3"/><path d="M9 17h3m8 0h3"/></>:kind==='hotel'?<><path d="M4 24V8m24 16V14H12a4 4 0 0 0-4 4v2m-4 0h24M4 24h24"/><rect x="7" y="11" width="7" height="5" rx="2"/></>:<><path d="M5 24 13 9l5 9 4-6 6 12H5Z"/><circle cx="24" cy="7" r="3"/><path d="m10 15 3 2 3-2"/></>}</svg>}
 import {routeIdeas,routeHref} from '@/lib/route-ideas';
 import {faqs} from '@/lib/faqs';
 import {pageMetadata,origin,brand,homeSeoTitle} from '@/lib/seo';
-import {businessContact,businessPhone,socials} from '@/lib/business';
+import {businessContact,businessLocation,businessPhone,socials} from '@/lib/business';
 const homepage=origin+'/';
 // Render the banner in the initial layout and refresh the cached page after expiry.
 export const revalidate=3600;
 const campaignEnd=Date.parse('2027-01-02T00:00:00+05:30');
-const description='Official website of HolidaysYatri by V Cabs. Compare Himachal and Kashmir tour packages, check hotel meal options and request a taxi quote for your route.';
+const description='HolidaysYatri by V Cabs is a Ludhiana-based cab and taxi business. Request a quote, explore hotel stays and compare Himachal and Kashmir tour packages.';
 export const metadata={
   ...pageMetadata('/',homeSeoTitle,description),
   // Next normalizes root canonicals to the bare origin. Emit the exact sitemap URL below.
@@ -30,6 +30,7 @@ const identity={
   '@graph':[
     {
       '@type':'Organization','@id':organizationId,name:brand,
+      location:businessLocation,
       alternateName:['HolidaysYatri','Holidays Yatri'],url:homepage,
       logo:homepage+'assets/approved-logo.png',
       telephone:businessPhone,email:businessContact().email,

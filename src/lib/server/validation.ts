@@ -25,12 +25,14 @@ export function validateEnquiry(raw:unknown,today=indiaDate()):Enquiry{
  let details:Record<string,string>={};
  if(type==='contact'){details=source.consultation===true?consultationDetails(source,phone,email,today):validateContactDetails(source);}
  else {
- const keys=type==='cab'?['pickup','drop','date','time','passengers','tripType','returnDate','vehiclePreference']:type==='hotel'?['destination','date','checkout','rooms','passengers','children','hotelPreference','requirements','hotelId','planId','nightlyPrice']:['pickup','destination','date','days','passengers','travelCategory','hotelRequired','cabRequired','requirements','budget','packageType'];
+ const keys=type==='cab'?['pickup','drop','date','time','passengers','tripType','returnDate','vehiclePreference']:type==='hotel'?['destination','date','checkout','rooms','passengers','children','hotelPreference','requirements','hotelId','planId','nightlyPrice']:['pickup','destination','date','days','passengers','travelCategory','hotelRequired','cabRequired','vehiclePreference','requirements','budget','packageType'];
  for(const key of keys){const limit=key==='requirements'?2000:100; if(source[key]!==undefined&&(typeof source[key]!=='string'||(source[key] as string).length>limit))throw Error('Invalid travel details.');details[key]=text(source[key],limit);}
  if(type==='cab'&&!['One way','Round trip','Local','Outstation','Airport transfer'].includes(details.tripType))throw Error('Choose a valid journey type.');
  if(type==='cab'&&details.tripType!=='Round trip')delete details.returnDate;
  if(type==='cab'&&details.tripType==='Local')delete details.drop;
- if(type==='cab'){if(details.vehiclePreference&& !cabNames.has(details.vehiclePreference))throw Error('Choose a valid vehicle preference.');details.vehiclePreference=details.vehiclePreference||selected;}
+ if(type==='tour'&&(!details.vehiclePreference||details.cabRequired==='Not required'))delete details.vehiclePreference;
+ if(details.vehiclePreference&&!cabNames.has(details.vehiclePreference))throw Error('Choose a valid vehicle preference.');
+ if(type==='cab')details.vehiclePreference=details.vehiclePreference||selected;
  if(type==='hotel'){if(details.hotelPreference&&!hotels.some(x=>x.name===details.hotelPreference))throw Error('Choose a valid hotel preference.');details.hotelPreference=details.hotelPreference||selected;}
  if(type==='tour'){if(details.packageType&&!tours.some(x=>x.name===details.packageType))throw Error('Choose a valid package type.');details.packageType=details.packageType||(tours.some(x=>x.name===selected)?selected:'');}
  if(type==='tour'&&(!['Family','Couple','Friends','Group'].includes(details.travelCategory)||!['Not decided','Required','Not required'].includes(details.hotelRequired)||!['Not decided','Required','Not required'].includes(details.cabRequired)))throw Error('Choose valid tour preferences.');

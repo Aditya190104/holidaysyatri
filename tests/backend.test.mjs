@@ -46,11 +46,30 @@ test('car categories keep their routes, model lists and cab enquiry selections',
   assert.deepEqual(fleet.map(c=>[c.id,c.name,c.tags]),[
     ['sedan','Sedan & Hatchback',['Hyundai Aura','Maruti Suzuki Dzire','Maruti Suzuki Swift']],
     ['suv','SUV',['Kia Sonet']],
-    ['premium-cars','Premium & Family Cars',['Maruti Suzuki Ertiga','Toyota Innova Crysta','Toyota Innova Hycross','Kia Carens']]
+    ['premium-cars','Premium & Family Cars',['Maruti Suzuki Ertiga','Toyota Innova Crysta','Toyota Innova Hycross','Kia Carens']],
+    ['tempo-traveller','Tempo Traveller',[]]
   ]);
   for(const selected of [...fleet.map(c=>c.name),'Sedan','Premium Cars']){
     const data=validateEnquiry({...cab,selected,details:{...cab.details,vehiclePreference:selected}});
     assert.equal(data.details.vehiclePreference,selected);
     assert.equal(data.selected,selected);
   }
+});
+
+test('Tempo Traveller persists in cab, tour and consultation enquiries and WhatsApp templates',async()=>{
+  const {buildParts,renderPart}=await import('../src/lib/server/whatsapp-templates.ts');
+  const vehiclePreference='Tempo Traveller';
+  const db=openDb(':memory:');
+  try{
+    for(const enquiry of [cab,tour,{...contact,details:{consultation:true,destination:'Manali',date:future,passengers:'4'}}]){
+      const input=validateEnquiry({...enquiry,selected:enquiry===cab?vehiclePreference:enquiry.selected,details:{...enquiry.details,vehiclePreference}});
+      const saved=await createEnquiry(db,input);
+      const row=await db.prepare('SELECT details FROM enquiries WHERE reference=?').get(saved.reference);
+      const details=JSON.parse(row.details);
+      assert.match(details.vehiclePreference||details.message,/Tempo Traveller/);
+      assert.match(renderPart(buildParts({...input,details},saved.reference,new Date().toISOString())[0]),/Tempo Traveller/);
+    }
+    assert.throws(()=>validateEnquiry({...tour,details:{...tour.details,vehiclePreference:'Unknown'}}));
+    assert.equal(validateEnquiry({...tour,details:{...tour.details,vehiclePreference,cabRequired:'Not required'}}).details.vehiclePreference,undefined);
+  }finally{db.close()}
 });

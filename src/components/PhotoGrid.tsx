@@ -5,20 +5,20 @@ import type {GalleryPhoto} from '@/lib/gallery';
 import viewer from './StayGallery.module.css';
 import css from './Gallery.module.css';
 
-export default function PhotoGrid({photos,title}:{photos:GalleryPhoto[];title:string}){
+export default function PhotoGrid({photos,title,mixedOrientation=false}:{photos:GalleryPhoto[];title:string;mixedOrientation?:boolean}){
   const dialog=useRef<HTMLDialogElement>(null);
   const touch=useRef<{x:number;y:number}|null>(null);
   const [index,setIndex]=useState<number|null>(null);
   const step=(delta:number)=>setIndex(i=>i===null?null:(i+delta+photos.length)%photos.length);
   return <>
-    <div className={css.grid} data-count={photos.length}>
+    <div className={css.grid} data-count={photos.length} data-mixed={mixedOrientation}>
       {photos.map((photo,i)=><button type="button" key={photo.src} aria-label={'Enlarge '+photo.alt+', photo '+(i+1)}
         onClick={()=>{setIndex(i);dialog.current?.showModal()}}>
         <Image src={photo.src} alt={photo.alt} fill sizes={
           photos.length===1?'(max-width:700px) 92vw, 610px':
           photos.length===2?'(max-width:700px) 92vw, 560px':
-          (i===0||(i===photos.length-1&&photos.length%2===0)?'(max-width:700px) 92vw, ':'')+
-          '(max-width:960px) 46vw, 380px'
+          (mixedOrientation&&i===0?'(max-width:960px) 92vw, 520px':(i===0||(i===photos.length-1&&photos.length%2===0)?'(max-width:700px) 92vw, ':'')+
+          '(max-width:960px) 46vw, 380px')
         }/>
         <span aria-hidden="true">⤢</span>
       </button>)}

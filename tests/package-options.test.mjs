@@ -73,7 +73,10 @@ test('every package, tier and meal uses whole-trip deltas exactly once',async()=
         const price=starting(t)+i+j*100+10+[-100,0,200][k];
         assert.equal(calculate(starting(t),option,m).price,price);
         const input=enquiry(t);
-        assert.equal(await applyPackage(db,input,request(t,option,m,price)),true);
+        const selection={...request(t,option,m,price),vehicle:'Tempo Traveller'};
+        assert.equal(await applyPackage(db,input,selection),true);
+        assert.equal(input.details.transport,selection.vehicle);
+        assert.match(input.details.breakdown,/Transport preference: Tempo Traveller/);
         assert.equal(Number(input.details.totalINR),price*3);
         assert.equal(input.details.duration,t.duration);
       }

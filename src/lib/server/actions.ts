@@ -1,6 +1,6 @@
 import {allPackages} from '../packages.ts';
 
-const paths=new Set(['/','/packages','/contact','/cab-services','/hotels','/tour-packages','/destinations',
+const paths=new Set(['/','/packages','/contact','/cab-services','/cab-service-ludhiana','/hotels','/tour-packages','/destinations',
   ...allPackages.flatMap(t=>['/packages/'+t.place,'/packages/'+t.slug])]);
 
 // Log only the action and a known public path. Never record form values or query strings.

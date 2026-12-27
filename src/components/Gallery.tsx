@@ -15,7 +15,7 @@ function GalleryCard({item,base}:{item:Collection|Album;base:string}){
   const count=folder?item.albums.reduce((sum,a)=>sum+a.photos.length,0):item.photos.length;
   return <Link className={css.card} href={base+'/'+item.slug}>
     <div className={css.cover}>
-      <Image src={photo.src} alt={photo.alt} fill sizes={folder?'(max-width:700px) 94vw, 560px':'(max-width:700px) 94vw, 370px'}/>
+      <Image src={photo.src} alt={photo.alt} fill sizes={folder?'(max-width:700px) 94vw, 560px':'(max-width:700px) 94vw, (max-width:1150px) 46vw, 370px'}/>
       <span className={css.count}>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
           <rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.4"/><path d="m4 18 5-5 3 3 4-5 5 6"/>
@@ -47,11 +47,12 @@ export default function Gallery({collection,album}:{collection?:Collection;album
         'Explore example stays by star category. We’ll confirm the property and room in your quote.':
         'Take a closer look at the cars and stays for your trip.'}</p>
     </header>
-    {album?<PhotoGrid photos={album.photos} title={album.title}/>:
-      <div className={css.cards} data-main={!collection}>
+    {album?<PhotoGrid photos={album.photos} title={album.title} mixedOrientation={album.slug==='tempo-traveller'}/>:
+      <div className={css.cards} data-main={!collection} data-count={collection?.albums.length}>
         {(collection?.albums??collections).map(item=><GalleryCard key={item.slug} item={item} base={base}/>)}
       </div>}
     {album&&<p className={css.note}>Photos are representative. We’ll confirm the {cars?'vehicle model':'hotel and room'} in your quote.</p>}
+    {cars&&album&&<Link className={css.action} href={'/fleet/'+album.slug}>Enquire about {album.title} →</Link>}
     {credit&&<p className={css.note}>
       <Link href="/photo-credits">Fleet image credits</Link> · <a href={credit.source}>{credit.author}</a> · {album?.slug==='premium-cars'?
         <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 (cropped, resized and converted to WebP)</a>:

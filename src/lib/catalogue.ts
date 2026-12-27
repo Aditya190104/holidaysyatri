@@ -9,7 +9,8 @@ export const fleet=[
   cab('suv','SUV','A compact SUV for city trips and longer drives when you’d like a little extra room.','suv',
     ['Kia Sonet']),
   cab('premium-cars','Premium & Family Cars','Roomy cars for family holidays, group outings and long journeys together.','premium',
-    ['Maruti Suzuki Ertiga','Toyota Innova Crysta','Toyota Innova Hycross','Kia Carens'])
+    ['Maruti Suzuki Ertiga','Toyota Innova Crysta','Toyota Innova Hycross','Kia Carens']),
+  cab('tempo-traveller','Tempo Traveller','Planning a group journey? Share your route, dates and group size for a quote.','tempo',[])
 ];
 export const hotels=[stay('budget-hotels','Budget Hotels','Find a practical, comfortable stay within your travel budget.','budget'),stay('family-hotels','Family Hotels','Plan a relaxed stay with room for the whole family.','family-hotel'),stay('luxury-hotels','Luxury Hotels','Make your getaway special with an upscale stay preference.','luxury'),stay('mountain-stay','Mountain Resorts','Wake up to peaceful hills and fresh mountain air.','mountain')];
 export const destinationPhotos={

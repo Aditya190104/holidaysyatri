@@ -22,14 +22,15 @@ test('vehicle albums use only the matching local fleet photos',()=>{
   assert.deepEqual(Object.fromEntries(albums.map(a=>[a.slug,files(a)])),{
     sedan:['/fleet/white-dzire.webp','/fleet/dzire.webp'],
     suv:['/fleet/sonet.webp'],
-    'premium-cars':['/fleet/white-innova-crysta.webp','/fleet/white-ertiga.webp','/fleet/innova-crysta.webp']
+    'premium-cars':['/fleet/white-innova-crysta.webp','/fleet/white-ertiga.webp','/fleet/innova-crysta.webp'],
+    'tempo-traveller':['/fleet/tempo-side.webp','/fleet/tempo-front.webp','/fleet/tempo-angle.webp']
   });
 });
 
 test('gallery paths are distinct and every photo exists with descriptive text',()=>{
-  assert.equal(new Set(galleryPaths.map(path=>path.join('/'))).size,8);
+  assert.equal(new Set(galleryPaths.map(path=>path.join('/'))).size,9);
   const photos=collections.flatMap(c=>c.albums.flatMap(a=>a.photos));
-  assert.equal(new Set(photos.map(p=>p.src)).size,27);
+  assert.equal(new Set(photos.map(p=>p.src)).size,30);
   for(const {src,alt} of photos){
     assert.ok(statSync(asset(src)).size>0,src);
     assert.ok(alt.trim(),src);

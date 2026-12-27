@@ -19,7 +19,7 @@ export default function Photo({name,className='',priority=false}:{name:PhotoKey;
  if(Object.hasOwn(vehicles,name)){
    const vehicle=vehicles[name as keyof typeof vehicles];
    return <div className={`photo vehicle-photo ${className}`}>
-     <Image src={vehicle.src} alt={vehicle.alt} width={1344} height={800}
+     <Image src={vehicle.src} alt={vehicle.alt} width={name==='tempo'?1600:1344} height={name==='tempo'?1200:800}
        sizes="(max-width: 699px) 94vw, (max-width: 1040px) 46vw, 420px"
        loading={priority?'eager':'lazy'}/>
    </div>;

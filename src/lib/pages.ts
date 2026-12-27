@@ -1,5 +1,5 @@
 export const pages:Record<string,{title:string;description:string}>={
- about:{title:'About HolidaysYatri',description:'Learn how HolidaysYatri.in by V Cabs helps you plan comfortable rides, hotel stays and memorable holidays through personalised travel enquiries.'},
+ about:{title:'About HolidaysYatri',description:'Meet HolidaysYatri by V Cabs, a Ludhiana-based cab and taxi business that also helps travellers plan hotel stays and holiday packages.'},
  'cab-services':{title:'Cab services',description:'Request a one-way taxi, round trip, local ride, airport transfer or outstation cab. Share your route and date for a vehicle and fare quote.'},
  fleet:{title:'Our Cars',description:'Choose a category for your trip. Photos show example cars. We’ll confirm the model and seating when we quote.'},
  hotels:{title:'Hotels',description:'Compare hotel stay preferences and request a quote for your dates, rooms and meals. Need a cab too? Include your arrival details in the trip planner.'},

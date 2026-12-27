@@ -8,6 +8,7 @@ const planningTips:Record<string,[string,string,string]>={
   sedan:['Travelling to the airport with suitcases? Give the bag count and dimensions before choosing a hatchback or sedan.','See sedan photos','/gallery/cars/sedan'],
   suv:['Check the passenger count and luggage together. For a larger group, compare the family car options before settling on a compact SUV.','Compare family cars','/fleet/premium-cars'],
   'premium-cars':['Using the last row of seats can limit luggage space. Include bulky bags, a folded stroller or mobility equipment in your request.','See family car photos','/gallery/cars/premium-cars'],
+  'tempo-traveller':['Tell us about luggage and any stops along the way. Ask which vehicle can accommodate your group before confirming.','View Tempo Traveller photos','/gallery/cars/tempo-traveller'],
   'budget-hotels':['Compare the total for the same dates and occupancy. Ask whether taxes and any extra bed are included before comparing room-only rates.','View budget stay examples','/gallery/hotels/budget'],
   'family-hotels':['Send the ages of children and your preferred room split. Check bed arrangements, extra charges and whether rooms can be close together.','Plan a family holiday','/tour-packages/family-holidays'],
   'luxury-hotels':['Specify what matters most, such as a particular view or room layout. Ask which features the property can confirm in writing.','View luxury stay examples','/gallery/hotels/luxury'],
@@ -33,7 +34,7 @@ const guides={
       ['Which car should I request?', 'For a light trip, compare the sedan and hatchback options. For a group with suitcases, share both passenger and bag counts so we can check seating and boot space before confirming a model.'],
       ['How do I compare local and outstation fares?', 'For local use, check included hours and kilometres. For an outstation journey, ask about the return leg, tolls, state taxes and driver allowance. Confirm the total in writing before paying.']
     ],
-    links:[['Compare car categories','/fleet'],['Explore suggested routes','/routes'],['View car photos','/gallery/cars']]
+    links:[['Ludhiana cab enquiries','/cab-service-ludhiana'],['Compare car categories','/fleet'],['Explore suggested routes','/routes'],['View car photos','/gallery/cars']]
   },
   hotels:{
     title:'Planning your hotel stay',

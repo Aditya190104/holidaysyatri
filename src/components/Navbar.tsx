@@ -1,5 +1,5 @@
 'use client';
-import {businessTel,businessWhatsApp} from '@/lib/business';
+import {businessTel,businessWhatsApp,ludhianaWhatsApp} from '@/lib/business';
 import QuoteLink from './QuoteLink';
 import {ContactIcon} from './ContactIcons';
 import Link from 'next/link';
@@ -87,7 +87,7 @@ export default function Navbar(){
     <nav className="journey-dock" aria-label="Mobile shortcuts">
       <Link href="/" aria-current={pathname==='/'?'page':undefined} onClick={close}><NavIcon name="home"/>Home</Link>
       <Link href="/packages" aria-current={active('/packages')?'page':undefined} onClick={close}><NavIcon name="explore"/>Explore</Link>
-      <a className="dock-chat" href={tripChat} target="_blank" rel="noopener noreferrer" aria-label="Plan a trip on WhatsApp" onClick={close}><ContactIcon name="whatsapp"/></a>
+      <a className="dock-chat" href={pathname==='/cab-service-ludhiana'?ludhianaWhatsApp:tripChat} target="_blank" rel="noopener noreferrer" aria-label="Plan a trip on WhatsApp" onClick={close}><ContactIcon name="whatsapp"/></a>
       <Link href="/cab-services" aria-current={active('/cab-services')?'page':undefined} onClick={close}><NavIcon name="cab"/>Cab</Link>
       <button type="button" aria-controls="main-navigation" aria-expanded={open}
         onClick={()=>{menu.current?.focus({preventScroll:true});open?close():setOpen(true)}}>

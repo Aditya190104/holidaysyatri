@@ -7,7 +7,7 @@ import {galleryPaths} from '@/lib/gallery';
 import {origin,excludedSections} from '@/lib/seo';
 
 export default function sitemap():MetadataRoute.Sitemap {
-  const paths=['/','/packages',
+  const paths=['/','/packages','/cab-service-ludhiana',
     ...galleryPaths.map(path=>'/gallery/'+path.join('/')),
     ...Object.keys(guides).map(id=>'/packages/'+id),
     ...allPackages.map(t=>'/packages/'+t.slug),

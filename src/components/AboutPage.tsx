@@ -58,7 +58,7 @@ export default function AboutPage(){
             <p className="about-eyebrow">ABOUT HOLIDAYSYATRI</p>
             <h1 id="about-title">A Trusted Travel Partner, <span>For Every Journey</span></h1>
             <p>
-              At HolidaysYatri.in, we make travelling easier, more comfortable and convenient. Whether you need a reliable cab, a comfortable hotel stay or a memorable holiday package, we help you plan your journey with ease. From everyday travel to exploring beautiful destinations, we are here to make every trip special.
+              HolidaysYatri by V Cabs is a cab and taxi business based in Ludhiana, Punjab. We help travellers request a cab quote, explore hotel stays and compare holiday packages in Himachal Pradesh and Kashmir.
             </p>
           </div>
         </div>

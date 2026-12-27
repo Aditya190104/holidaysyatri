@@ -25,11 +25,14 @@ test('analytics exclude identifiers, admin paths, unknown input and privacy opt-
   const log=t.mock.method(console,'info',()=>{});
   const request=headers=>new Request('https://example.org',{headers});
   recordAction(request({}),'whatsapp_click','/packages/manali');
+  recordAction(request({}),'whatsapp_click','/cab-service-ludhiana');
   recordAction(request({}),'whatsapp_click','/packages/manali?email=private');
   recordAction(request({}),'whatsapp_click','/admin');
   recordAction(request({dnt:'1'}),'enquiry_saved','/packages');
   recordAction(request({'sec-gpc':'1'}),'whatsapp_click','/packages');
   assert.deepEqual(log.mock.calls.map(c=>c.arguments),[
-    ['[travel-action]','whatsapp_click','/packages/manali'],['[travel-action]','whatsapp_click','other']
+    ['[travel-action]','whatsapp_click','/packages/manali'],
+    ['[travel-action]','whatsapp_click','/cab-service-ludhiana'],
+    ['[travel-action]','whatsapp_click','other']
   ]);
 });

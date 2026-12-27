@@ -9,7 +9,7 @@ export default function Hero(){
     <div className="wrap">
       <div className="journey-kicker">HolidaysYatri by V Cabs</div>
       <h1 id="hero-title">Your next journey<br/><em>starts here.</em></h1>
-      <p>Compare Himachal and Kashmir tour packages, explore hotel stays or request a private cab quote.</p>
+      <p>Request a cab quote from our Ludhiana-based team, explore hotel stays or compare Himachal and Kashmir tour packages.</p>
       <form action="/packages" className="journey-search">
         <label>Where would you like to go?
           <span className="search-pin"><ContactIcon name="pin"/></span>

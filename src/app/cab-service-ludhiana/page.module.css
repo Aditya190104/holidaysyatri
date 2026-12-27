@@ -1,0 +1,20 @@
+.page{padding-block:24px 68px;color:var(--deep)}
+.page h1,.page h2{font-family:Georgia,serif;line-height:1.1;text-wrap:balance}
+.page h1{font-size:clamp(36px,4.2vw,60px);margin:14px 0}
+.page h2{font-size:clamp(25px,2.6vw,36px);margin:0 0 18px}
+.page p,.page li,.page figcaption{color:var(--muted);line-height:1.65;max-width:74ch}
+.page p{margin:0}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;padding-block:clamp(28px,4vw,60px)}
+.hero figure{margin:0}
+.hero img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 12px 28px #0c235814}
+.hero figcaption{margin-top:10px;font-size:14px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 8px}
+.link{display:inline-block;padding:7px 0;color:var(--deep);font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.guide ol{display:grid;grid-template-columns:repeat(3,1fr);padding:0;list-style:none;gap:16px;margin:0}
+.guide li{background:white;padding:22px;border-radius:16px;border:1px solid var(--line);border-top:4px solid var(--gold)}
+.guide strong{display:block;color:var(--deep);font-size:19px;margin-bottom:6px}
+.questions{margin-block:42px}
+@media(max-width:800px){
+  .hero,.guide ol{grid-template-columns:minmax(0,1fr);gap:18px}
+  .actions a{width:100%}
+}

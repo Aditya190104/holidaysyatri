@@ -2,7 +2,7 @@
 import {allPackages} from '../src/lib/packages.ts';
 import {guides} from '../src/lib/destination-guides.ts';
 import {origin,brand,homeSeoTitle} from '../src/lib/seo.ts';
-import {businessPhone} from '../src/lib/business.ts';
+import {businessPhone,businessLocation,ludhianaWhatsApp} from '../src/lib/business.ts';
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 
@@ -19,6 +19,7 @@ assert.ok(robots.includes('Sitemap: '+origin+'/sitemap.xml'));
 const xml=await (await get('/sitemap.xml')).text();
 const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 assert.equal(new Set(urls).size,urls.length);
+assert.ok(urls.includes(origin+'/cab-service-ludhiana'));
 const titles=new Set(),descriptions=new Set(),links=new Set();
 for(const slug of [...Object.keys(guides),...allPackages.map(t=>t.slug)])assert.ok(urls.includes(origin+'/packages/'+slug));
 for(const url of urls){
@@ -42,13 +43,24 @@ for(const url of urls){
     titles.add(title);descriptions.add(description);
     const data=[...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map(m=>JSON.parse(m[1]));
     for(const [image] of html.matchAll(/<img\b[^>]*>/g))assert.match(image,/\salt="/,'missing image alt');
-    if(path==='/cab-services'||path==='/hotels'){
+    if(path==='/cab-services'||path==='/hotels'||path==='/cab-service-ludhiana'){
       const service=data.find(node=>node['@type']==='Service');
       assert.equal(service?.url,url);
       assert.equal(service.provider['@id'],origin+'/#organization');
       assert.ok(html.includes('wa.me/918803200035'),'service WhatsApp');
     }
-    if(/^\/(packages|cab-services|fleet|hotels|tour-packages|routes)(\/|$)/.test(path)){
+    if(path==='/cab-service-ludhiana'){
+      assert.match(title,/Ludhiana/);
+      assert.match(description,/Ludhiana/);
+      assert.ok(html.includes('href="/cab-services"'));
+      assert.ok(html.includes('href="tel:+918803200035"'));
+      assert.deepEqual(data.find(node=>node['@type']==='Service').provider.location,businessLocation);
+      assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
+      assert.ok(html.includes('href="'+ludhianaWhatsApp+'"'));
+      assert.ok(html.includes('Ludhiana, Punjab, India'));
+      assert.doesNotMatch(JSON.stringify(data),/streetAddress|PostalAddress|"address"|"geo"|hasMap|postalCode|areaServed|LocalBusiness|priceRange|aggregateRating/);
+    }
+    if(/^\/(packages|cab-services|cab-service-ludhiana|fleet|hotels|tour-packages|routes)(\/|$)/.test(path)){
       const trail=data.find(node=>node['@type']==='BreadcrumbList')?.itemListElement;
       assert.equal(trail?.at(-1)?.item,url,'breadcrumb canonical');
       assert.equal(trail[0].item,origin+'/');
@@ -63,6 +75,7 @@ for(const url of urls){
       const org=nodes.find(d=>d['@type']==='Organization');
       const site=nodes.find(d=>d['@type']==='WebSite');
       assert.equal(org.name,brand);
+      assert.deepEqual(org.location,businessLocation);
       assert.equal(org.url,origin+'/');
       assert.equal(org.telephone,businessPhone);
       assert.equal(org.logo,origin+'/assets/approved-logo.png');
