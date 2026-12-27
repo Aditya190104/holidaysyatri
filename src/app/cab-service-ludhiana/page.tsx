@@ -10,12 +10,12 @@ import {vehicles} from '@/lib/vehicles';
 import styles from './page.module.css';
 
 const path='/cab-service-ludhiana';
-const title='Taxi Service in Ludhiana | Cab Booking';
-const description='Request a Ludhiana cab quote from HolidaysYatri by V Cabs. Compare cars and Tempo Traveller photos, then call or WhatsApp your pickup, date and group size.';
+const title='Cab & Taxi Service in Ludhiana';
+const description='Contact HolidaysYatri by V Cabs for taxi booking in Ludhiana. Compare vehicle photos and send your pickup, destination and date for a route and fare check.';
 const photo=vehicles.sedan;
 const albums=collections.find(c=>c.slug==='cars')!.albums;
 const manali=packages.find(t=>t.place==='manali')!;
-export const metadata=pageMetadata(path,title+' | HolidaysYatri',description);
+export const metadata=pageMetadata(path,title+' | '+brand,description);
 
 export default function LudhianaCabs(){
   return <div className={'wrap '+styles.page}>
@@ -41,7 +41,7 @@ export default function LudhianaCabs(){
       </figure>
     </header>
     <section className={styles.guide}>
-      <h2>What to include in your cab request</h2>
+      <h2>How to request a cab in Ludhiana</h2>
       <ol>
         <li><strong>Your journey</strong>Share the starting point and destination. Include any stops so the team can check the full route.</li>
         <li><strong>Your timing</strong>Give the date and preferred time. If you need to arrive by a particular time, include that too.</li>
@@ -69,11 +69,11 @@ export default function LudhianaCabs(){
       <p>Photos show examples. Ask us to confirm the vehicle, passenger space and fare for your date.</p>
     </section>
     <section className={styles.questions}>
-      <h2>Before you book</h2>
+      <h2>Taxi booking questions</h2>
       <div className="faq-list">
         <details><summary>Can I check a particular pickup point in Ludhiana?</summary><p>Yes. Send the location or a nearby landmark with your destination and travel time. Wait for the team to confirm coverage before making travel arrangements.</p></details>
         <details><summary>How much does a taxi in Ludhiana cost?</summary><p>We quote for your journey. Send the pickup and drop points, date, time, passenger count and any return journey details. Ask for the full vehicle price and check whether tolls and parking are included before paying.</p></details>
-        <details><summary>How do I check an outstation journey?</summary><p>Share both towns, your stops and whether you need a return journey. Ask us to confirm the route first, then check any distance limit, overnight costs and return charges in writing.</p></details>
+        <details><summary>Can I request an outstation taxi from Ludhiana?</summary><p>Share both towns, your stops and whether you need a return journey. Ask us to confirm the route first, then check any distance limit, overnight costs and return charges in writing.</p></details>
         <details><summary>How can I compare taxi quotes?</summary><p>Compare the same route, timing and vehicle requirements. Ask for the total in writing, what it includes and whether waiting, parking or extra stops would change it.</p></details>
         <details><summary>Does sending an enquiry reserve a cab?</summary><p>No. Check availability, the total, payment terms and cancellation conditions with the team before confirming. <Link className={styles.link} href="/terms">Read booking terms</Link>.</p></details>
       </div>
@@ -81,6 +81,7 @@ export default function LudhianaCabs(){
     <section>
       <h2>Planning a holiday from Ludhiana?</h2>
       <p>Our <Link className={styles.link} href="/packages/manali">Manali packages</Link> start at {manali.pickup}. Travel from Ludhiana to that meeting point is separate. Check your arrival time against the first day’s itinerary before arranging transport.</p>
+      <p>For <Link className={styles.link} href="/packages/shimla">Shimla</Link>, check your arrival against the railway station pickup. For <Link className={styles.link} href="/packages/dalhousie">Dalhousie</Link>, plan around the bus stand meeting point. If you’re considering driving directly to your hotel, ask whether the day-one pickup can change and what that would cost.</p>
       <p><Link className={styles.link} href="/himachal-tour-packages">Compare Himachal starting points and stays</Link> · <Link className={styles.link} href="/packages/srinagar">Check Srinagar itineraries</Link> · <Link className={styles.link} href="/gallery/hotels">View hotel photos</Link></p>
       <p>Already sent a request? <Link className={styles.link} href="/track-booking">Track your enquiry</Link> using your reference and phone number.</p>
     </section>

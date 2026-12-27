@@ -21,7 +21,7 @@ const sectionTitles:Record<string,string>={
   routes:'One-Way & Outstation Cab Route Ideas | HolidaysYatri',
   'tour-packages':'Custom Tours & Weekend Getaways | HolidaysYatri',
   destinations:'Himachal & Kashmir Destinations | HolidaysYatri','cab-services':'Cab Booking for Local, Airport & Outstation Trips | HolidaysYatri',
-  hotels:'Hotel Booking, Meal Plans & Cab Enquiries | HolidaysYatri',about:'About Us | HolidaysYatri',contact:'Contact HolidaysYatri'
+  hotels:'Hotel Booking, Meal Plans & Cab Enquiries | HolidaysYatri',about:'About HolidaysYatri by V Cabs | Ludhiana, Punjab',contact:'Contact HolidaysYatri by V Cabs | Ludhiana Cab & Trip Enquiries'
 };
 export async function generateMetadata({params}:{params:Promise<{section:string}>}):Promise<Metadata>{
   const {section}=await params;

@@ -66,6 +66,7 @@ export default function DestinationPackages({place}:{place:keyof typeof guides})
       {'season' in first&&<p>{first.season}</p>}
       <div className="faq-list">
         {guide.questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+        {place==='manali'&&'pickup' in first&&<details><summary>Does the Manali tour package include a taxi from Ludhiana?</summary><p>The listed trips begin at {first.pickup}. Ask for a <Link href="/cab-service-ludhiana">separate route and fare check</Link> for travel from Ludhiana. Share your return date too, so you can compare the cost of both transfers with your package total before booking.</p></details>}
         <details><summary>When is my booking confirmed?</summary><p>An enquiry does not reserve a room or cab. Review the final price, availability, payment and cancellation conditions in your quotation before confirming. <Link href="/terms">Booking terms</Link></p></details>
       </div>
     </section>

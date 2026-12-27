@@ -75,6 +75,8 @@ for(const url of urls){
         assert.ok(main.includes('href="'+base+car.id+'"'),car.id);
       assert.ok(main.includes('href="/himachal-tour-packages"'));
       assert.match(title,/Ludhiana/);
+      assert.ok(title.includes(brand));
+      for(const place of ['manali','shimla','dalhousie'])assert.ok(main.includes('href="/packages/'+place+'"'));
       assert.match(description,/Ludhiana/);
       assert.ok(html.includes('href="/cab-services"'));
       assert.ok(html.includes('href="tel:+918803200035"'));
@@ -104,7 +106,11 @@ for(const url of urls){
       assert.equal(org.telephone,businessPhone);
       assert.equal(org.logo,origin+'/assets/approved-logo.png');
       assert.ok(org.sameAs.includes('https://www.instagram.com/holidaysyatribyvcabs/'));
-      assert.equal(site.name,'HolidaysYatri');
+      assert.equal(site.name,brand);
+      assert.ok(title.startsWith(brand));
+      assert.equal(org.description,description);
+      assert.ok(site.alternateName.includes('HolidaysYatri'));
+      assert.ok(main.includes('Holidays Yatri in Ludhiana'));
       assert.ok(site.alternateName.includes('Holidays Yatri'));
       assert.equal(site.url,org.url);
       assert.ok(org['@id']&&site.publisher['@id']===org['@id']);

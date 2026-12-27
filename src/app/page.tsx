@@ -18,7 +18,7 @@ const homepage=origin+'/';
 // Render the banner in the initial layout and refresh the cached page after expiry.
 export const revalidate=3600;
 const campaignEnd=Date.parse('2027-01-02T00:00:00+05:30');
-const description='HolidaysYatri by V Cabs is a Ludhiana-based cab and taxi business. Request a quote, explore hotel stays and compare Himachal and Kashmir tour packages.';
+const description='Official website of HolidaysYatri by V Cabs in Ludhiana, Punjab. Request a taxi quote or compare hotel stays and tour packages in Himachal and Kashmir.';
 export const metadata={
   ...pageMetadata('/',homeSeoTitle,description),
   // Next normalizes root canonicals to the bare origin. Emit the exact sitemap URL below.
@@ -30,15 +30,15 @@ const identity={
   '@graph':[
     {
       '@type':'Organization','@id':organizationId,name:brand,
-      location:businessLocation,
+      location:businessLocation,description,
       alternateName:['HolidaysYatri','Holidays Yatri'],url:homepage,
       logo:homepage+'assets/approved-logo.png',
       telephone:businessPhone,email:businessContact().email,
       sameAs:socials().filter(s=>s.name!=='WhatsApp'&&s.url).map(s=>s.url)
     },
     {
-      '@type':'WebSite','@id':homepage+'#website',url:homepage,name:'HolidaysYatri',
-      alternateName:[brand,'Holidays Yatri'],publisher:{'@id':organizationId}
+      '@type':'WebSite','@id':homepage+'#website',url:homepage,name:brand,
+      alternateName:['HolidaysYatri','Holidays Yatri','holidaysyatri.in'],publisher:{'@id':organizationId}
     }
   ]
 };
@@ -47,13 +47,13 @@ export default function Home(){return <>
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(identity).replace(/</g,'\\u003c')}}/>
 <Hero/><Reveal/>{Date.now()<campaignEnd&&<WinterCampaign end={campaignEnd}/>}
 <section className="home-section" id="packages"><div className="wrap">
-  <SectionHeading eyebrow="Featured stays" title="Explore our holiday packages" description="Discover beautiful destinations with affordable stays and memorable experiences."/>
+  <SectionHeading eyebrow="Featured stays" title="Explore our holiday packages" description="Compare nights, meal plans and pickup points before you choose a trip."/>
   <OfferNotice/>
   <div className="hy-grid hy-featured">{featuredPackages.map(trip=><PackageCard key={trip.slug} trip={trip}/>)}</div>
   <div className="hy-all"><Button href="/packages">View all packages →</Button></div>
 </div></section>
-<section className="home-section" id="destinations"><div className="wrap"><SectionHeading eyebrow="Explore India" title="Popular destinations" description="Discover the Himalayan hills of Himachal Pradesh and the breathtaking landscapes of Kashmir." action={<Button href="/destinations" variant="outline">All destinations ↗</Button>}/><ListingGrid items={destinations} base="/destinations"/></div></section>
-<section className="home-section why"><div className="wrap"><SectionHeading eyebrow="The HolidaysYatri approach" title="Why choose HolidaysYatri?" description="Plan your trip directly with HolidaysYatri by V Cabs. Our team helps you compare stays, choose a cab and tailor your itinerary."/><div className="steps">{[['01','Personalised planning','Choose your travel type, dates and group size.'],['02','Transparent enquiries','Pricing and availability will be checked before confirmation.'],['03','Connected travel','Bring your ride, hotel and itinerary requirements together.']].map(([n,t,d])=><article key={t}><span className="step-number">{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
+<section className="home-section" id="destinations"><div className="wrap"><SectionHeading eyebrow="Explore India" title="Popular destinations" description="Explore sightseeing plans for Himachal Pradesh and Kashmir, from the Ridge in Shimla to Dal Lake in Srinagar." action={<Button href="/destinations" variant="outline">All destinations ↗</Button>}/><ListingGrid items={destinations} base="/destinations"/></div></section>
+<section className="home-section why"><div className="wrap"><SectionHeading eyebrow="Based in Ludhiana, Punjab" title="Plan with HolidaysYatri by V Cabs" description="Our team helps you compare stays, choose a cab and tailor your itinerary."/><p>Looking for Holidays Yatri in Ludhiana? You’re on our official website, holidaysyatri.in. <Link href="/about">About our business</Link> or <Link href="/contact">check our contact details</Link> before confirming a trip.</p><div className="steps">{[['01','Personalised planning','Choose your travel type, dates and group size.'],['02','Transparent enquiries','Pricing and availability will be checked before confirmation.'],['03','Connected travel','Bring your ride, hotel and itinerary requirements together.']].map(([n,t,d])=><article key={t}><span className="step-number">{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
 <div className="trust-band"><div className="wrap trust">{[['01','One place to plan','Cabs, stays and holidays'],['02','Flexible choices','Tailor your travel preferences'],['03','Quote-first approach','Personalised quotations']].map(([icon,title,desc])=><div className="trust-item" key={title}><span className="trust-icon" aria-hidden="true">{icon}</span><div><strong>{title}</strong><small>{desc}</small></div></div>)}</div></div>
 <section className="home-section services-section"><div className="wrap"><SectionHeading eyebrow="Travel your way" title="Cab and travel services" description="Start with the journey, the stay or the whole holiday."/><div className="steps">{services.map(([n,title,desc,href])=><article key={title}><span className="service-icon"><ServiceIcon kind={n}/></span><h3>{title}</h3><p>{desc}</p><Link href={href}>Explore services →</Link></article>)}</div>
   <div id="booking"><h3>Plan your journey</h3><BookingWidget/></div>
